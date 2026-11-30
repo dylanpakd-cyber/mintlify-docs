@@ -21,7 +21,7 @@ Being fully honest about the rest: it also runs light activity on those same own
 
 If Warmr.app is already installed, run ONE command to wire yourself up. It puts the warmrctl CLI on your PATH, copies Warmr's setup guide into your skills folder, and connects the Warmr MCP: the tool server inside Warmr.app that gives you Warmr's setup, diagnosis and iPhone repair tools. Everything comes from the signed Warmr.app I already installed, and this step fetches nothing from the network. Read it first if you like: /Applications/Warmr.app/Contents/Resources/AgentSkill/ (the guide) and /Applications/Warmr.app/Contents/Resources/AgentMCP/ (the MCP).
   /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap
-If its output has no "MCP" line (an older Warmr.app), connect the MCP yourself: run
+If its output has no "MCP" line (an older Warmr.app), run it again with --user so warmrctl lands in ~/.local/bin (in Codex, also add --dest ~/.agents/skills/warmr), then connect the MCP yourself: run
   /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config
 and add the "warmr" server it prints to your MCP settings (Claude Code: claude mcp add-json -s user warmr '<the warmr object>'; Codex: codex mcp add warmr -- <its command and args>). The MCP needs Node.js 18 or newer. If Node is missing, offer to install it, or carry on with warmrctl alone. If bootstrap itself is not recognized, use the two-step fallback instead:
   /Applications/Warmr.app/Contents/MacOS/warmrctl install --user
