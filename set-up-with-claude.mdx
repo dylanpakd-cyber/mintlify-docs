@@ -25,7 +25,7 @@ If its output has no "MCP" line (an older Warmr.app), connect the MCP yourself: 
   /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config
 and add the "warmr" server it prints to your MCP settings (Claude Code: claude mcp add-json -s user warmr '<the warmr object>'; Codex: codex mcp add warmr -- <its command and args>). The MCP needs Node.js 18 or newer. If Node is missing, offer to install it, or carry on with warmrctl alone. If bootstrap itself is not recognized, use the two-step fallback instead:
   /Applications/Warmr.app/Contents/MacOS/warmrctl install --user
-  warmrctl skill install
+  /Applications/Warmr.app/Contents/MacOS/warmrctl skill install
 
 Then, if the warmr tools are not in your tool list yet, ask me to restart you so they load (Claude Code: /exit, then claude --continue; Codex: codex resume --last). From then on, use the Warmr MCP first: call warmr.setup.status and follow its next action, and use warmr.diagnose and the warmr.repair tools when something is wrong. Use warmrctl only for steps the MCP has no tool for. Read the "warmr" skill for the full flow, walk me through each remaining step, do the shell and build parts for me, and point me to the right short video for the few taps only I can do (Trust the phone, Developer Mode, Xcode signing, logging into TikTok).
 
@@ -57,9 +57,9 @@ If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step f
   </Step>
   <Step title="Install the Warmr agent skill">
     ```bash
-    warmrctl skill install
+    /Applications/Warmr.app/Contents/MacOS/warmrctl skill install
     ```
-    Copies the Warmr setup skill into `~/.claude/skills/warmr/` so your own Claude Code knows exactly how to set Warmr up and operate it.
+    Uses the full path because `~/.local/bin` may not be on your `PATH` yet. Copies the Warmr setup skill into `~/.claude/skills/warmr/` so your own Claude Code knows exactly how to set Warmr up and operate it.
   </Step>
   <Step title="Connect the Warmr MCP">
     Follow the next section.
