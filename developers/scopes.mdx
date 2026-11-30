@@ -1,6 +1,6 @@
 ---
 title: Scopes
-description: The full Warmr Cloud API scope list and the endpoints each scope unlocks. Nine default scopes, four opt-in secret-bearing scopes, and a 403 on a missing scope.
+description: The full Warmr Cloud API scope list and the endpoints each scope unlocks. Nine scopes ticked by default on the Developers page, four opt-in secret-bearing scopes, and a 403 on a missing scope.
 ---
 
 # Scopes
@@ -9,7 +9,7 @@ Status: Current (Rack and Scale).
 
 Every `/v1` endpoint requires a **scope** carried by your API key. A call whose key lacks the required scope returns `403 forbidden`.
 
-A newly minted key gets the **default set** below. The **opt-in** scopes must be requested explicitly at mint time. Webhooks and keys are opt-in because they are **secret-bearing surfaces** — a leaked default-scope key should not be able to reroute event deliveries or enumerate credentials.
+A key minted on the **Developers** page of the web app starts with the **default set** below already ticked; untick any you don't need. The **opt-in** scopes must be ticked explicitly. A key minted with nothing ticked gets only `runs:read`, `runs:write`, `accounts:read` and `usage:read`. Webhooks and keys are opt-in because they are **secret-bearing surfaces**: a leaked default-scope key should not be able to reroute event deliveries or enumerate credentials.
 
 <Note>
 A key minted before a scope existed does **not** gain it retroactively. Re-mint the key, or update its scopes, to pick up new surfaces.
@@ -17,7 +17,7 @@ A key minted before a scope existed does **not** gain it retroactively. Re-mint 
 
 ## Default scopes (9)
 
-Present on every newly minted key.
+Ticked by default when you mint a key on the Developers page.
 
 | Scope | Endpoints |
 |---|---|
