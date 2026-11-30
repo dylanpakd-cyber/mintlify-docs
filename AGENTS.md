@@ -26,7 +26,7 @@ Each row names one check and who acts.
 | Xcode installed and selected | Agent checks. The user runs the one `sudo` command in the agent rules below. |
 | Mac kept awake: no system sleep, display sleep or disk sleep | Agent |
 | Powered USB hub: required from 4 iPhones | User |
-| Open-file limit: Warmr raises its own limit at launch. Act only on the `open_file_limit_low` finding from `warmrctl doctor`. | Agent |
+| Open-file limit: Warmr raises its own limit at launch. Act only on the `open_file_limit_low` finding from `warmr.diagnose` (or `warmrctl doctor`). | Agent |
 
 #### iPhone (step 2)
 
@@ -45,7 +45,7 @@ Each row names one check and who acts.
 | Sign in at https://app.warmr.so | User |
 | Download and install the Warmr Mac app | User |
 | Activate the license | User pastes the key into the app, never into chat |
-| Wire up `warmrctl` with `bootstrap`, then check `setup status`. The full commands are in Steps 3.4 and 3.5 of the prompt. | Agent |
+| Wire up `warmrctl`, the skill and the Warmr MCP with `bootstrap`, restart so the `warmr` tools load, then call `warmr.setup.status` (or run `warmrctl setup status`). The full steps are in Steps 3.4 and 3.5 of the prompt. | Agent |
 
 #### Per phone (step 4)
 
@@ -70,6 +70,7 @@ Each row names one check and who acts.
 - Never ask for or store passwords, Apple ID credentials, device passcodes or the license key in chat.
 - Never run a command with `sudo` before you explain it. The only one is `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`, and the user runs it.
 - Stop and ask the user whenever a step needs a physical action on the phone.
+- Use the Warmr MCP tools first. Run `warmrctl` only when the MCP is not connected or has no tool for the step.
 - Run the setup in a local Terminal on the Mac that runs Warmr. Never run it over SSH or from a cloud agent.
 
 ## Editing these docs
