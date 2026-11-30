@@ -68,10 +68,10 @@ If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step f
 
 ## The Warmr MCP
 
-The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 2.0.3, phone tools (`warmr.phone.*`). Your agent uses these tools first and runs `warmrctl` only for steps with no tool, such as installing the runner.
+The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). Your agent uses these tools first and runs `warmrctl` only for steps with no tool, such as installing the runner.
 
 - **Node.js 18 or newer** is required. Check with `node --version`. Without Node, your agent sets up Warmr with `warmrctl` alone.
-- **What your agent can do.** From Warmr 2.0.3, `bootstrap` connects the full MCP. Your agent can read setup, status and runs; diagnose problems; start or stop runs and edit settings; check and fix where Warmr taps on each iPhone; and borrow an idle iPhone to read its screen, tap safe buttons, scroll and open TikTok or Instagram.
+- **What your agent can do.** From Warmr 3.0, `bootstrap` connects the full MCP. Your agent can read setup, status and runs; diagnose problems; start or stop runs and edit settings; check and fix where Warmr taps on each iPhone; and borrow an idle iPhone to read its screen, tap safe buttons, scroll and open TikTok or Instagram.
 - **What it never does.** The phone tools never post, like, follow, comment or type. A run always takes the phone back.
 - **It asks first.** Your agent is told to say what it will do and wait for your yes before it changes Warmr or touches a phone.
 - **Off switches.** `touch ~/.warmr-mcp-kill` stops the MCP's actions. `defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO` turns agent phone actions off.
