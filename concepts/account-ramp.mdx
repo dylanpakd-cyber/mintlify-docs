@@ -1,44 +1,42 @@
 ---
-title: "Account ramp: easing a new account into your posting rotation"
+title: "Account ramp: the warm-up before a new account posts"
 sidebarTitle: "Account ramp"
-description: "Warmr's ramp schedule spreads a new account's first days of activity and builds posting volume gradually, on a cadence you configure."
+description: "What Warmr does during a new account's warm-up in Incubator, how long it lasts, and why Warmr does not post for the account until it ends."
 ---
 
-A brand-new account has no posting history, and most operators would rather not go from zero to forty posts a day on the same afternoon they set the device up. Warmr's ramp handles that pacing for you: instead of dropping a fresh account straight into your full posting rotation, it eases the account in over a number of days you choose, then hands it to the scheduler at full volume.
+When you add an account as **Brand new** (or **Aged, but dormant**) in Incubator, Warmr warms it up before it posts. You pick the length for a brand-new account: 3, 5 or 7 days. Warmr does not post for the account until the warm-up ends. An account you add as **Aged, active** skips the warm-up and goes straight into Autopilot. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
 
-The ramp is optional and fully configurable. If you would rather post immediately, you can.
+## What a warm-up session does
 
-## The four ramp actions
+Each day Warmr runs up to three sessions on your iPhone, through the TikTok or Instagram app.
 
 <CardGroup cols={2}>
-  <Card title="Scroll" icon="scroll">
-    Warmr drives your iPhone to scroll the platform's home feed, For You page, or timeline for a set amount of time. Session length and pause durations vary so the schedule isn't identical every day.
+  <Card title="Scroll and watch" icon="scroll">
+    Warmr scrolls the feed and watches videos.
   </Card>
-  <Card title="Like" icon="heart">
-    During scroll sessions, Warmr taps the like button on a proportion of the content it encounters. You set the rate.
+  <Card title="Like and save" icon="heart">
+    Warmr likes some of the videos it watches. On TikTok it also saves some. On Instagram it reposts a few.
   </Card>
   <Card title="Follow" icon="user-plus">
-    Warmr follows a small number of accounts per session, paced across the session rather than in a burst.
+    Warmr follows some creators.
   </Card>
   <Card title="Search" icon="search">
-    Warmr runs keyword searches relevant to your niche, browses the results, and interacts with a subset. This is how you tell the account's recommendation feed what the account is about, which is what makes later scroll sessions relevant.
+    On training days, Warmr searches the niche terms you gave it and scrolls the results. If you gave no terms, it warms the feed only.
   </Card>
 </CardGroup>
 
-## How Warmr sequences these actions
+Warmr never types a comment during a warm-up.
 
-Warmr doesn't run the four actions in a fixed order. Each session is assembled with variation in timing, action mix, and duration, so each session in your logs reads like its own session, not one scripted loop.
+## Warm-up around each post
+
+After an account graduates, a posting slot can also run a short warm-up session before the post and another one after it. This is a setting on the posting template.
 
 ## Why physical iPhones
 
 Warmr runs entirely on physical iPhones you own, via on-screen taps. There are no API calls, no browser automation, and no emulators. Two practical consequences: you never hand your logins to a third party or paste an API key anywhere, and the app works through the same interface you do, so it keeps working when a platform changes something an unofficial API would have depended on.
 
-## Ramp activity around each post
-
-The ramp isn't only a first-week phase. Each time Warmr executes a posting slot, you can have it run a short activity session before the post goes out and again afterwards, so an account that posts daily also has daily activity rather than being dormant between uploads. This is configurable per account.
-
 <Tip>
-  Keeping your iPhones running lets Warmr spread activity across the whole day instead of compressing it into the window your Mac happens to be awake.
+  Keep your iPhones plugged in and your Mac awake, so Warmr can run each day's sessions.
 </Tip>
 
 <Note>

@@ -1,37 +1,41 @@
 ---
-title: "How Warmr manages your social media account lifecycle"
+title: "How Warmr moves an account from new to posting"
 sidebarTitle: "Account Lifecycle"
-description: "Learn how Warmr takes a brand-new social account through ramp, maturity, and ongoing healthy posting with no manual work required."
+description: "What Warmr does with a new account: a warm-up in Incubator that you pick (3, 5 or 7 days), no posting until it graduates, then posting on your schedule in Autopilot."
 ---
 
-Every account you add to Warmr moves through a predictable lifecycle, from its first login to a steady posting rotation. Warmr manages each transition for you: a new account can be held back from posting for a ramp period you configure, then joins the rotation, and keeps running light activity between posts rather than sitting dormant. You can shorten, lengthen, or skip the ramp per account.
+Every account you add starts from the choice you make in **Incubator** > **+ Add account**. That choice decides whether Warmr warms the account up before it posts.
 
-## The five lifecycle stages
+## Pick the account's age
+
+| Choice | What Warmr does |
+|---|---|
+| **Brand new** | A full warm-up in Incubator before Warmr posts for it. |
+| **Aged, active** | No Incubator. The account goes straight into Autopilot. Use it only for an account that was warmed recently and is still running. |
+| **Aged, but dormant** | A re-warm in Incubator, then it rejoins Autopilot. You pick how long it was quiet: 3 days for a couple of weeks or less, 4 days for a few weeks to a couple of months, and a full re-warm (6 days on TikTok, 5 on Instagram) for longer. Moving it to a different phone adds time. A re-warm is never longer than a full one. |
+
+## The stages
 
 <Steps>
-  <Step title="Fresh">
-    A fresh account is a brand-new login that you've just added to Warmr. At this stage, the account has no posting history and no established trust signals with the platform. Warmr deliberately blocks posting for fresh accounts. Your content queue will build up, but nothing goes out until the account matures. This is not a bug; it's the single most important guardrail Warmr provides.
+  <Step title="Incubating">
+    A brand-new account warms up for the length you pick: **3 days** (Quick), **5 days** (Standard, the default) or **7 days** (Thorough). The picker works the same on TikTok and Instagram. Each day Warmr runs up to three warm-up sessions on your iPhone. See [Account ramp](/concepts/account-ramp) for what a session does.
+
+    Warmr does not post for an account while it is incubating. A post queued for it is skipped.
+
+    On TikTok, Incubator asks you partway through to post one slideshow yourself and report how many views it got. A clear result can end the warm-up sooner. A low or unclear result adds one day. After three low or unclear results, the account does not graduate unless you choose **Keep trying**.
   </Step>
-  <Step title="Ramped in">
-    Once Warmr begins its daily ramp sessions, the account enters the ramping-up stage. Warmr drives your real iPhone to scroll feeds, like content, follow accounts, and run searches, every day, on a realistic cadence. These actions accumulate trust signals that tell the platform this is an active, genuine user. See [Ramp](/concepts/account-ramp) for a full breakdown of each action.
+  <Step title="Graduated">
+    The account graduates into Autopilot on its own once it has run as many successful warm-up days as its length and that many calendar days have passed. A day with no successful session does not count, so the warm-up can take longer than the number you picked.
+
+    After 3 successful days, a 5 or 7 day warm-up also offers **Graduate now** in the account's actions. It ends the warm-up early, at a lower warm-up score. Graduating early is your choice; Warmr does not do it for you.
   </Step>
-  <Step title="Matured">
-    After sufficient ramp activity, Warmr determines the account has passed the platform's trust thresholds and marks it as matured. A matured account joins your active posting rotation. The exact time this takes varies by platform and account history. Warmr monitors the signals automatically and advances the account when it's ready.
-  </Step>
-  <Step title="Kept active">
-    Maturity isn't a destination. It's a state you maintain. Accounts that aren't scheduled to post can keep running a light daily activity session, so they are not sitting completely idle between posting periods. This is configurable per account and can be turned off.
-  </Step>
-  <Step title="Posting">
-    When an account enters a posting slot, Warmr doesn't just upload your content and move on. Every post cycle is wrapped in ramp activity: the account engages naturally before the post goes out, and again afterward. This makes each posting event look like a natural moment in a busy user's day, not a robotic upload.
+  <Step title="Posting in Autopilot">
+    After it graduates, Warmr posts for the account on the schedule you set. A posting slot can also run a short warm-up session before and after the post (see [Account ramp](/concepts/account-ramp)).
   </Step>
 </Steps>
 
-<Warning>
-  Never force a fresh account into posting before it matures. Warmr blocks this automatically, but bypassing the ramp phase dramatically increases ban risk.
-</Warning>
-
 <Note>
-  The time it takes an account to move from fresh to matured varies by platform and the age of the account. Newer accounts on stricter platforms like TikTok typically require longer ramp windows than older accounts on more lenient platforms. Warmr monitors trust signals continuously and advances each account when, and only when, it's ready. You don't need to track this manually.
+  The warm-up is timed: graduation depends on the days above and your TikTok view reports, not on anything Warmr reads from the platform about your account. Warmr cannot guarantee reach or account standing, and no tool can.
 </Note>
 
-For a detailed look at what happens during the ramp phase and why each action matters, see [Account Ramp](/concepts/account-ramp).
+For what each warm-up session does, see [Account ramp](/concepts/account-ramp).

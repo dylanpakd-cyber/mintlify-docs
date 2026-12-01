@@ -23,7 +23,7 @@ Mint a `wk_live_…` key in the **Developers** tab of the Warmr app (or the web 
 
 Pick the [scopes](/developers/scopes) the key needs **at mint time** — a key never gains a scope it wasn't minted with:
 
-- **9 default scopes** cover runs, accounts, uploads, schedules, usage, and devices — enough to register an account, enqueue runs, and post clips.
+- The **Developers** page ticks **9 scopes** by default (runs, accounts, uploads, schedules, usage, devices), enough to register an account, enqueue runs, and post clips. Keep them ticked: a key minted with nothing ticked gets only `runs:read`, `runs:write`, `accounts:read` and `usage:read`.
 - **4 opt-in scopes** (`webhooks:read` / `webhooks:write`, `health:read`, `keys:read`) are secret-bearing and must be requested explicitly.
 
 ## 3. Set the three deployment values
@@ -42,7 +42,7 @@ Every caller needs three **deployment-specific** values — there is no canonica
 
 ## 4. Make your first call
 
-With the [SDK](/developers/sdk-quickstart), the key → session exchange (and its caching and refresh) is handled for you:
+The [SDK](/developers/sdk-quickstart) is planned and not on npm yet, so `npm install @warmr/sdk` does not work today. Until it ships, call `/v1` over HTTP with the exchange and Bearer flow in [Authentication](/developers/authentication). For reference, this is the planned SDK version of a first call, where the key to session exchange (and its caching and refresh) is handled for you:
 
 ```ts
 import { WarmrClient } from "@warmr/sdk";
@@ -92,5 +92,5 @@ An API session **enqueues and reads** — it never drives a device. A server-sid
 
 - [Authentication](/developers/authentication) — the exchange, token caching, and rate limits in detail.
 - [Scopes](/developers/scopes) — the full scope list and what each endpoint requires.
-- [SDK quickstart](/developers/sdk-quickstart) — install `@warmr/sdk` and walk the full posting flow.
+- [SDK quickstart](/developers/sdk-quickstart): the planned `@warmr/sdk` interface (Planned: not on npm yet).
 - [Runs](/developers/runs) — enqueue, batch, list, cancel, retry.

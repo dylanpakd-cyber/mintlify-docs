@@ -1,15 +1,17 @@
 ---
 title: SDK quickstart
-description: Install @warmr/sdk, construct a WarmrClient, register an account, enqueue a warm_up, poll a run, and post a clip with the three-step upload flow.
+description: Planned. The @warmr/sdk interface for the Warmr Cloud API. The package is not on npm yet; use the HTTP API for now.
 ---
 
 # SDK quickstart
 
-Status: Current (Rack and Scale).
+Status: Planned. `@warmr/sdk` is not published to npm yet, so `npm install @warmr/sdk` does not work today. Until it ships, call `/v1` over HTTP: see [Authentication](/developers/authentication) and [Runs](/developers/runs). This page shows the planned SDK interface.
 
-`@warmr/sdk` is the official TypeScript SDK for the Warmr Cloud API. It has zero runtime dependencies (it uses the platform `fetch` and Web Crypto), typed methods for every `/v1` route, and it handles the [key → org-session exchange](/developers/authentication) — including caching and automatic refresh — for you.
+`@warmr/sdk` will be the official TypeScript SDK for the Warmr Cloud API. As planned, it has zero runtime dependencies (it uses the platform `fetch` and Web Crypto), typed methods for every `/v1` route, and it handles the [key → org-session exchange](/developers/authentication), including caching and automatic refresh, for you.
 
-## Install
+## Install (once published)
+
+This command returns a 404 until the package is on npm.
 
 ```bash
 npm install @warmr/sdk

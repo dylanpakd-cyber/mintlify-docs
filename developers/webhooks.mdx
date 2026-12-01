@@ -107,7 +107,7 @@ The body:
 
 ## Verify the signature
 
-Recompute the HMAC over the **raw** request body — not the re-serialized JSON, since whitespace and key order must match — and compare in constant time. The SDK's `sdk/src/webhooks.ts` exposes two helpers:
+Recompute the HMAC over the **raw** request body (not the re-serialized JSON, since whitespace and key order must match), and compare in constant time. The planned SDK (not on npm yet) will expose two helpers for this; until it ships, use the Node version further down:
 
 ```ts
 import { verifyWebhookSignature, constructWebhookEvent } from "@warmr/sdk/webhooks";
