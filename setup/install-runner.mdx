@@ -90,6 +90,10 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
   <Tab title="Sign via Xcode (free Apple ID)">
     No paid account? Sign the runner yourself in Xcode with any Apple ID. It's a few more clicks, and the signature lasts 7 days before you re-sign.
 
+    <Warning>
+      **The one step everyone gets wrong:** after you sign the project, install the runner with **Product → Test (`⌘U`)** — **never the ▶ Run button (`⌘R`)**. They look interchangeable but they aren't: `⌘U` builds and installs the **automation runner** (the WebDriverAgentRunner test bundle); ▶ Run installs an **empty placeholder app** instead, and then your warmups silently can't connect. If you only remember one thing on this page, remember **⌘U, not ▶**.
+    </Warning>
+
     <Step title="Add your Apple ID to Xcode first">
       Open **Xcode → Settings → Accounts** (`⌘,`), click **+**, choose **Apple ID**, and sign in. Your name appears as a **Personal Team**: that's your free signing team. If you have two-factor auth, enter the code Apple pushes to your trusted device.
     </Step>
