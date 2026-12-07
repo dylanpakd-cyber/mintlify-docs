@@ -10,9 +10,10 @@ Warmr runs on your Mac and drives your iPhones over USB. This page covers what y
 
 Warmr is a **Mac-only** app. There is no Windows version.
 
-- **Apple Silicon**: M1, M2, M3, or M4. **Intel Macs are not supported.**
-- **macOS 14 or later.**
-- On-device screen recognition runs on the Apple Silicon Neural Engine, which keeps sessions fast even across many iPhones at once.
+- **Recommended: Apple Silicon** (M1, M2, M3, M4 or newer) on **macOS 14 or later**. This is what Warmr is built and tested on. On-device screen recognition runs on the Apple Silicon Neural Engine, which keeps sessions fast even across many iPhones at once.
+- **Older Macs may work: Intel Macs and macOS 13 (Ventura).** The app installs and runs on them, but they are less tested. Known limits:
+  - Screen recognition is built for the Apple Silicon Neural Engine, so warmups can run slower on an Intel Mac.
+  - On macOS 13, the newest Xcode Apple allows is Xcode 15.2. Warmr needs Xcode 15 or newer, so Xcode 15.2 works for the runner.
 
 ### How many iPhones a Mac can drive
 
@@ -29,7 +30,7 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
 ### Also needed
 
-- **Xcode** (Mac, free from the Mac App Store), to install the Warmr runner with a free Apple ID. Open it once after installing so it finishes first-launch setup.
+- **Xcode 15 or newer** (Mac, free from the Mac App Store), to install the Warmr runner with a free Apple ID. Open it once after installing so it finishes first-launch setup.
 - **An Apple ID**: a free one works; a paid Apple Developer account ($99/year) makes runner installs one-button and removes weekly re-signing.
 - **Physical iPhones you own**: Warmr drives real devices; emulators, cloud phones, and virtual machines are not supported. See [Connect iPhones](/setup/iphones) for supported models.
 
