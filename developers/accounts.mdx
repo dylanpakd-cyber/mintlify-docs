@@ -1,6 +1,6 @@
 ---
 title: Accounts
-description: Register and list the social account handles in your org. Credentials and proxies stay on your Mac — bring-your-own-fleet.
+description: Register and list the social account handles in your org. Credentials and proxies stay on your Mac (bring-your-own-fleet).
 ---
 
 # Accounts
@@ -12,7 +12,7 @@ An **account** is a social handle registered so runs can target it. Every [run](
 All paths are relative to `<baseUrl>/v1` and require `Authorization: Bearer`. Reads need [`accounts:read`](/developers/scopes); writes need `accounts:write`.
 
 <Note>
-Credentials and proxies are **never** accepted over `/v1` — you register only the handle. Login state and per-account proxies stay on your Mac, where your own connected iPhones execute the work (bring-your-own-fleet).
+Credentials and proxies are **never** accepted over `/v1`; you register only the handle. Login state and per-account proxies stay on your Mac, where your own connected iPhones execute the work (bring-your-own-fleet).
 </Note>
 
 ## Endpoints
@@ -22,12 +22,12 @@ Credentials and proxies are **never** accepted over `/v1` — you register only 
 | `GET /v1/accounts` | `accounts.list()` | `accounts:read` |
 | `POST /v1/accounts` | `accounts.create(req)` | `accounts:write` |
 
-## Register an account — `POST /v1/accounts`
+## Register an account: `POST /v1/accounts`
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `platform` | string | yes | One of `tiktok` / `instagram` / `x` / `reddit` / `linkedin`. |
-| `username` | string | yes | 1–64 chars matching `^[A-Za-z0-9._-]{1,64}$`; a leading `@` is stripped server-side. |
+| `username` | string | yes | 1 to 64 chars matching `^[A-Za-z0-9._-]{1,64}$`; a leading `@` is stripped server-side. |
 
 Returns `201` with `{ "account": Account }`. A handle already registered on that platform returns `409 conflict`; an invalid platform or username returns `422 invalid_request`.
 
@@ -39,9 +39,9 @@ await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
 **X accounts** need one more step: the operator must set the target app in Warmr's Settings on the Mac before X runs will execute. TikTok and Instagram accounts always resolve from the roster. See [Runs → target app resolution](/developers/runs#target-app-resolution).
 </Note>
 
-## List accounts — `GET /v1/accounts`
+## List accounts: `GET /v1/accounts`
 
-Returns `{ "accounts": Account[] }`, org-scoped by row-level security — you only ever see your own org's handles.
+Returns `{ "accounts": Account[] }`, org-scoped by row-level security; you only ever see your own org's handles.
 
 ## The Account object
 
@@ -57,6 +57,6 @@ Returns `{ "accounts": Account[] }`, org-scoped by row-level security — you on
 
 ## Next
 
-- [Runs](/developers/runs) — enqueue a warm_up or post against a registered account.
-- [Content uploads](/developers/content) — stage a clip to post.
-- [SDK quickstart](/developers/sdk-quickstart) — register, enqueue, and post end to end.
+- [Runs](/developers/runs): enqueue a warm_up or post against a registered account.
+- [Content uploads](/developers/content): stage a clip to post.
+- [SDK quickstart](/developers/sdk-quickstart): register, enqueue, and post end to end.

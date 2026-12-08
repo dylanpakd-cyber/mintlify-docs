@@ -33,14 +33,14 @@ const warmr = new WarmrClient({
 ```
 
 <Note>
-`baseUrl`, `exchangeUrl`, and `publishableKey` are **deployment-specific** and required — there is no canonical public URL baked in. `https://app.warmr.so` is a placeholder; substitute your own origin. If `exchangeUrl` is omitted the SDK falls back to `${baseUrl}/functions/v1/exchange-api-key-for-session`, which is only correct when your `baseUrl` also fronts the Supabase functions. Get these wrong and the first call throws a `WarmrAuthError`.
+`baseUrl`, `exchangeUrl`, and `publishableKey` are **deployment-specific** and required; there is no canonical public URL baked in. `https://app.warmr.so` is a placeholder; substitute your own origin. If `exchangeUrl` is omitted the SDK falls back to `${baseUrl}/functions/v1/exchange-api-key-for-session`, which is only correct when your `baseUrl` also fronts the Supabase functions. Get these wrong and the first call throws a `WarmrAuthError`.
 </Note>
 
 The first call triggers the exchange; the session token is then cached and re-exchanged automatically as it nears expiry (and once on any `401`).
 
 ## Register an account
 
-Register a handle once. Credentials and proxies are **not** accepted here — bring-your-own-fleet keeps those secrets on your Mac.
+Register a handle once. Credentials and proxies are **not** accepted here. Bring-your-own-fleet keeps those secrets on your Mac.
 
 ```ts
 await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
@@ -51,7 +51,7 @@ await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
 ## Enqueue a warm-up and poll it
 
 ```ts
-// Enqueue — your connected iPhone picks it up.
+// Enqueue: your connected iPhone picks it up.
 const run = await warmr.runs.create({
   type: "warm_up",
   account_username: "myhandle",
@@ -101,7 +101,7 @@ const post = await warmr.runs.create(
 ```
 
 <Note>
-If confirm returns `422 upload_object_missing`, the upload PUT never landed. That error is **recoverable** — re-upload the bytes with the signed URL, then confirm again. If the signed token has expired, re-issue with `content.uploads.create` first.
+If confirm returns `422 upload_object_missing`, the upload PUT never landed. That error is **recoverable**: re-upload the bytes with the signed URL, then confirm again. If the signed token has expired, re-issue with `content.uploads.create` first.
 </Note>
 
 ## Errors
@@ -115,7 +115,7 @@ try {
   await warmr.runs.cancel(id);
 } catch (e) {
   if (e instanceof WarmrApiError && e.code === "conflict") {
-    // The run was already claimed/running — it can't be canceled via the API.
+    // The run was already claimed/running, so it can't be canceled via the API.
   }
 }
 ```
@@ -124,7 +124,7 @@ Common codes: `unauthorized` (401), `forbidden` (403, incl. the airlock and a mi
 
 ## Next
 
-- [Runs](/developers/runs) — enqueue, batch, list, get, cancel, retry.
-- [Schedules](/developers/schedules) — standing recurring cadences.
-- [Webhooks](/developers/webhooks) — subscribe and verify signatures.
-- [Scopes](/developers/scopes) — which scope each method needs.
+- [Runs](/developers/runs): enqueue, batch, list, get, cancel, retry.
+- [Schedules](/developers/schedules): standing recurring cadences.
+- [Webhooks](/developers/webhooks): subscribe and verify signatures.
+- [Scopes](/developers/scopes): which scope each method needs.

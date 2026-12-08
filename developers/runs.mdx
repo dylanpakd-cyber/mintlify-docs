@@ -1,13 +1,13 @@
 ---
 title: Runs
-description: The runs resource — enqueue a warm_up or post, bulk-enqueue a batch, list, get, cancel, and retry, with idempotency-key support and the full Run object.
+description: "The runs resource: enqueue a warm_up or post, bulk-enqueue a batch, list, get, cancel, and retry, with idempotency-key support and the full Run object."
 ---
 
 # Runs
 
 Status: Current (Rack and Scale).
 
-A **run** is one unit of automation work — a `warm_up` or a `post` — that your own connected iPhone picks up and executes. The API enqueues and reads; the [airlock](/developers/overview#the-bring-your-own-fleet--airlock-model) keeps the API session off the device itself.
+A **run** is one unit of automation work (a `warm_up` or a `post`) that your own connected iPhone picks up and executes. The API enqueues and reads; the [airlock](/developers/overview#the-bring-your-own-fleet--airlock-model) keeps the API session off the device itself.
 
 All paths are relative to `<baseUrl>/v1` and require `Authorization: Bearer`. Reads need [`runs:read`](/developers/scopes); writes need `runs:write`.
 
@@ -22,7 +22,7 @@ All paths are relative to `<baseUrl>/v1` and require `Authorization: Bearer`. Re
 | `POST /v1/runs/{id}/cancel` | `runs.cancel(id)` | `runs:write` |
 | `POST /v1/runs/{id}/retry` | `runs.retry(id, { reschedule_now? })` | `runs:write` |
 
-## Enqueue a run — `POST /v1/runs`
+## Enqueue a run: `POST /v1/runs`
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Returns `202` with `{ "run": Run }`.
 
 ### Idempotency
 
-Send an `Idempotency-Key` header (recommended for a `post`): a duplicate key returns the original run (`200`) instead of creating a second post. **The key must be a UUID** — any other format is rejected up front with `422 invalid_request`.
+Send an `Idempotency-Key` header (recommended for a `post`): a duplicate key returns the original run (`200`) instead of creating a second post. **The key must be a UUID**; any other format is rejected up front with `422 invalid_request`.
 
 ```ts
 const run = await warmr.runs.create({
@@ -50,16 +50,16 @@ const run = await warmr.runs.create({
 
 ### Target app resolution
 
-The platform a run executes against is derived from your **org's account roster at dispatch** — the runner looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`** — the platform comes from the roster, never from the API caller.
+The platform a run executes against is derived from your **org's account roster at dispatch**: the runner looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`**; the platform comes from the roster, never from the API caller.
 
-## Bulk-enqueue — `POST /v1/runs/batch`
+## Bulk-enqueue: `POST /v1/runs/batch`
 
-Stages N explicit clips as `post` runs for a **single account**, spreading them over time per `cadence` (each `scheduled_at` is folded in at enqueue — one clip becomes one run). Each item's `upload_id` is its per-row idempotency key, so a **replayed batch is a no-op**; `enqueued` may be less than `requested` when some uploads were already staged. The per-account/day cap returns `413`. The airlock is unchanged — this only enqueues.
+Stages N explicit clips as `post` runs for a **single account**, spreading them over time per `cadence` (each `scheduled_at` is folded in at enqueue, so one clip becomes one run). Each item's `upload_id` is its per-row idempotency key, so a **replayed batch is a no-op**; `enqueued` may be less than `requested` when some uploads were already staged. The per-account/day cap returns `413`. The airlock is unchanged: this only enqueues.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `account_username` | string | yes | The one account for the whole batch. |
-| `items` | array | yes | 1–200 items; each `{ upload_id, caption?, disposition? }`. |
+| `items` | array | yes | 1 to 200 items; each `{ upload_id, caption?, disposition? }`. |
 | `type` | `"post"` | no | Defaults to `post`. |
 | `device_udid` | string | no | Pin to an org device. |
 | `cadence` | object | no | `{ "kind": "now" \| "daily" \| "thrice" \| "custom", "intervalHours"? }`. `intervalHours` is required for `kind=custom`. |
@@ -68,19 +68,19 @@ Stages N explicit clips as `post` runs for a **single account**, spreading them 
 
 Returns `202` (`200` on an idempotent replay) with `{ "batch": BatchResult, "runs": Run[] }`. `BatchResult` = `{ account_username, type, requested, enqueued, first_at, last_at }`.
 
-## List runs — `GET /v1/runs`
+## List runs: `GET /v1/runs`
 
-Query: `status` (public status), `account` (exact `account_username`), `limit` (1–200, default 50). Returns `{ "runs": Run[] }`, newest first, org-scoped by RLS.
+Query: `status` (public status), `account` (exact `account_username`), `limit` (1 to 200, default 50). Returns `{ "runs": Run[] }`, newest first, org-scoped by RLS.
 
-## Get a run — `GET /v1/runs/{id}`
+## Get a run: `GET /v1/runs/{id}`
 
 Returns `{ "run": Run }`, or `404 not_found`.
 
-## Cancel a run — `POST /v1/runs/{id}/cancel`
+## Cancel a run: `POST /v1/runs/{id}/cancel`
 
-Only a **queued** run can be canceled via the API. A claimed / running / terminal run returns `409 conflict` — a device owns it, and the airlock blocks releasing it. Returns `{ "run_id", "status": "canceled", "result" }`.
+Only a **queued** run can be canceled via the API. A claimed / running / terminal run returns `409 conflict`, because a device owns it, and the airlock blocks releasing it. Returns `{ "run_id", "status": "canceled", "result" }`.
 
-## Retry a run — `POST /v1/runs/{id}/retry`
+## Retry a run: `POST /v1/runs/{id}/retry`
 
 Requeue a **failed or canceled** run. Body: `{ "reschedule_now": boolean }` (optional). Returns `{ "run_id", "status": "queued", "result" }`. If the post's clip already went out, returns `409 source_consumed`; if the run is not in a requeueable state, `409 conflict`.
 
@@ -108,6 +108,6 @@ Status mapping: internally `done` is surfaced as `succeeded`; every other state 
 
 ## Next
 
-- [Schedules](/developers/schedules) — standing recurring cadences instead of one-off runs.
-- [Webhooks](/developers/webhooks) — get notified on `run.completed` / `run.failed`.
-- [SDK quickstart](/developers/sdk-quickstart) — the posting flow that produces an `upload_id`.
+- [Schedules](/developers/schedules): standing recurring cadences instead of one-off runs.
+- [Webhooks](/developers/webhooks): get notified on `run.completed` / `run.failed`.
+- [SDK quickstart](/developers/sdk-quickstart): the posting flow that produces an `upload_id`.

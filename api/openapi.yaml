@@ -52,7 +52,7 @@ tags:
   - name: webhooks
     description: Subscribe to run.completed / run.failed events and manage deliveries. Opt-in, secret-bearing (webhooks:read / webhooks:write).
   - name: keys
-    description: List your org's API keys — metadata only, the secret is never returned. Opt-in keys:read.
+    description: List your org's API keys (metadata only, the secret is never returned). Opt-in keys:read.
   - name: health
     description: Lightweight org-scoped readiness probe. Opt-in health:read.
 
@@ -131,7 +131,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/RunEnvelope' }
         '200':
-          description: Idempotent replay — the original run for a duplicate Idempotency-Key.
+          description: Idempotent replay, the original run for a duplicate Idempotency-Key.
           headers:
             RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
             RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
@@ -178,7 +178,7 @@ paths:
         Stages N explicit clips as `post` runs for a single account, with the `cadence` spread folded
         into each run's `scheduled_at` at enqueue (one clip = one run). Each item's `upload_id` is its
         idempotency key, so a replayed batch is a no-op; `enqueued` may be less than `requested` when
-        some uploads were already staged. Per-account/day cap returns 413. The airlock is unchanged —
+        some uploads were already staged. Per-account/day cap returns 413. The airlock is unchanged:
         this only enqueues; the operator's own runner drains the queue.
       operationId: createRunBatch
       parameters:
@@ -199,7 +199,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/BatchEnvelope' }
         '200':
-          description: Idempotent replay — uploads already staged are returned, not re-enqueued.
+          description: Idempotent replay. Uploads already staged are returned, not re-enqueued.
           headers:
             RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
             RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
@@ -238,7 +238,7 @@ paths:
       operationId: cancelRun
       description: |
         Only a queued run can be canceled via API. A claimed/running/terminal run returns
-        409 — a device owns it and the airlock blocks releasing it.
+        409, because a device owns it and the airlock blocks releasing it.
       responses:
         '200':
           description: Canceled.
@@ -370,7 +370,7 @@ paths:
       summary: Soft-delete a schedule.
       description: >
         Sets status=deleted and cancels the schedule's future queued jobs (claimed/running complete).
-        Never a hard delete — history survives.
+        Never a hard delete; history survives.
       operationId: deleteSchedule
       responses:
         '200':
@@ -406,7 +406,7 @@ paths:
     post:
       tags: [schedules]
       summary: Resume a paused schedule.
-      description: Sets status back to active. Forward-only — slots canceled during pause are not back-filled.
+      description: Sets status back to active. Forward-only. Slots canceled during pause are not back-filled.
       operationId: resumeSchedule
       responses:
         '200':
@@ -552,13 +552,13 @@ paths:
   /v1/keys:
     get:
       tags: [keys]
-      summary: List the org's API keys (metadata only — never the secret).
+      summary: List the org's API keys (metadata only, never the secret).
       operationId: listKeys
       parameters:
         - name: include_revoked
           in: query
           required: false
-          description: Include revoked keys (default false — active only).
+          description: Include revoked keys (default false, active only).
           schema: { type: boolean, default: false }
       responses:
         '200':
@@ -585,7 +585,7 @@ paths:
       summary: Register a webhook endpoint. Requires webhooks:write.
       operationId: createWebhook
       description: |
-        The 201 body carries the HMAC signing `secret` — returned ONLY in this response,
+        The 201 body carries the HMAC signing `secret`, returned ONLY in this response,
         once, at creation (the column is unreadable to clients afterwards; GET/PATCH can
         never return it again). Store it immediately.
 
@@ -618,7 +618,7 @@ paths:
       operationId: updateWebhook
       description: |
         Patches any of url / events / active; at least one must be supplied (422 otherwise).
-        A new url is re-checked by the SSRF guard. `events: []` is rejected with 422 —
+        A new url is re-checked by the SSRF guard. `events: []` is rejected with 422:
         it would silently WIDEN the subscription to ALL events; to quiet a webhook set
         `active: false` instead. Never returns the signing secret.
       requestBody:
@@ -663,7 +663,7 @@ paths:
       operationId: testWebhook
       description: >
         Enqueues a signed `webhook.ping` event for this webhook and returns 202 with the
-        delivery id. Delivery is asynchronous — 202 means enqueued, not delivered; follow
+        delivery id. Delivery is asynchronous: 202 means enqueued, not delivered; follow
         the attempt at GET /v1/webhooks/{id}/deliveries.
       responses:
         '202':
@@ -1265,7 +1265,7 @@ components:
     UpdateWebhookRequest:
       type: object
       description: >
-        Partial patch — supply at least one of url/events/active (422 otherwise).
+        Partial patch: supply at least one of url/events/active (422 otherwise).
         events:[] is rejected with 422 (it would widen to ALL events); set active:false
         to quiet a webhook instead.
       properties:
@@ -1278,7 +1278,7 @@ components:
     WebhookWithSecret:
       type: object
       description: >
-        The create projection — the webhook plus its one-time signing secret. Carries NO
+        The create projection: the webhook plus its one-time signing secret. Carries NO
         created_at/updated_at (the create RPC does not return them; GET the webhook for
         timestamps).
       required: [webhook_id, url, events, active, secret]
@@ -1290,7 +1290,7 @@ components:
         secret:
           type: string
           description: >
-            The HMAC-SHA256 signing secret. Returned ONLY in the 201 create response —
+            The HMAC-SHA256 signing secret. Returned ONLY in the 201 create response;
             no later call can retrieve it. Store it immediately.
     WebhookEnvelope:
       allOf:

@@ -7,7 +7,7 @@ description: Subscribe to run.completed / run.failed events, manage webhooks ove
 
 Status: Current (Rack and Scale).
 
-Warmr can POST events to a URL you configure. Webhook management is an **opt-in, secret-bearing** surface: reads need [`webhooks:read`](/developers/scopes), everything else needs `webhooks:write` — neither is on a default key.
+Warmr can POST events to a URL you configure. Webhook management is an **opt-in, secret-bearing** surface: reads need [`webhooks:read`](/developers/scopes), everything else needs `webhooks:write`. Neither is on a default key.
 
 ## Event types
 
@@ -29,9 +29,9 @@ Warmr can POST events to a URL you configure. Webhook management is an **opt-in,
 | `GET /v1/webhooks/{id}/deliveries` | `webhooks.deliveries(id, { status?, limit? })` | `webhooks:read` |
 | `POST /v1/webhooks/deliveries/{id}/redrive` | `webhooks.redrive(id)` | `webhooks:write` |
 
-## Create a webhook — `POST /v1/webhooks`
+## Create a webhook: `POST /v1/webhooks`
 
-Body: `{ "url", "events"? }`. `url` must be a public `https://` URL — a private, loopback, or link-local host is rejected `422` by an SSRF guard. Returns `201`:
+Body: `{ "url", "events"? }`. `url` must be a public `https://` URL. A private, loopback, or link-local host is rejected `422` by an SSRF guard. Returns `201`:
 
 ```json
 {
@@ -46,10 +46,10 @@ Body: `{ "url", "events"? }`. `url` must be a public `https://` URL — a privat
 ```
 
 <Note>
-**The `secret` is shown exactly once — here.** Store it immediately; no later call (`GET`, `PATCH`) can ever return it. It is the HMAC key for `X-Warmr-Signature`. Deleting the webhook destroys the secret with the row.
+**The `secret` is shown exactly once, here.** Store it immediately; no later call (`GET`, `PATCH`) can ever return it. It is the HMAC key for `X-Warmr-Signature`. Deleting the webhook destroys the secret with the row.
 </Note>
 
-- **Omitting `events` subscribes to ALL events.** An explicit `"events": []` is rejected `422` (the empty set means "all", so an empty list is ambiguous — omit the field, or list the events you want).
+- **Omitting `events` subscribes to ALL events.** An explicit `"events": []` is rejected `422` (the empty set means "all", so an empty list is ambiguous; omit the field, or list the events you want).
 - The create response carries no `created_at` / `updated_at`; `GET /v1/webhooks` for timestamps.
 
 ```ts
@@ -60,19 +60,19 @@ const wh = await warmr.webhooks.create({
 save(wh.secret); // shown once, never again
 ```
 
-## Update — `PATCH /v1/webhooks/{id}`
+## Update: `PATCH /v1/webhooks/{id}`
 
-Partial update of any of `url`, `events`, `active` (at least one, else `422`). A new `url` is re-checked by the SSRF guard. `"events": []` is rejected `422` — it would silently widen the subscription to all events; **to quiet a webhook, set `"active": false`** instead. Returns `{ "webhook": Webhook }` (never the secret), or `404` if the webhook is not yours.
+Partial update of any of `url`, `events`, `active` (at least one, else `422`). A new `url` is re-checked by the SSRF guard. `"events": []` is rejected `422` because it would silently widen the subscription to all events; **to quiet a webhook, set `"active": false`** instead. Returns `{ "webhook": Webhook }` (never the secret), or `404` if the webhook is not yours.
 
-## Delete — `DELETE /v1/webhooks/{id}`
+## Delete: `DELETE /v1/webhooks/{id}`
 
-A **hard delete** — the delivery history cascades and the secret dies with the row (no undo). Returns `{ "webhook_id", "deleted": true }`.
+A **hard delete**: the delivery history cascades and the secret dies with the row (no undo). Returns `{ "webhook_id", "deleted": true }`.
 
-## Test — `POST /v1/webhooks/{id}/test`
+## Test: `POST /v1/webhooks/{id}/test`
 
-Enqueues a signed `webhook.ping` delivery and returns `202` with `{ "delivery_id" }`. **`202` means enqueued, not delivered** — the pump delivers asynchronously; follow the attempt at `GET /v1/webhooks/{id}/deliveries`.
+Enqueues a signed `webhook.ping` delivery and returns `202` with `{ "delivery_id" }`. **`202` means enqueued, not delivered**. The pump delivers asynchronously; follow the attempt at `GET /v1/webhooks/{id}/deliveries`.
 
-## Redrive — `POST /v1/webhooks/deliveries/{id}/redrive`
+## Redrive: `POST /v1/webhooks/deliveries/{id}/redrive`
 
 Re-queues a **dead** delivery for another attempt.
 
@@ -80,9 +80,9 @@ Re-queues a **dead** delivery for another attempt.
 
 Every delivery carries three headers:
 
-- `X-Warmr-Event` — the event type.
-- `X-Warmr-Event-Id` — a stable id; use it to **dedupe** (delivery is at-least-once).
-- `X-Warmr-Signature` — `sha256=<hmac-sha256(rawBody, secret)>`.
+- `X-Warmr-Event`: the event type.
+- `X-Warmr-Event-Id`: a stable id; use it to **dedupe** (delivery is at-least-once).
+- `X-Warmr-Signature`: `sha256=<hmac-sha256(rawBody, secret)>`.
 
 The body:
 
@@ -100,7 +100,7 @@ The body:
 
 ## Delivery guarantees
 
-- **At-least-once.** The same event may arrive more than once — dedupe on `X-Warmr-Event-Id`.
+- **At-least-once.** The same event may arrive more than once. Dedupe on `X-Warmr-Event-Id`.
 - **Retries.** A failed delivery retries with **exponential backoff + jitter**, up to **5 attempts over 72 hours**.
 - **Delivery status.** A delivery is `pending` while it still has attempts left within the window, then becomes `delivered` on success or `dead` once it exhausts the attempts or the 72-hour window.
 - **HTTPS + public only.** The target URL must be a public `https://` host; the SSRF guard blocks private, loopback, and link-local targets.
@@ -122,7 +122,7 @@ const event = await constructWebhookEvent(rawBody, sig, secret);
 // event.type: "run.completed" | "run.failed" | "webhook.ping"
 ```
 
-`verifyWebhookSignature` never throws on a bad or missing header — it returns `false`. `constructWebhookEvent` verifies and then parses, throwing on an invalid signature.
+`verifyWebhookSignature` never throws on a bad or missing header; it returns `false`. `constructWebhookEvent` verifies and then parses, throwing on an invalid signature.
 
 Without the SDK (Node):
 
@@ -134,5 +134,5 @@ const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig));
 
 ## Next
 
-- [Scopes](/developers/scopes) — the `webhooks:read` / `webhooks:write` opt-in.
-- [Runs](/developers/runs) — the runs whose completion these events report.
+- [Scopes](/developers/scopes): the `webhooks:read` / `webhooks:write` opt-in.
+- [Runs](/developers/runs): the runs whose completion these events report.
