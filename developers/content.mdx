@@ -51,7 +51,7 @@ await supabase.storage.from(up.bucket).uploadToSignedUrl(up.path, up.token, file
 | `upload_id` | string (UUID) | yes | From step 1. |
 | `account_username` | string | yes | Same handle as step 1. |
 | `filename` | string | yes | Same filename as step 1. |
-| `size_bytes` | integer | yes | Byte length of the uploaded file (`≥ 1`). |
+| `size_bytes` | integer | yes | Byte length of the uploaded file (at least `1`). |
 | `checksum_sha256` | string | no | Lowercase 64-hex, or omit. |
 | `storage_path` | string | no | If sent, must equal the `path` from step 1. |
 
@@ -77,5 +77,5 @@ To stage many clips for one account at once, use the [batch endpoint](/developer
 ## Next
 
 - [Runs](/developers/runs): enqueue the post that consumes the `upload_id`.
-- [SDK quickstart](/developers/sdk-quickstart): the full register → upload → post walkthrough.
+- [SDK quickstart](/developers/sdk-quickstart): the full walkthrough: register, upload, post.
 - [Accounts](/developers/accounts): register the handle a clip posts to.

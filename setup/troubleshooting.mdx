@@ -15,21 +15,21 @@ Most setup problems come down to a handful of causes. Find your symptom below an
 
 <AccordionGroup>
   <Accordion title='"Could not launch WarmrRunner" or "Untrusted Developer"'>
-    The developer certificate hasn't been trusted on the iPhone yet. On the device, go to **Settings → General → VPN & Device Management**, tap your developer profile, and tap **Trust**. Then click **Reinstall** in Warmr and start the run again.
+    The developer certificate hasn't been trusted on the iPhone yet. On the device, go to **Settings > General > VPN & Device Management**, tap your developer profile, and tap **Trust**. Then click **Reinstall** in Warmr and start the run again.
   </Accordion>
 
   <Accordion title='Xcode says "the test runner exited with code 45", or the runner icon opens then bounces back to the home screen'>
     **This is expected. The runner installed fine.** Two things to know first:
 
     - The runner has **no interface of its own.** Tapping its home-screen icon just opens a blank screen (or closes right away). That's normal: Warmr launches and drives the runner for you, so you never tap it.
-    - **"Exited with code 45" after ⌘U is not a failure.** The runner is a long-running automation host, so the ⌘U test never "finishes". You can ignore that message. The icon being on your phone means the install succeeded.
+    - **"Exited with code 45" after Command-U is not a failure.** The runner is a long-running automation host, so the Command-U test never "finishes". You can ignore that message. The icon being on your phone means the install succeeded.
 
     The one remaining step is to **trust the developer certificate** so iOS will actually run it:
 
-    1. **Settings → Privacy & Security → Developer Mode → On** (the phone restarts, then tap **Turn On**).
-    2. **Settings → General → VPN & Device Management → Developer App** → tap your Apple ID → **Trust** → confirm.
+    1. **Settings > Privacy & Security > Developer Mode > On** (the phone restarts, then tap **Turn On**).
+    2. **Settings > General > VPN & Device Management > Developer App**, tap your Apple ID, tap **Trust**, then confirm.
     3. Tap the **WarmrRunner** icon **once** (iOS won't let Warmr launch a developer app you've never opened by hand), then swipe it closed.
-    4. Back in Warmr → **Devices**, the phone goes green. Start a short warm-up to confirm.
+    4. Back in Warmr, the phone goes green in **Devices**. Start a short warm-up to confirm.
 
     Until you trust the certificate (and Developer Mode is on), iOS kills the runner the instant it launches. That is exactly what "code 45" and "opens then closes" both mean.
 
@@ -37,18 +37,18 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title="The runner installed, but warm-ups can't connect / nothing happens">
-    You almost certainly built with the **▶ Run button (`⌘R`)** instead of **Product → Test (`⌘U`)**. Run installs the app but **not** the automation runner. Open the project in Xcode, select the **WebDriverAgentRunner** scheme, and run **Product → Test (`⌘U`)** again. See [Install the runner](/setup/install-runner).
+    You almost certainly built with the **Run button (Command-R)** instead of **Product > Test (Command-U)**. Run installs the app but **not** the automation runner. Open the project in Xcode, select the **WebDriverAgentRunner** scheme, and run **Product > Test (Command-U)** again. See [Install the runner](/setup/install-runner).
   </Accordion>
 
   <Accordion title="Code-signature error on install / signing-team mismatch">
     Two common causes:
 
     1. **Team not set on both targets.** In Xcode, the **Team** must be set on **WarmrRunner** *and* **WarmrRunnerUITests**. Setting one doesn't set the other. Set both, then reinstall.
-    2. **A stale certificate for another team.** Open **Keychain Access → My Certificates**, delete any **Apple Development** certificates for teams you no longer use, then click **Reinstall** in Warmr.
+    2. **A stale certificate for another team.** Open **Keychain Access > My Certificates**, delete any **Apple Development** certificates for teams you no longer use, then click **Reinstall** in Warmr.
   </Accordion>
 
   <Accordion title='"Failed to register bundle identifier"'>
-    With a current runner project this shouldn't happen: when you pick your **Team** in Signing & Capabilities, the runner's bundle identifier becomes `com.<your-team-id>.warmrrunner` automatically, unique to your team, so there's nothing to collide with. **Don't edit the Bundle Identifier by hand**: a custom value stops Warmr from finding the runner you install. If you still hit this, you're on an old downloaded project: re-download via **Devices → Download Xcode Project**, then pick your Team again on **both** targets.
+    With a current runner project this shouldn't happen: when you pick your **Team** in Signing & Capabilities, the runner's bundle identifier becomes `com.<your-team-id>.warmrrunner` automatically, unique to your team, so there's nothing to collide with. **Don't edit the Bundle Identifier by hand**: a custom value stops Warmr from finding the runner you install. If you still hit this, you're on an old downloaded project: re-download via **Devices > Download Xcode Project**, then pick your Team again on **both** targets.
   </Accordion>
 
   <Accordion title='"Maximum App ID limit reached"'>
@@ -60,7 +60,7 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title='"Test connection" fails, or "This key is Individual"'>
-    The key was created on the **Individual Keys** tab. Re-create it on the **Team Keys** tab at **App Store Connect → Users and Access → Integrations**. Individual keys can't create signing profiles. Also double-check the **Issuer ID** and **Key ID** for typos.
+    The key was created on the **Individual Keys** tab. Re-create it on the **Team Keys** tab at **App Store Connect > Users and Access > Integrations**. Individual keys can't create signing profiles. Also double-check the **Issuer ID** and **Key ID** for typos.
   </Accordion>
 
   <Accordion title='"Regenerate as App Manager" / the key role is too low'>
@@ -88,11 +88,11 @@ Most setup problems come down to a handful of causes. Find your symptom below an
 
 <AccordionGroup>
   <Accordion title="A session sits idle, then stalls: the device shows as standby">
-    **StandBy is on.** Once StandBy activates on a charging, horizontal, idle iPhone, iOS blocks app launches. Turn it off at **Settings → StandBy → Off**, or keep the device upright while charging. See [Prepare each iPhone](/setup/iphone-settings).
+    **StandBy is on.** Once StandBy activates on a charging, horizontal, idle iPhone, iOS blocks app launches. Turn it off at **Settings > StandBy > Off**, or keep the device upright while charging. See [Prepare each iPhone](/setup/iphone-settings).
   </Accordion>
 
   <Accordion title="An upload stalls on a near-black screen">
-    **Appearance is set to Dark or Automatic.** Some app screens render in near-black on Dark mode, and Warmr can't find the on-screen targets. Set **Settings → Display & Brightness → Appearance → Light** and restart the session.
+    **Appearance is set to Dark or Automatic.** Some app screens render in near-black on Dark mode, and Warmr can't find the on-screen targets. Set **Settings > Display & Brightness > Appearance > Light** and restart the session.
   </Accordion>
 
   <Accordion title="An iPhone disconnects mid-run">
@@ -100,7 +100,7 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title='Warmr says the runner is "outdated" or asks you to reinstall'>
-    The on-device runner is behind the Mac app. Open **Warmr → Devices** and click **Reinstall** for that iPhone. Runner updates normally ship inside the Mac app automatically; a manual reinstall covers the rare case where it didn't apply.
+    The on-device runner is behind the Mac app. In Warmr, open **Devices** and click **Reinstall** for that iPhone. Runner updates normally ship inside the Mac app automatically; a manual reinstall covers the rare case where it didn't apply.
   </Accordion>
 
   <Accordion title="Automation won't start at all">

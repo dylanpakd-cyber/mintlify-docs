@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: Warmr Cloud API
   version: "1.2"
-  summary: Enqueue and read iPhone-fleet automation work (ramps + posts).
+  summary: Enqueue and read automation work for your own iPhones (ramps + posts).
   description: |
-    The business-facing REST surface for Warmr. **Bring-your-own-fleet**: API keys
+    The business-facing REST surface for Warmr. **Bring-your-own-device**: API keys
     *enqueue* work and read org-scoped state; your own connected iPhones *execute* it.
     A server-side **airlock** prevents an API session from ever driving a device.
 
@@ -44,7 +44,7 @@ tags:
   - name: accounts
     description: Register and list the social account handles in your org.
   - name: content
-    description: Signed direct-to-storage uploads for post clips (issue → upload → confirm).
+    description: Signed direct-to-storage uploads for post clips (issue, upload, confirm).
   - name: usage
     description: Org storage and run counts for a billing period.
   - name: devices
