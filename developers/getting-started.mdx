@@ -19,16 +19,16 @@ Keep the org on Rack or Scale for as long as you call the API. A downgrade off t
 
 ## 2. Mint a key and choose its scopes
 
-Mint a `wk_live_…` key in the **Developers** tab of the Warmr app (or the web cockpit at `app.warmr.so`). Minting is a **dashboard-only** action an org **owner or operator** performs — an API session can never mint or revoke keys, so a leaked key can't escalate itself into more keys. You see the raw key **once**; store it in a secret manager.
+Mint a `wk_live_…` key in the **Developers** tab of the Warmr app (or the web cockpit at `app.warmr.so`). Minting is a **dashboard-only** action an org **owner or operator** performs. An API session can never mint or revoke keys, so a leaked key can't escalate itself into more keys. You see the raw key **once**; store it in a secret manager.
 
-Pick the [scopes](/developers/scopes) the key needs **at mint time** — a key never gains a scope it wasn't minted with:
+Pick the [scopes](/developers/scopes) the key needs **at mint time**; a key never gains a scope it wasn't minted with:
 
 - The **Developers** page ticks **9 scopes** by default (runs, accounts, uploads, schedules, usage, devices), enough to register an account, enqueue runs, and post clips. Keep them ticked: a key minted with nothing ticked gets only `runs:read`, `runs:write`, `accounts:read` and `usage:read`.
 - **4 opt-in scopes** (`webhooks:read` / `webhooks:write`, `health:read`, `keys:read`) are secret-bearing and must be requested explicitly.
 
 ## 3. Set the three deployment values
 
-Every caller needs three **deployment-specific** values — there is no canonical public URL baked in:
+Every caller needs three **deployment-specific** values; there is no canonical public URL baked in:
 
 | Value | What it is |
 |---|---|
@@ -37,7 +37,7 @@ Every caller needs three **deployment-specific** values — there is no canonica
 | `publishableKey` | Your Supabase publishable/anon key, sent in the exchange's `apikey` header. |
 
 <Note>
-`https://app.warmr.so` appears throughout these docs only as a **placeholder** — substitute your own deployment origin. Get these three wrong and the first call throws a `WarmrAuthError`.
+`https://app.warmr.so` appears throughout these docs only as a **placeholder**. Substitute your own deployment origin. Get these three wrong and the first call throws a `WarmrAuthError`.
 </Note>
 
 ## 4. Make your first call
@@ -54,7 +54,7 @@ const warmr = new WarmrClient({
   publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY!,
 });
 
-// Register a handle once (no credentials or proxies — those stay on your Mac).
+// Register a handle once (no credentials or proxies; those stay on your Mac).
 await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
 
 // Enqueue a warm-up: your connected iPhone picks it up.
@@ -73,24 +73,24 @@ Solo, Rack, and Scale include unlimited usage. The numbers below are request rat
 | Exchange, per IP | 30 / hour | Best-effort, keyed on `x-forwarded-for`. |
 | Exchange, per key | 1000 / day | The **binding** limit, keyed on the key hash. |
 | Enqueue | 120 runs / minute / org | `POST /v1/runs` and `POST /v1/runs/batch`; over the cap returns `429` with `Retry-After` + `RateLimit-*` headers. |
-| Batch size | 1–200 items / call | `POST /v1/runs/batch`. |
-| Schedule per-day cap | 1–12, default 6 | Per `POST /v1/schedules` (`horizon_hours` 1–72, default 48). |
+| Batch size | 1 to 200 items / call | `POST /v1/runs/batch`. |
+| Schedule per-day cap | 1 to 12, default 6 | Per `POST /v1/schedules` (`horizon_hours` 1 to 72, default 48). |
 
 Because a session token is reused until it nears expiry (the SDK caches and re-exchanges automatically), normal usage rarely approaches the exchange limits. Pace enqueues client-side off the `RateLimit-*` headers.
 
 ## What the API can't do (the airlock)
 
-An API session **enqueues and reads** — it never drives a device. A server-side airlock enforces this:
+An API session **enqueues and reads**; it never drives a device. A server-side airlock enforces this:
 
-- It **cannot claim a device or release a run a device already owns** — acting on a claimed/running run returns `403 forbidden` or `409 conflict`.
-- It **cannot set the target app** over `/v1` — the platform comes from your org's account roster at dispatch, never from the caller.
-- It **cannot mint or revoke keys** — that is dashboard-only.
-- It **cannot pass credentials or proxies** — those secrets stay on your Mac (bring-your-own-fleet).
-- It **cannot provision devices** from the cloud — your own connected iPhones execute the work.
+- It **cannot claim a device or release a run a device already owns**: acting on a claimed/running run returns `403 forbidden` or `409 conflict`.
+- It **cannot set the target app** over `/v1`: the platform comes from your org's account roster at dispatch, never from the caller.
+- It **cannot mint or revoke keys**: that is dashboard-only.
+- It **cannot pass credentials or proxies**: those secrets stay on your Mac (bring-your-own-fleet).
+- It **cannot provision devices** from the cloud: your own connected iPhones execute the work.
 
 ## Next
 
-- [Authentication](/developers/authentication) — the exchange, token caching, and rate limits in detail.
-- [Scopes](/developers/scopes) — the full scope list and what each endpoint requires.
+- [Authentication](/developers/authentication): the exchange, token caching, and rate limits in detail.
+- [Scopes](/developers/scopes): the full scope list and what each endpoint requires.
 - [SDK quickstart](/developers/sdk-quickstart): the planned `@warmr/sdk` interface (Planned: not on npm yet).
-- [Runs](/developers/runs) — enqueue, batch, list, cancel, retry.
+- [Runs](/developers/runs): enqueue, batch, list, cancel, retry.
