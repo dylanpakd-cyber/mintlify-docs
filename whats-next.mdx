@@ -1,0 +1,51 @@
+---
+title: "What's next"
+sidebarTitle: "What's next"
+description: "What Warmr does today in 3.2.1, what is in development and what is planned. Dates are not promises."
+icon: "map"
+---
+
+This page separates three things: what ships in the current Warmr app (3.2.1), what is built but not released yet, and what is only planned. Each line names the file in the Warmr source it comes from, so the team can keep this page honest. Last checked 8 Dec 2026.
+
+<Note>
+  In development and planned work can change or be dropped. Nothing here is a release date.
+</Note>
+
+## Shipped in Warmr 3.2.1
+
+| Feature | What it does | Source |
+|---|---|---|
+| Incubator | A new TikTok or Instagram account warms up for 3, 5 or 7 days before it posts. Facebook has its own built-in plan. | `Warmr/Models/IncubationPolicy.swift` |
+| Warmup-Wrap | Warm, post, warm: a short warm-up before and after each post. | `Warmr/Models/WorkflowCatalog.swift`, `Warmr/Services/Upload/UploadWarmWrap.swift` |
+| Autopilot | Keeps each account active on your niche between posts. | `Warmr/Models/AutopilotControlState.swift` |
+| Facebook | Warm-up and Reels posting in the real Facebook app. | `Warmr/Services/FacebookReelUpload.swift` |
+| TikTok and Instagram posting | TikTok videos and carousels with music; Instagram Reels, carousels and photos. Posted in the real apps. | `Warmr/Services/Control/CarouselUploadFeature.swift`, `Warmr/Services/Control/CarouselMusicFeature.swift`, `Warmr/Services/InstagramUploadScreen.swift` |
+| X and LinkedIn kept active | Warm-up only. Warmr does not post there. | `Warmr/Models/CloudDropPreferences.swift` |
+| Cloud Drop | Drop clips from your phone or laptop. Your Mac pulls them and posts. | `Warmr/Models/CloudDropPreferences.swift` |
+| Scheduled runs survive restarts | A scheduled warm-up keeps its place through a crash, quit, update or Mac restart. | `Warmr/Services/Control/DurableQueueFeature.swift` |
+| Warmr MCP | Claude Code, Codex, Cursor or any MCP client can check setup, diagnose, repair taps and start or stop runs, with your yes first. | `Warmr/Resources/AgentSkill/SKILL.md`, `Tools/warmr-mcp/tool-inventory.json` |
+| Read-only agent connection | Use your own Claude Code or Codex subscription with read access only. | `Warmr/Resources/AgentSkill/SKILL.md` |
+| Cloud API | Queue posts and read runs from your own code (Rack and Scale). | `web/drop-upload/app/api/v1/runs/route.ts` |
+| Locked-down control channel | In release builds, only Warmr's own signed tools can drive the running app. | `Warmr/Services/Control/PeerAuthVerifier.swift` |
+
+## In development
+
+Built after 3.2.1, on the main branch or a work branch. Not in the app you can download yet.
+
+| Feature | What it will do | Source |
+|---|---|---|
+| Grok Bot | Grok Bot sets up and checks Warmr on your Mac through `warmrctl`, and runs read-only check-ins as Grok Bot routines. | `Warmr/Resources/AgentSkill/GROK-BOT.md`, `docs/agents/grokbot-skill.md` |
+| Queue and run history screens | See each iPhone's queue of scheduled runs and each run's full history in the app. Built on a branch, off by default. | `STATUS.md` (Durable queue lane), `docs/plans/2026-11-20-0237-feat-durable-scheduler-queue-plan.md` |
+
+## Planned
+
+Written up as a plan. Not built yet.
+
+| Feature | What it will do | Source |
+|---|---|---|
+| Taps that adjust to every iPhone size | Warmr reads the screen and corrects a tap until it lands, and one missed step no longer ends a run. | `docs/plans/2026-12-08-adaptive-locator-and-recovery-spec.md` |
+| Send feedback from your agent | Your agent bundles your Warmr logs, with secrets removed, and sends them to the Warmr team only after you click send. | `docs/plans/2026-11-20-0530-feat-warmr-user-feedback-loop-plan.md` |
+| Postiz follow-up warm-up | A post you publish from Postiz starts the follow-up warm-up on that account's iPhone. | `docs/plans/2026-11-27-0054-feat-warmr-2-0-finish-and-postiz-trigger-plan.md` |
+| Bulk and recurring posting in the Cloud API | Queue many posts at once and set a standing schedule through the API. Your own iPhones still do the posting. | `docs/plans/2026-06-28-007-cloud-bulk-recurring-scheduled-posting-scope.md` |
+
+Paths are in the Warmr source repository. Want something that is not here? Ask in the [Warmr Discord](https://discord.gg/t4Dqu5r9zh).

@@ -1,19 +1,33 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "almond",
+  "theme": "mint",
   "name": "Warmr",
-  "description": "Warmr is a Mac app for creators and teams. It publishes your own videos to TikTok and Instagram on a schedule from iPhones you own, and keeps X and LinkedIn active between posts.",
+  "description": "Warmr is the warm-up app for TikTok, Instagram and Facebook. It warms up new accounts on iPhones you own, then posts your videos in the real apps. Your agent can set it up through the Warmr MCP.",
   "colors": {
-    "primary": "#cafa3b",
-    "light": "#647c24",
-    "dark": "#0e080c"
+    "primary": "#4d6600",
+    "light": "#cfff3a",
+    "dark": "#4d6600"
   },
-  "favicon": "https://media.brand.dev/5d310649-68f4-44f7-9c50-7f7a2891e4ca.png",
+  "background": {
+    "color": {
+      "light": "#fafaf8",
+      "dark": "#0b0b0b"
+    }
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://warmr.so"
+  },
+  "favicon": "/favicon.svg",
   "icons": {
     "library": "lucide"
   },
   "styling": {
-    "eyebrows": "breadcrumbs"
+    "eyebrows": "section"
   },
   "contextual": {
     "options": [
@@ -28,86 +42,39 @@
     }
   },
   "navigation": {
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Home",
-          "icon": "house",
-          "href": "/"
-        },
-        {
-          "anchor": "Sign Up",
-          "icon": "user-plus",
-          "href": "https://app.warmr.so/signup"
-        }
-      ]
-    },
-    "tabs": [
+    "groups": [
       {
-        "tab": "Guide",
-        "icon": "book-open",
-        "groups": [
+        "group": "Get started",
+        "pages": [
+          "index",
+          "quickstart",
+          "installation",
+          "video-guide",
           {
-            "group": "Get Started",
-            "pages": [
-              "introduction",
-              "quickstart",
-              "video-guide",
-              "installation",
-              "set-up-with-claude"
-            ]
-          },
-          {
-            "group": "FAQ",
-            "pages": [
-              "faq"
-            ]
-          },
-          {
-            "group": "Core Concepts",
-            "pages": [
-              "concepts/account-lifecycle",
-              "concepts/account-ramp",
-              "concepts/cloud-drop",
-              "concepts/scheduling"
-            ]
-          },
-          {
-            "group": "Setup",
+            "group": "Set up your iPhones",
+            "icon": "smartphone",
             "pages": [
               "setup/iphones",
               "setup/iphone-settings",
               "setup/install-runner",
               "setup/adding-accounts",
-              "setup/proxies",
-              "setup/posting-schedule",
-              "setup/troubleshooting"
-            ]
-          },
-          {
-            "group": "Platforms",
-            "pages": [
-              "platforms/tiktok",
-              "platforms/instagram",
-              "platforms/x-linkedin"
-            ]
-          },
-          {
-            "group": "Plans & Billing",
-            "pages": [
-              "billing/plans",
-              "billing/license-key",
-              "billing/faq"
+              "setup/proxies"
             ]
           }
         ]
       },
       {
-        "tab": "Developers",
-        "icon": "code",
-        "groups": [
+        "group": "Agents and MCP",
+        "pages": [
+          "set-up-with-claude",
+          "agents/mcp",
+          "agents/run",
+          "agents/debug",
+          "agents/fix",
+          "agents/how-it-works",
           {
             "group": "Cloud API",
+            "icon": "code",
             "pages": [
               "developers/overview",
               "developers/getting-started",
@@ -123,26 +90,79 @@
           },
           {
             "group": "API reference",
+            "icon": "braces",
             "openapi": {
               "source": "api/openapi.yaml",
               "directory": "api-reference"
             }
           }
         ]
+      },
+      {
+        "group": "Use Warmr",
+        "pages": [
+          "concepts/account-lifecycle",
+          "concepts/account-ramp",
+          "concepts/scheduling",
+          "setup/posting-schedule",
+          "concepts/cloud-drop",
+          {
+            "group": "Platforms",
+            "icon": "layout-grid",
+            "pages": [
+              "platforms/tiktok",
+              "platforms/instagram",
+              "platforms/facebook",
+              "platforms/x-linkedin"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Plans and billing",
+        "pages": [
+          "billing/plans",
+          "billing/license-key",
+          "billing/faq"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "setup/troubleshooting",
+          "faq"
+        ]
+      },
+      {
+        "group": "What's next",
+        "pages": [
+          "whats-next"
+        ]
       }
     ]
   },
   "navbar": {
-    "links": [],
+    "links": [
+      {
+        "label": "warmr.so",
+        "href": "https://warmr.so"
+      },
+      {
+        "label": "Discord",
+        "href": "https://discord.gg/t4Dqu5r9zh"
+      }
+    ],
     "primary": {
       "type": "button",
-      "label": "Get started",
-      "href": "https://warmr.so"
+      "label": "Try Warmr",
+      "href": "https://warmr.so/#pricing"
     }
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/kidpakerot"
+      "x": "https://x.com/kidpakerot",
+      "discord": "https://discord.gg/t4Dqu5r9zh",
+      "website": "https://warmr.so"
     }
   },
   "redirects": [
@@ -154,6 +174,46 @@
     {
       "source": "/concepts/warmup/",
       "destination": "/concepts/account-ramp",
+      "permanent": true
+    },
+    {
+      "source": "/introduction",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/developers",
+      "destination": "/developers/overview",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/proxies-and-ips",
+      "destination": "/setup/proxies",
+      "permanent": true
+    },
+    {
+      "source": "/whats-new",
+      "destination": "/whats-next",
+      "permanent": true
+    },
+    {
+      "source": "/mcp",
+      "destination": "/agents/mcp",
+      "permanent": true
+    },
+    {
+      "source": "/run",
+      "destination": "/agents/run",
+      "permanent": true
+    },
+    {
+      "source": "/debug",
+      "destination": "/agents/debug",
+      "permanent": true
+    },
+    {
+      "source": "/fix",
+      "destination": "/agents/fix",
       "permanent": true
     }
   ]

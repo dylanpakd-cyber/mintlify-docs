@@ -1,10 +1,14 @@
 ---
 title: "Posting schedules and time slot management in Warmr"
-sidebarTitle: "Scheduling"
+sidebarTitle: "Autopilot and scheduling"
 description: "Configure posting time slots per account and Warmr fills them automatically, including ramp activity before and after each post."
 ---
 
 Warmr's scheduler removes the need to manually trigger posts or babysit your iPhones. You define the time slots you want (say, 9 AM, 3 PM, and 8 PM), and Warmr fills them with queued content automatically, handling ramp, posting, and cooldown in one unattended cycle. Your job is to set the schedule once and keep the content queue stocked.
+
+## Autopilot
+
+When an account leaves Incubator, it joins **Autopilot**. From then on Warmr keeps the account active on your niche between posts, on each phone's warm-up schedule, and posts your queued content in the time slots you set. Each post can run as **Warmup-Wrap**: a short warm-up before the post and another after it. An account you add as **Aged, active** goes straight into Autopilot. See [Account lifecycle](/concepts/account-lifecycle).
 
 ## How scheduling works
 
@@ -28,7 +32,7 @@ Each posting slot is not just an upload. It's a structured session:
   </Step>
 </Steps>
 
-## No double-posting guarantee
+## No double posts
 
 When multiple iPhones run simultaneously, Warmr coordinates sessions automatically to prevent two accounts from being assigned the same content or two sessions from colliding on the same device. Each session is reserved before it starts and cleared when it ends, so conflicts are impossible even when every iPhone is active at once.
 

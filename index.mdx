@@ -1,158 +1,91 @@
 ---
-title: Warmr Documentation
-description: Everything you need to set up the iPhones you own, ramp in your own accounts, and auto-post to your own TikTok, Instagram, X, and LinkedIn on a schedule you set.
-mode: frame
+title: "Warmr docs"
+sidebarTitle: "Home"
+description: "Set up Warmr, warm up your accounts and connect your agent."
+icon: "house"
 ---
 
-<div data-product-guide-index className="flex w-full flex-col gap-8 max-w-5xl mx-auto px-4 md:px-8 lg:px-12 py-10 lg:gap-14 lg:py-16">
-  <div className="flex max-w-[540px] flex-col gap-2 self-center text-center">
-    <h1 className="text-[30px] font-medium leading-9 tracking-tight text-gray-900 dark:text-gray-50">
-      Warmr Documentation
-    </h1>
-    <p className="text-balance text-base leading-relaxed tracking-tight text-gray-600 dark:text-gray-400">
-      Everything you need to set up the iPhones you own, ramp in your own accounts, and auto-post on a schedule you set. Hands-free.
-    </p>
-  </div>
-
-  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-    <Card
-      title={<span className="product-guide-feature-card-title">Get started</span>}
-      icon="rocket"
-      href="/quickstart"
-      className="product-guide-feature-card"
-      size={64}
-    >
-      <span className="product-guide-feature-card-description">Sign up, install the Mac app, and run your first ramp in under 10 minutes.</span>
-    </Card>
-
-    <a
-      href="/concepts/account-lifecycle"
-      className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-    >
-      <Icon icon="repeat-2" color="rgb(var(--primary))" size={18} className="shrink-0" />
-      <div className="flex flex-col gap-1">
-        <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Account lifecycle</span>
-        <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-          Understand how Warmr takes an account from fresh to consistently posting.
-        </span>
-      </div>
-    </a>
-    <a
-      href="/concepts/cloud-drop"
-      className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-    >
-      <Icon icon="cloud-upload" color="rgb(var(--primary))" size={18} className="shrink-0" />
-      <div className="flex flex-col gap-1">
-        <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Cloud Drop</span>
-        <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-          Drop content from your phone or laptop. Your Mac pulls it and posts.
-        </span>
-      </div>
-    </a>
-  </div>
-
-  <hr className="border-0 border-t border-border" />
-
-  <div className="flex flex-col gap-4">
-    <h2 className="font-serif text-xl font-medium leading-normal text-gray-900 dark:text-gray-50">Common tasks</h2>
-
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <a
-        href="/setup/iphones"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="smartphone" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Connect iPhones</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Connect physical iPhones to your Mac and register them in Warmr.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/setup/install-runner"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="hammer" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Install the runner</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            The one-time step that lets your Mac drive each iPhone. Don't skip it.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/setup/proxies"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="shield" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Configure proxies</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Give each iPhone its own dedicated IP to keep your own accounts healthy.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/setup/adding-accounts"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="user-plus" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Add accounts</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Log in to TikTok, Instagram, X, or LinkedIn on a connected iPhone.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/setup/posting-schedule"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="calendar-clock" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Set a posting schedule</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Pick your posting times and let Warmr handle the rest automatically.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/setup/troubleshooting"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="wrench" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Troubleshooting</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Fix the common setup and run-time errors, from signing issues to stalls.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/billing/plans"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="credit-card" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">Choose a plan</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Compare Solo, Rack, and Scale.
-          </span>
-        </div>
-      </a>
-      <a
-        href="/billing/faq"
-        className="rounded-2xl flex flex-col gap-4 border bg-gray-50 p-4 outline-none shadow-sm shadow-gray-950/5 transition hover:border-primary hover:shadow-md dark:bg-gray-950 dark:shadow-black/20 dark:hover:border-primary"
-      >
-        <Icon icon="circle-help" color="rgb(var(--primary))" size={18} className="shrink-0" />
-        <div className="flex flex-col gap-1">
-          <span className="font-serif text-base font-medium text-gray-900 dark:text-gray-50">FAQ</span>
-          <span className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Answers to the most common questions about accounts, hardware, and setup.
-          </span>
-        </div>
-      </a>
-    </div>
-  </div>
+<div className="warmr-hero">
+  <p className="warmr-eyebrow">The warm-up app for TikTok, Instagram and Facebook</p>
+  <p className="warmr-lede">
+    Warmr runs on your Mac and drives iPhones you own. It warms up each new account first, then posts your videos inside the real TikTok, Instagram and Facebook apps. On X and LinkedIn it keeps your accounts active between the posts you make yourself.
+  </p>
 </div>
+
+## How Warmr works
+
+<CardGroup cols={3}>
+  <Card title="Incubator" icon="egg" href="/concepts/account-lifecycle">
+    A new account warms up for 3, 5 or 7 days. Nothing posts until it hatches. Pick 3.
+  </Card>
+  <Card title="Warm, post, warm" icon="flame" href="/concepts/account-ramp">
+    Warmup-Wrap runs a short warm-up before and after each post.
+  </Card>
+  <Card title="Autopilot" icon="repeat" href="/concepts/scheduling">
+    Between posts, each account keeps watching your niche on the schedule you set.
+  </Card>
+</CardGroup>
+
+## Run, debug and fix with your agent
+
+Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client once, then ask in plain words. Each page lists what to ask, the `warmr.*` tool your agent calls, what a good result looks like, and the `warmrctl` command when no tool exists.
+
+<CardGroup cols={3}>
+  <Card title="Run" icon="play" href="/agents/run">
+    "Is Warmr set up?" "Start a warm-up." "Did my 3 PM post go out?"
+  </Card>
+  <Card title="Debug" icon="bug" href="/agents/debug">
+    "Why did the last run fail? Change nothing yet."
+  </Card>
+  <Card title="Fix" icon="wrench" href="/agents/fix">
+    "The runner keeps stopping." "The tap misses the Next button."
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Connect your agent" icon="plug" href="/agents/mcp">
+    One command: `warmrctl bootstrap`. Your agent asks for your yes before it changes Warmr or touches a phone.
+  </Card>
+  <Card title="Set up with Claude" icon="bot" href="/set-up-with-claude">
+    Paste one prompt and your agent walks you through the whole setup.
+  </Card>
+</CardGroup>
+
+## Start here
+
+<Steps>
+  <Step title="Install the Mac app">
+    Pick a plan, download Warmr and activate your license key. [Installation](/installation)
+  </Step>
+  <Step title="Set up one iPhone">
+    Plug it in, turn on Developer Mode and install the Warmr runner. [Set up your iPhones](/setup/iphones)
+  </Step>
+  <Step title="Add an account and warm it up">
+    Add the account in Incubator and start its warm-up. [Quickstart](/quickstart)
+  </Step>
+</Steps>
+
+## What you need
+
+- A Mac. Apple Silicon with macOS 14 or later works best.
+- The iPhones you own, on iOS 17 or later, with data USB cables.
+- Xcode, which is free. A free Apple ID is enough to install the runner.
+
+## More
+
+<CardGroup cols={2}>
+  <Card title="Plans" icon="credit-card" href="/billing/plans">
+    Solo $50, Rack $150 and Scale $999 a month.
+  </Card>
+  <Card title="Troubleshooting" icon="life-buoy" href="/setup/troubleshooting">
+    Fixes for the common setup and run errors.
+  </Card>
+  <Card title="Cloud API" icon="code" href="/developers/overview">
+    Queue posts and read runs from your own code. Rack and Scale.
+  </Card>
+  <Card title="What's next" icon="map" href="/whats-next">
+    What shipped, what is in development and what is planned.
+  </Card>
+</CardGroup>
+
+Questions? Ask in the [Warmr Discord](https://discord.gg/t4Dqu5r9zh) or email [hi@warmr.so](mailto:hi@warmr.so).

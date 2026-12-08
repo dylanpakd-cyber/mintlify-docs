@@ -1,0 +1,82 @@
+---
+title: "Warmr MCP: let your agent run Warmr"
+sidebarTitle: "Connect your agent"
+description: "The Warmr MCP ships inside the Mac app. It lets Claude Code, Codex, Cursor or any MCP client check setup, find problems, fix tap positions and start or stop runs, with your yes first."
+---
+
+The Warmr MCP is a tool server that ships inside Warmr.app. Your agent connects to it once, then reads Warmr's state and acts through tools named `warmr.*`. For steps that have no tool, it uses the `warmrctl` command line, which talks to the same app.
+
+Once it is connected, these three pages are the day-to-day guide:
+
+<CardGroup cols={3}>
+  <Card title="Run" icon="play" href="/agents/run">Check setup, start and stop runs, confirm posts.</Card>
+  <Card title="Debug" icon="bug" href="/agents/debug">Find out why a warm-up or post failed.</Card>
+  <Card title="Fix" icon="wrench" href="/agents/fix">Fix phones, runners and taps, with your yes.</Card>
+</CardGroup>
+
+## Which agents
+
+| Agent | Status |
+|---|---|
+| Claude Code | Supported. `bootstrap` connects it for you. |
+| Codex | Supported. `bootstrap` connects it for you. |
+| Cursor | Supported. Add the printed server to `~/.cursor/mcp.json`. |
+| Any MCP client | Supported. Add the printed server the way your client adds one. |
+| Grok Bot | Coming soon. See [What's next](/whats-next). |
+
+## Connect it
+
+You need Warmr installed and **Node.js 18 or newer** (`node --version`). Then run one command:
+
+```bash
+warmrctl bootstrap
+```
+
+It copies Warmr's agent skill into your agent's skills folder and connects the Warmr MCP. Nothing is downloaded: both come from the signed Warmr.app on your Mac. Restart your agent once so the tools load (Claude Code: `/exit`, then `claude --continue`; Codex: `codex resume --last`; Cursor: restart Cursor). Then ask it to call `warmr.setup.status`.
+
+To see the server settings without changing anything, run `warmrctl bootstrap --mcp-config`. The full walkthrough, with a prompt you can paste, is in [Set up with Claude](/set-up-with-claude).
+
+## What your agent can do
+
+| Job | Tools |
+|---|---|
+| See what is left to set up | `warmr.setup.status` |
+| Find everything that is wrong, with fixes | `warmr.diagnose`, `warmr.doctor` |
+| List phones, runs and recent events | `warmr.devices.list`, `warmr.runs.list`, `warmr.runs.get`, `warmr.events.tail` |
+| Start or stop a run, change a configuration | `warmr.thread.start`, `warmr.thread.stop`, `warmr.configs.update` |
+| Check and fix where Warmr taps on each iPhone | `warmr.repair.*` |
+| Look at one idle iPhone and move around it | `warmr.phone.*` |
+| Facebook jobs: watch, dry-run or post a Reel | `warmr.facebook.*` |
+| Step-by-step guides for common jobs | `warmr.skills.list`, `warmr.skills.get` |
+
+## Access levels
+
+| Level | What it allows |
+|---|---|
+| `readonly` | Reads state, runs, events and guides. No writes and no phone. |
+| `repair` | Adds the tap-repair reads, for finding a bug. Writes still refused. |
+| `full` | Adds writes and the phone tools. This is what `bootstrap` sets up. |
+
+Using your own Claude Code or Codex subscription? Connect it read-only with `warmrctl bootstrap --subscription-host claude --mcp-config` (or `codex`), where your build supports it.
+
+## Safety
+
+- **It asks first.** Before anything that changes Warmr or touches a phone, your agent says what it will do and on which phone, then waits for your yes. Tools with a dry run use it first.
+- **Warmr checks every call.** An active license, automation turned on, cooldowns and a cap of 10 writes an hour.
+- **Runs come first.** A phone tool only borrows an idle iPhone. A run, a post or a runner install always takes it back.
+- **A refusal is final.** If Warmr refuses a call, your agent reports it and does not try to get around it.
+
+### Your off switches
+
+```bash
+touch ~/.warmr-mcp-kill                                            # stops every write and phone action
+defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO    # turns the phone tools off
+```
+
+To go back to reads only, remove the `warmr` server from your agent and run `warmrctl bootstrap --mcp-profile readonly`.
+
+## Related
+
+- [Set up with Claude](/set-up-with-claude)
+- [Cloud API](/developers/overview), for your own code instead of an agent
+- [Troubleshooting](/setup/troubleshooting)
