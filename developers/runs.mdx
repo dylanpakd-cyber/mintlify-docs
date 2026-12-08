@@ -54,7 +54,7 @@ The platform a run executes against is derived from your **org's account roster 
 
 ## Bulk-enqueue: `POST /v1/runs/batch`
 
-Stages N explicit clips as `post` runs for a **single account**, spreading them over time per `cadence` (each `scheduled_at` is folded in at enqueue, so one clip becomes one run). Each item's `upload_id` is its per-row idempotency key, so a **replayed batch is a no-op**; `enqueued` may be less than `requested` when some uploads were already staged. The per-account/day cap returns `413`. The airlock is unchanged: this only enqueues.
+Stages N explicit clips as `post` runs for a **single account**, spreading them over time per `cadence` (each `scheduled_at` is folded in at enqueue; one clip becomes one run). Each item's `upload_id` is its per-row idempotency key, so a **replayed batch is a no-op**; `enqueued` may be less than `requested` when some uploads were already staged. The per-account/day cap returns `413`. The airlock is unchanged: this only enqueues.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
