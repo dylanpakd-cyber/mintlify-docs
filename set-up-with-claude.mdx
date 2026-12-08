@@ -1,5 +1,5 @@
 ---
-title: "Set Up Warmr with an AI Agent (Claude)"
+title: "Set up with Claude"
 sidebarTitle: "Set up with Claude"
 description: "Hand the technical setup to an AI agent. Copy one prompt into Claude Code, Codex or Cursor. It connects the Warmr MCP, checks each step with Warmr's own tools, and walks you through the few taps only you can do."
 ---
@@ -72,7 +72,7 @@ The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr
 
 - **Node.js 18 or newer** is required. Check with `node --version`. Without Node, your agent sets up Warmr with `warmrctl` alone.
 - **What your agent can do.** From Warmr 3.0, `bootstrap` connects the full MCP. Your agent can read setup, status and runs; diagnose problems; start or stop runs and edit settings; check and fix where Warmr taps on each iPhone; and borrow an idle iPhone to read its screen, tap safe buttons, scroll and open TikTok or Instagram.
-- **What it never does.** The phone tools never post, like, follow, comment or type. A run always takes the phone back.
+- **What it never does.** The phone tools never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`. A run always takes the phone back.
 - **It asks first.** Your agent is told to say what it will do and wait for your yes before it changes Warmr or touches a phone.
 - **Off switches.** `touch ~/.warmr-mcp-kill` stops the MCP's actions. `defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO` turns agent phone actions off.
 - **Restart once.** An agent loads MCP tools only when it starts. After the MCP is connected: in Claude Code, type `/exit`, then run `claude --continue`. In Codex, quit, then run `codex resume --last`. In Cursor, restart Cursor.
@@ -118,7 +118,7 @@ Apple makes a few steps physically impossible to automate. The agent is honest a
 | Plug in + **Trust** the iPhone, enable **Developer Mode** | Detects the device, polls until it's ready |
 | Add your Apple ID to Xcode + set the signing **Team** | Builds and installs the runner from the shell |
 | Trust the developer certificate on the phone | Confirms the runner is installed and healthy |
-| Log into TikTok/Instagram on the phone | Adds the account and starts ramps on schedule |
+| Log into TikTok/Instagram on the phone | Adds the account and starts warm-ups on schedule |
 
 ## The videos the agent points you to
 

@@ -88,7 +88,7 @@ warmrctl devices reinstall-importer --udid <UDID> --watch
 
 **It calls:** `warmr.skills.get` with `warmr-close-popups`, then the phone tools: `warmr.phone.lease`, `warmr.phone.screen`, `warmr.phone.tap` on the pop-up's close button, `warmr.phone.release`.
 
-**Good result:** the next `warmr.phone.screen` shows the normal app screen. The phone tools only tap buttons on Warmr's safe list.
+**Good result:** the next `warmr.phone.screen` shows the normal app screen. The phone tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 
 ## A tap misses a button
 

@@ -1,5 +1,5 @@
 ---
-title: "Warmr MCP: let your agent run Warmr"
+title: "Connect your agent"
 sidebarTitle: "Connect your agent"
 description: "The Warmr MCP ships inside the Mac app. It lets Claude Code, Codex, Cursor or any MCP client check setup, find problems, fix tap positions and start or stop runs, with your yes first."
 ---
@@ -63,6 +63,7 @@ Using your own Claude Code or Codex subscription? Connect it read-only with `war
 
 - **It asks first.** Before anything that changes Warmr or touches a phone, your agent says what it will do and on which phone, then waits for your yes. Tools with a dry run use it first.
 - **Warmr checks every call.** An active license, automation turned on, cooldowns and a cap of 10 writes an hour.
+- **What the phone tools never do.** They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 - **Runs come first.** A phone tool only borrows an idle iPhone. A run, a post or a runner install always takes it back.
 - **A refusal is final.** If Warmr refuses a call, your agent reports it and does not try to get around it.
 
