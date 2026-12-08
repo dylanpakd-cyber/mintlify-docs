@@ -64,9 +64,9 @@ const latest = await warmr.runs.get(run.run_id);
 
 See [Runs](/developers/runs) for the full run lifecycle, listing, cancel, and retry.
 
-## Post a clip (the three-step flow)
+## Post a clip
 
-Posting is a four-step flow: issue a signed upload, upload the bytes, confirm, then enqueue. The SDK does **not** bundle `@supabase/supabase-js`; step 2 uses your own copy to push bytes to the signed URL.
+Posting is a four-step flow: request a signed upload URL, upload the bytes, confirm the upload, then enqueue the post. The SDK does **not** bundle `@supabase/supabase-js`; step 2 uses your own copy to push bytes to the signed URL.
 
 ```ts
 import { createClient } from "@supabase/supabase-js"; // your own dep, not bundled

@@ -805,7 +805,7 @@ components:
       description: Per-org enqueue cap for the fixed window (advisory; draft RFC 9331 style).
       schema: { type: integer }
     RateLimit-Remaining:
-      description: Approximate enqueues left in the current window at check time (clamped to >= 0).
+      description: Approximate enqueues left in the current window at check time (with a minimum of 0).
       schema: { type: integer }
     RateLimit-Reset:
       description: Seconds until the enqueue window resets.
