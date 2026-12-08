@@ -78,7 +78,7 @@ Returns `{ "run": Run }`, or `404 not_found`.
 
 ## Cancel a run: `POST /v1/runs/{id}/cancel`
 
-Only a **queued** run can be canceled via the API. A claimed / running / terminal run returns `409 conflict`, because a device owns it, and the airlock blocks releasing it. Returns `{ "run_id", "status": "canceled", "result" }`.
+Only a **queued** run can be canceled via the API. A claimed / running / terminal run returns `409 conflict`: a device owns it, and the airlock blocks releasing it. Returns `{ "run_id", "status": "canceled", "result" }`.
 
 ## Retry a run: `POST /v1/runs/{id}/retry`
 

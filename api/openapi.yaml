@@ -131,7 +131,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/RunEnvelope' }
         '200':
-          description: Idempotent replay, the original run for a duplicate Idempotency-Key.
+          description: Idempotent replay (the original run for a duplicate Idempotency-Key).
           headers:
             RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
             RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
@@ -238,7 +238,7 @@ paths:
       operationId: cancelRun
       description: |
         Only a queued run can be canceled via API. A claimed/running/terminal run returns
-        409, because a device owns it and the airlock blocks releasing it.
+        409: a device owns it, and the airlock blocks releasing it.
       responses:
         '200':
           description: Canceled.

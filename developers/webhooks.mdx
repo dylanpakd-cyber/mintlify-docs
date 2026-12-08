@@ -46,7 +46,7 @@ Body: `{ "url", "events"? }`. `url` must be a public `https://` URL. A private, 
 ```
 
 <Note>
-**The `secret` is shown exactly once, here.** Store it immediately; no later call (`GET`, `PATCH`) can ever return it. It is the HMAC key for `X-Warmr-Signature`. Deleting the webhook destroys the secret with the row.
+**The `secret` is shown exactly once: here.** Store it immediately; no later call (`GET`, `PATCH`) can ever return it. It is the HMAC key for `X-Warmr-Signature`. Deleting the webhook destroys the secret with the row.
 </Note>
 
 - **Omitting `events` subscribes to ALL events.** An explicit `"events": []` is rejected `422` (the empty set means "all", so an empty list is ambiguous; omit the field, or list the events you want).
