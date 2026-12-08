@@ -147,3 +147,24 @@ img.nav-logo {
   max-width: 220px;
   height: auto;
 }
+/* Warmr home hero (index.mdx) */
+.warmr-hero {
+  margin: 0.25rem 0 2rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 22px;
+  border: 1px solid rgba(207, 255, 58, 0.28);
+  background: radial-gradient(120% 140% at 0% 0%, rgba(207, 255, 58, 0.12), transparent 60%);
+}
+.warmr-eyebrow {
+  margin: 0 0 0.5rem !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #4d6600;
+}
+.dark .warmr-eyebrow { color: #cfff3a; }
+.warmr-lede {
+  margin: 0 !important;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}

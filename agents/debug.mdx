@@ -1,0 +1,102 @@
+---
+title: "Debug Warmr with your agent"
+sidebarTitle: "Debug"
+description: "When a warm-up or post fails: what to ask your agent, which Warmr MCP tools find the cause, what a useful answer looks like, and the warmrctl fallbacks."
+icon: "bug"
+---
+
+Debugging is read-only. Your agent can do every step on this page without your yes, because nothing here changes Warmr or touches a live account. Find the cause first, then go to [Fix](/agents/fix).
+
+<Tip>
+  The fastest start: "Something failed in Warmr. Find out why, and do not change anything yet."
+</Tip>
+
+## 1. Get the whole picture
+
+**Ask:** "What is wrong with Warmr right now?"
+
+**It calls:** `warmr.diagnose`
+
+**Good result:** one report with app health, each phone's readiness, setup progress and every active issue with its fix. No issues means the problem is in a specific run: go to step 2.
+
+**CLI:** `warmrctl doctor --json`
+
+## 2. Read the failed run
+
+**Ask:** "Why did the last run on my iPhone 13 fail?"
+
+**It calls:** `warmr.runs.list`, then `warmr.runs.get` with the run `id`.
+
+**Good result:** the run's terminal status, each account's outcome and the error text. That error usually names the step that failed (for example the gallery, the caption or the Post button).
+
+**CLI:** `warmrctl runs list --json`, `warmrctl runs get --id <UUID> --json`
+
+## 3. Read saved failure evidence
+
+**Ask:** "Show me the saved evidence for that failure."
+
+**It calls:** `warmr.repair.inspect`, with a report `id` or a run `runId` if it has one. This works even when Warmr is closed. It reads only files already on your Mac: no phone, no screenshot, no writes.
+
+**Good result:** the step that failed, the platform, the screen Warmr saw, the saved screenshot (or "none captured"), the failure line and a known fix if there is one. A connection failure with no tap evidence is not a tap problem.
+
+**CLI:** none. Use `warmrctl logs` for the raw lines.
+
+## 4. Sort the failure
+
+**Ask:** "Is this a tap problem or something else?"
+
+**It calls:** `warmr.repair.failures`, optionally with `deviceUDID` or `platform`.
+
+**Good result:** each failure has a `category` and an `advice` line:
+
+| Category | What it means | Where to go |
+|---|---|---|
+| `runtime` | Warmr itself, for example two copies of the app open | Follow the advice line |
+| `device-connection` | The phone, cable, tunnel or runner | [Fix: phone and runner](/agents/fix#the-phone-is-not-ready) |
+| `content` | The video or photo, for example a missing file | Add the content again |
+| `account-switch` | Warmr could not switch to the account | Check the account is signed in on that phone first |
+| `tap-or-screen` | A tap missed or a screen looked different | [Fix: a tap misses](/agents/fix#a-tap-misses-a-button) |
+
+**CLI:** none.
+
+## 5. Read the logs
+
+**Ask:** "Show me the recent Warmr logs for @myaccount."
+
+**It calls:** `warmr.logs`, optionally with `accountUsername` or `configurationId`, and `warmr.events.tail` for recent Autopilot events (filter with a `type` prefix such as `post.`).
+
+**Good result:** the log lines around the failure, in order, with the step and the error.
+
+**CLI:** `warmrctl logs` (add `--follow` to watch live)
+
+## 6. Look at the phone
+
+**Ask:** "Show me what is on the iPhone 13 screen right now."
+
+**It calls:** `warmr.phone.lease` on an idle phone (after your yes), then `warmr.phone.screen` for the text and tap points, or `warmr.phone.screenshot` for a picture, then `warmr.phone.release`. For a saved failure, `warmr.repair.ui_tree` with the saved screenshot's `imagePath` shows the screen at the moment it failed, with no phone needed.
+
+**Good result:** the agent names the screen (for example a pop-up over the feed, or the wrong account) and compares it with what Warmr expected.
+
+**CLI:** `warmrctl phone lease` handles leases only. Reading the screen needs the MCP.
+
+The phone tools only read, tap safe buttons, scroll, press Home and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+
+<Warning>
+  A lease only borrows an idle phone. A run, routine, post or runner install always takes it back, and the agent never takes a phone another agent holds.
+</Warning>
+
+## 7. Send a report to the Warmr team
+
+**Ask:** "Package this failure so I can send it to Warmr support."
+
+**It calls:** `warmr.repair.export_report` (after your yes, since it writes a file), or `warmr.repair.snapshot` to save the current tap setup.
+
+**Good result:** one file on your Mac that you send to [hi@warmr.so](mailto:hi@warmr.so) or the [Discord](https://discord.gg/t4Dqu5r9zh). Nothing is sent for you.
+
+**CLI:** `warmrctl evidence export`
+
+## How Warmr reads a phone
+
+Knowing how Warmr drives a phone helps you read the evidence. See [How Warmr drives an iPhone](/agents/how-it-works).
+
+Next: [Fix](/agents/fix).

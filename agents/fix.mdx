@@ -1,0 +1,148 @@
+---
+title: "Fix Warmr with your agent"
+sidebarTitle: "Fix"
+description: "The common Warmr problems and how your agent fixes each one with the Warmr MCP repair and phone tools, or with warmrctl when no tool exists. Every change waits for your yes and can be undone."
+icon: "wrench"
+---
+
+Start from what [Debug](/agents/debug) found. Each problem below says what to ask, what your agent calls, what a good result looks like, and the `warmrctl` command when there is no tool. Some fixes are a step only you can do on the phone or the Mac; the agent tells you exactly which one.
+
+<Note>
+  Every fix on this page changes something. Your agent shows you the change, runs a dry run where the tool has one, and waits for your yes. If Warmr refuses a change, the agent reports it and does not try to get around it.
+</Note>
+
+## Warmr is locked on this Mac
+
+**You see:** "Warmr is locked on this Mac" from any tool.
+
+**Fix:** the license is not active or has not been confirmed recently. Open the Warmr app and activate your license key there. Never paste the key into a chat. Then ask your agent to call `warmr.setup.status` again; the license phase should be done. See [License key](/billing/license-key).
+
+## Automation is turned off
+
+**You see:** `automation disabled`, exit code 4, from a command that changes things.
+
+**Fix:** someone turned automation off on this Mac. To turn it back on, run this yourself:
+
+```bash
+defaults delete com.warmr.app automation.enabled
+```
+
+## The phone is not ready
+
+**Ask:** "My iPhone 13 is not ready. Fix it."
+
+**It calls:** `warmr.doctor` with the phone's `udid` and follows `nextAction`:
+
+| `nextAction` | What happens |
+|---|---|
+| `reconnect_cable` | You unplug and plug in the phone with a data cable, unlock it and tap **Trust This Computer**. |
+| `install_runner` | The agent installs the runner with `warmrctl devices install-runner --udid <UDID>` (CLI only), after your yes. |
+| `restart_lane` | The agent restarts that phone's connection (see the next problem). |
+| `start_thread` | The phone is ready. Start a run. |
+
+**Good result:** `warmr.doctor` shows `overall: ready` and `nextAction: none`.
+
+**Steps only you can do on the phone:**
+
+- **Developer Mode:** Settings > Privacy & Security > Developer Mode, restart, then confirm.
+- **UI Automation:** Settings > Developer > Enable UI Automation. Without it, nothing runs.
+- **Trust the runner:** Settings > General > VPN & Device Management, then trust the developer profile.
+- **Too many developer apps:** a free Apple ID allows only a few. Remove one you no longer use, then install the runner again.
+- **Xcode has no Apple ID:** add one under Xcode > Settings > Accounts, then install the runner again.
+
+More detail: [Setup and run errors](/setup/troubleshooting).
+
+## The runner keeps stopping (code 45)
+
+**You see:** "test runner exited with code 45", or a phone whose runner port is taken.
+
+**Ask:** "The runner on my iPhone 13 keeps exiting. Clean it up."
+
+**It calls:** no MCP tool. The agent uses `warmrctl`, in this order, with your yes before each change:
+
+```bash
+warmrctl tunnel status --udid <UDID>               # read only: see the port clash
+warmrctl tunnel restart --udid <UDID> --dry-run    # see what a restart would clean up
+warmrctl tunnel restart --udid <UDID>              # clear old helpers and rebuild the connection
+warmrctl devices reset-runner --udid <UDID>        # clear a stuck runner
+warmrctl devices reboot --udid <UDID> --confirm    # last resort: restarts the iPhone (60 to 90 s)
+```
+
+**Good result:** `warmr.doctor` shows the runner ports answering and `overall: ready`.
+
+## Posts fail at the save-to-Photos step
+
+**You see:** a post fails before the app opens the video, often after an app update, and the phone report shows the importer as stale.
+
+**Fix:** the agent refreshes only the photo importer helper, after your yes:
+
+```bash
+warmrctl devices reinstall-importer --udid <UDID> --watch
+```
+
+**Good result:** `warmrctl devices doctor --udid <UDID>` no longer shows the importer as stale, and the next post gets past the gallery.
+
+## A pop-up is covering the app
+
+**Ask:** "Something is covering the TikTok screen on my iPhone 13. Close it."
+
+**It calls:** `warmr.skills.get` with `warmr-close-popups`, then the phone tools: `warmr.phone.lease`, `warmr.phone.screen`, `warmr.phone.tap` on the pop-up's close button, `warmr.phone.release`.
+
+**Good result:** the next `warmr.phone.screen` shows the normal app screen. The phone tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+
+## A tap misses a button
+
+An app update can move a button, so a tap lands in the wrong place. Only failures in the `tap-or-screen` category can be fixed with a new tap point.
+
+**Ask:** "Posting fails at the Next button on my iPhone 13. Fix the tap."
+
+**It calls:** `warmr.skills.get` with `warmr-self-repair`, then:
+
+<Steps>
+  <Step title="See the screen">
+    `warmr.repair.ui_tree` on the saved failure screenshot, or `warmr.repair.screenshot` then `warmr.repair.ui_tree` for the live phone.
+  </Step>
+  <Step title="Compare with the saved point">
+    `warmr.repair.targets` for that phone. If the button is where Warmr taps, the tap is fine and the cause is something else, such as timing or a pop-up. The agent stops there.
+  </Step>
+  <Step title="Test the new point">
+    `warmr.repair.test_tap` with the new point. Good: `safe` is true and the point sits on the right button.
+  </Step>
+  <Step title="Back up, then save after your yes">
+    `warmr.repair.snapshot` saves a backup. Then `warmr.repair.recalibrate` with `dryRun: true`, and again for real after your yes. A fix applies to that one phone.
+  </Step>
+  <Step title="Check it">
+    The next run reaches that step without failing (`warmr.runs.get`, then `warmr.repair.failures`), or, with your yes, one live `warmr.repair.test_tap` and a screenshot.
+  </Step>
+</Steps>
+
+**Undo:** `warmr.repair.undo` puts the old point back.
+
+**CLI:** none. Tap repair needs the MCP.
+
+## Warmr filed a tap repair report
+
+**Ask:** "Are there tap repair reports for my phones?"
+
+**It calls:** `warmr.repair.reports`, then `warmr.repair.apply_fix` with `dryRun: true`, and for real after your yes. `warmr.repair.revert_fix` undoes it.
+
+**Good result:** the report names the expected button, the point and a screenshot, and the fix applies cleanly. If the reply says the screen needs a parity check, the agent changes nothing and offers `warmr.repair.export_report` so you can send it to the Warmr team.
+
+## Set up taps on a new phone
+
+**Ask:** "Check every connected phone and fix its taps, one at a time."
+
+**It calls:** `warmr.repair.diagnose_devices` (read only), then `warmr.skills.get` with `warmr-device-setup`, and `warmr.repair.fix_device` on one phone (a dry run that never saves). Saves follow the same yes-per-save rule as above.
+
+**Good result:** each phone has a short list of points to check, handled one phone and one save at a time.
+
+## Your off switches
+
+If you want the agent to stop acting at any point:
+
+```bash
+touch ~/.warmr-mcp-kill                                            # stops every write and phone action
+defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO    # turns the phone tools off
+```
+
+Still stuck? Ask in the [Warmr Discord](https://discord.gg/t4Dqu5r9zh) or email [hi@warmr.so](mailto:hi@warmr.so) with the file from `warmr.repair.export_report`.

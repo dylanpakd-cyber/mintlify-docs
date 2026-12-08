@@ -1,0 +1,112 @@
+---
+title: "Run Warmr with your agent"
+sidebarTitle: "Run"
+description: "What to ask your agent for each everyday Warmr job, which Warmr MCP tool it calls, what a good result looks like, and the warmrctl command when there is no tool."
+icon: "play"
+---
+
+Each job below has the same four parts: what to ask, the tool your agent calls, what a good result looks like, and the `warmrctl` command for the same job. Your agent uses the MCP tool first and the command line only when there is no tool. Connect your agent first: [Connect your agent](/agents/mcp).
+
+<Note>
+  Before anything that changes Warmr or touches a phone, your agent tells you what it will do and on which phone, then waits for your yes. Reads need no yes.
+</Note>
+
+## Check that setup is done
+
+**Ask:** "Is Warmr set up? What is left?"
+
+**It calls:** `warmr.setup.status`
+
+**Good result:** every phase is done, in this order: license, cloud credentials, device, runner, lane, accounts, posting. `nextAction` says nothing is left. If a phase is not done, the reply says who acts (you or the agent) and what to do next.
+
+**CLI:** `warmrctl setup status --json`
+
+## Check one phone
+
+**Ask:** "Is my iPhone ready to run?"
+
+**It calls:** `warmr.devices.list` to find the phone, then `warmr.doctor` with its `udid`.
+
+**Good result:** the phone is connected, the runner is installed, both runner ports answer, `overall` is `ready` and `nextAction` is `none`. Any other `nextAction` (for example `reconnect_cable` or `install_runner`) is the next step. See [Fix](/agents/fix).
+
+**CLI:** `warmrctl devices doctor --udid <UDID> --json`
+
+## See what is running now
+
+**Ask:** "What is Warmr doing right now?"
+
+**It calls:** `warmr.status` for app health, `warmr.thread.list` for active runs, and `warmr.events.tail` for the latest Autopilot events.
+
+**Good result:** the app answers with its version, the phones you expect are connected, and each active run shows its account, phone and progress with no error.
+
+**CLI:** `warmrctl status --json`, `warmrctl thread list --json`, `warmrctl runs queue --json`
+
+## Start or stop a run
+
+**Ask:** "Start a warm-up on my iPhone 13" or "Stop the run on my iPhone 13."
+
+**It calls:** `warmr.configs.list` to find the configuration for that phone, then `warmr.thread.start` or `warmr.thread.stop` with its `configurationId`, after your yes.
+
+**Good result:** the run appears in `warmr.thread.list`. Starting a run is not proof it worked: check the result with the next job.
+
+**CLI:** `warmrctl thread start` or `warmrctl thread stop` with the configuration id (see `warmrctl thread start --help`)
+
+<Tip>
+  Autopilot runs warm-ups and posts on its own schedule. You only start a run by hand to test a phone or a change.
+</Tip>
+
+## Check that a run worked
+
+**Ask:** "Did today's warm-up finish?" or "Did my 3 PM post go out?"
+
+**It calls:** `warmr.runs.list`, then `warmr.runs.get` with the run `id`.
+
+**Good result:** the run has a clean terminal status and every account is done. For a post, `uploadsCount` is more than 0. A warm-up can finish cleanly with no uploads.
+
+**CLI:** `warmrctl runs list --json`, then `warmrctl runs get --id <UUID> --json`
+
+## Confirm a post is live on the profile
+
+**Ask:** "Check that my last TikTok post is live."
+
+**It calls:** `warmr.skills.get` with `warmr-verify-posted`, then follows it: `warmr.phone.lease` on an idle phone, `warmr.phone.launch`, `warmr.phone.screen`, then `warmr.phone.release`. This only reads.
+
+**Good result:** the agent finds the post on your own profile, matching a few words of the caption.
+
+**CLI:** none. Phone screen tools need the MCP.
+
+## Pause one account
+
+**Ask:** "Pause @myaccount on its phone's routine for now."
+
+**It calls:** `warmr.routines.set-step-enabled` with the phone or routine, the account and `enabled: false`. It runs with `dryRun: true` first, then for real after your yes.
+
+**Good result:** that account's step is off. The other accounts on the phone keep running. Turn it back on with `enabled: true`.
+
+**CLI:** `warmrctl routines set-step-enabled` (see `--help`)
+
+## Change a configuration
+
+**Ask:** "Move this configuration to my other iPhone" or "Use the new template for this phone."
+
+**It calls:** `warmr.configs.update` with `configId`, the `fields` to change and `dryRun: true`, then again without the dry run after your yes.
+
+**Good result:** the dry run shows the change with no errors, and the real call returns the updated configuration.
+
+**CLI:** `warmrctl configs update` (every change supports `--dry-run`)
+
+## Post a Facebook Reel
+
+**Ask:** "Do a dry run of posting this video as a Facebook Reel on my iPhone 13."
+
+**It calls:** `warmr.skills.get` with `warmr-facebook-guide`, then `warmr.facebook.publish_reel` with `mode: dry_run`, and `warmr.facebook.job` to follow it. A real post uses `mode: share` and needs your explicit yes for that post.
+
+**Good result:** the dry run reaches the last New reel screen, checks the caption and audience, and backs out. A real post returns `outcome: posted`. If it returns `unknown`, the agent checks your profile before it tries again.
+
+**CLI:** none. Facebook jobs need the MCP.
+
+## The step-by-step guides your agent can load
+
+Warmr ships guides your agent loads with `warmr.skills.list` and `warmr.skills.get`, including `warmr-device-setup`, `warmr-self-repair`, `warmr-verify-posted`, `warmr-close-popups`, `warmr-tiktok-guide`, `warmr-instagram-guide`, `warmr-facebook-guide` and `warmr-prepare-content`. To copy them into your agent's skills folder: `warmrctl skill install --mcp-skills`.
+
+Next: [Debug](/agents/debug) when something fails.
