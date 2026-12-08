@@ -12,7 +12,7 @@ This page explains the parts your agent's reports name, so the evidence makes se
 | Part | Where it runs | What it does |
 |---|---|---|
 | **Warmr app** | Your Mac | Plans each warm-up and post, reads each screenshot and decides the next step. |
-| **Warmr runner** | Each iPhone | An Xcode UI-test runner (based on WebDriverAgent) that you sign once with your own Apple ID. It is what lets the Mac drive the phone. |
+| **Warmr runner** | Each iPhone | A small runner you build once in Xcode and sign with your own Apple ID. It is what lets the Mac drive the phone. |
 | **Runner bridge** | Inside the runner, on the iPhone | A small server that takes screenshots and sends gestures: tap, swipe, press Home and open an app. |
 | **Connection** | USB, Mac to iPhone | Each phone gets its own pair of ports: one for the runner, one for the bridge. `warmr.doctor` reports whether both answer. |
 
@@ -24,7 +24,7 @@ Warmr finds buttons by reading the text in the screenshot, and by matching icons
 
 ## What this means when you debug
 
-- **Both ports must answer.** If `warmr.doctor` shows the runner or the bridge not answering, it is a connection problem, not a tap problem. See [The runner keeps stopping](/agents/fix#the-runner-keeps-stopping-code-45).
+- **Both ports must answer.** If `warmr.doctor` shows the runner or the bridge not answering, it is a connection problem. See [The runner keeps stopping](/agents/fix#the-runner-keeps-stopping-code-45).
 - **One owner per phone.** Only one copy of Warmr can drive a phone at a time. Two copies open, or an Xcode test holding the phone, shows up as a `runtime` or connection failure.
 - **Evidence is a screenshot.** Saved failures include the screenshot Warmr read, so your agent can open it with `warmr.repair.ui_tree` and see exactly what Warmr saw.
 - **The phone stays yours.** Your logins stay in the apps on your iPhone. Warmr never needs your passwords.

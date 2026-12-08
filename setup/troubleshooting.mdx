@@ -19,10 +19,10 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title='Xcode says "the test runner exited with code 45", or the runner icon opens then bounces back to the home screen'>
-    **This is expected — the runner installed fine.** Two things to know first:
+    **This is expected. The runner installed fine.** Two things to know first:
 
-    - The runner has **no interface of its own.** Tapping its home-screen icon just opens a blank screen (or closes right away). That's normal — Warmr launches and drives the runner for you, so you never tap it.
-    - **"Exited with code 45" after ⌘U is not a failure.** The runner is a long-running automation host, so the ⌘U test never "finishes" — you can ignore that message. The icon being on your phone means the install succeeded.
+    - The runner has **no interface of its own.** Tapping its home-screen icon just opens a blank screen (or closes right away). That's normal: Warmr launches and drives the runner for you, so you never tap it.
+    - **"Exited with code 45" after ⌘U is not a failure.** The runner is a long-running automation host, so the ⌘U test never "finishes". You can ignore that message. The icon being on your phone means the install succeeded.
 
     The one remaining step is to **trust the developer certificate** so iOS will actually run it:
 
@@ -31,9 +31,9 @@ Most setup problems come down to a handful of causes. Find your symptom below an
     3. Tap the **WarmrRunner** icon **once** (iOS won't let Warmr launch a developer app you've never opened by hand), then swipe it closed.
     4. Back in Warmr → **Devices**, the phone goes green. Start a short warm-up to confirm.
 
-    Until you trust the certificate (and Developer Mode is on), iOS kills the runner the instant it launches — which is exactly what "code 45" and "opens then closes" both mean.
+    Until you trust the certificate (and Developer Mode is on), iOS kills the runner the instant it launches. That is exactly what "code 45" and "opens then closes" both mean.
 
-    **Why it can come back every week (free Apple IDs).** A free Apple ID's signing expires after **7 days**. When it lapses, the runner stops launching again — Warmr's **Devices** tab will say the helper isn't ready. The fix is the same: click **Reinstall** in Warmr, then re-do the **Trust** step above. A **paid Apple Developer account** ($99/yr) signs for a full year, so the runner keeps working without the weekly reinstall — that's the single biggest reason to upgrade once you're using Warmr regularly.
+    **Why it can come back every week (free Apple IDs).** A free Apple ID's signing expires after **7 days**. When it lapses, the runner stops launching again, and Warmr's **Devices** tab will say the helper isn't ready. The fix is the same: click **Reinstall** in Warmr, then re-do the **Trust** step above. A **paid Apple Developer account** ($99/yr) signs for a full year, so the runner keeps working without the weekly reinstall. That's the single biggest reason to upgrade once you're using Warmr regularly.
   </Accordion>
 
   <Accordion title="The runner installed, but warm-ups can't connect / nothing happens">
@@ -48,7 +48,7 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title='"Failed to register bundle identifier"'>
-    With a current runner project this shouldn't happen: when you pick your **Team** in Signing & Capabilities, the runner's bundle identifier becomes `com.<your-team-id>.warmrrunner` automatically — unique to your team, so there's nothing to collide with. **Don't edit the Bundle Identifier by hand** — a custom value stops Warmr from finding the runner you install. If you still hit this, you're on an old downloaded project: re-download via **Devices → Download Xcode Project**, then pick your Team again on **both** targets.
+    With a current runner project this shouldn't happen: when you pick your **Team** in Signing & Capabilities, the runner's bundle identifier becomes `com.<your-team-id>.warmrrunner` automatically, unique to your team, so there's nothing to collide with. **Don't edit the Bundle Identifier by hand**: a custom value stops Warmr from finding the runner you install. If you still hit this, you're on an old downloaded project: re-download via **Devices → Download Xcode Project**, then pick your Team again on **both** targets.
   </Accordion>
 
   <Accordion title='"Maximum App ID limit reached"'>
@@ -80,7 +80,7 @@ Most setup problems come down to a handful of causes. Find your symptom below an
   </Accordion>
 
   <Accordion title="The build is slow or seems stuck">
-    A typical first build is 30–60 seconds; on a slow Mac it can stretch to a few minutes. If it's clearly hung, quit Xcode, delete `~/Library/Developer/Xcode/DerivedData`, and build again.
+    A typical first build is 30 to 60 seconds; on a slow Mac it can stretch to a few minutes. If it's clearly hung, quit Xcode, delete `~/Library/Developer/Xcode/DerivedData`, and build again.
   </Accordion>
 </AccordionGroup>
 
