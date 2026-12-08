@@ -85,7 +85,7 @@ An API session **enqueues and reads**; it never drives a device. A server-side a
 - It **cannot claim a device or release a run a device already owns**: acting on a claimed/running run returns `403 forbidden` or `409 conflict`.
 - It **cannot set the target app** over `/v1`: the platform comes from your org's account roster at dispatch, never from the caller.
 - It **cannot mint or revoke keys**: that is dashboard-only.
-- It **cannot pass credentials or proxies**: those secrets stay on your Mac (bring-your-own-fleet).
+- It **cannot pass credentials or proxies**: those secrets stay on your Mac (bring-your-own-device).
 - It **cannot provision devices** from the cloud: your own connected iPhones execute the work.
 
 ## Next

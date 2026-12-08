@@ -1,6 +1,6 @@
 ---
 title: Accounts
-description: Register and list the social account handles in your org. Credentials and proxies stay on your Mac (bring-your-own-fleet).
+description: Register and list the social account handles in your org. Credentials and proxies stay on your Mac (bring-your-own-device).
 ---
 
 # Accounts
@@ -12,7 +12,7 @@ An **account** is a social handle registered so runs can target it. Every [run](
 All paths are relative to `<baseUrl>/v1` and require `Authorization: Bearer`. Reads need [`accounts:read`](/developers/scopes); writes need `accounts:write`.
 
 <Note>
-Credentials and proxies are **never** accepted over `/v1`; you register only the handle. Login state and per-account proxies stay on your Mac, where your own connected iPhones execute the work (bring-your-own-fleet).
+Credentials and proxies are **never** accepted over `/v1`; you register only the handle. Login state and per-account proxies stay on your Mac, where your own connected iPhones execute the work (bring-your-own-device).
 </Note>
 
 ## Endpoints
@@ -36,7 +36,7 @@ await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
 ```
 
 <Note>
-**X accounts** need one more step: the operator must set the target app in Warmr's Settings on the Mac before X runs will execute. TikTok and Instagram accounts always resolve from the roster. See [Runs → target app resolution](/developers/runs#target-app-resolution).
+**X accounts** need one more step: the operator must set the target app in Warmr's Settings on the Mac before X runs will execute. TikTok and Instagram accounts always resolve from the roster. See [Runs: target app resolution](/developers/runs#target-app-resolution).
 </Note>
 
 ## List accounts: `GET /v1/accounts`

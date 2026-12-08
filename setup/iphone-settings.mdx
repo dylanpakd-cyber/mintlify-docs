@@ -4,7 +4,7 @@ sidebarTitle: "Prepare iPhones"
 description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before installing the runner to avoid failed sessions."
 ---
 
-Run through this checklist **once per iPhone, in order, before you install the runner.** The one you cannot skip is **UI Automation** (Settings → Developer): without it, Warmr can't drive the phone and **nothing runs at all**. Two more, **Appearance = Light** and **StandBy = Off**, are the most common reason a set-up iPhone looks like it's hanging. Do all three and you'll avoid the majority of first-run problems.
+Run through this checklist **once per iPhone, in order, before you install the runner.** The one you cannot skip is **UI Automation** (Settings > Developer): without it, Warmr can't drive the phone and **nothing runs at all**. Two more, **Appearance = Light** and **StandBy = Off**, are the most common reason a set-up iPhone looks like it's hanging. Do all three and you'll avoid the majority of first-run problems.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -16,14 +16,14 @@ Run through this checklist **once per iPhone, in order, before you install the r
 />
 
 <Warning>
-  **The three that matter most.** Turn **UI Automation** **On** (Settings → Developer). Without it nothing runs at all. Set **Appearance** to **Light** (not Dark, not Automatic) and turn **StandBy** **Off**. Skip either and sessions stall silently with no obvious error.
+  **The three that matter most.** Turn **UI Automation** **On** (Settings > Developer). Without it nothing runs at all. Set **Appearance** to **Light** (not Dark, not Automatic) and turn **StandBy** **Off**. Skip either and sessions stall silently with no obvious error.
 </Warning>
 
 ## The settings, in order
 
 <Steps>
   <Step title="Developer Mode = On">
-    **Settings → Privacy & Security → Developer Mode → On.** The iPhone prompts to restart. Confirm. After it reboots, unlock the phone and confirm Developer Mode again at the second prompt.
+    **Settings > Privacy & Security > Developer Mode > On.** The iPhone prompts to restart. Confirm. After it reboots, unlock the phone and confirm Developer Mode again at the second prompt.
 
     **Why:** required on iOS 17+. Without Developer Mode, iOS refuses to launch the runner (which is signed with a development certificate).
 
@@ -32,7 +32,7 @@ Run through this checklist **once per iPhone, in order, before you install the r
     </Note>
   </Step>
   <Step title="Enable UI Automation (required)">
-    **Settings → scroll to the very bottom → Developer → Enable UI Automation → On.** The **Developer** menu only appears at the bottom of Settings once Developer Mode (above) is on.
+    Open **Settings** and scroll to the very bottom, then **Developer > Enable UI Automation > On.** The **Developer** menu only appears at the bottom of Settings once Developer Mode (above) is on.
 
     **Why:** this is the switch that lets the runner actually drive the phone. **Without UI Automation, Warmr cannot tap or type and no session runs at all**. The Mac connects, but every automation attempt fails (this is the cause of the **Code 41** error). It's the single most-skipped step, so don't move on until it's on.
   </Step>
@@ -40,27 +40,27 @@ Run through this checklist **once per iPhone, in order, before you install the r
     Plug the iPhone into the Mac. When **Trust This Computer?** appears, tap **Trust** and enter the passcode. If the prompt never appears, the device is already trusted. That's fine.
   </Step>
   <Step title="Auto-Lock = Never">
-    **Settings → Display & Brightness → Auto-Lock → Never** (or at least 5 minutes).
+    **Settings > Display & Brightness > Auto-Lock > Never** (or at least 5 minutes).
 
     **Why:** a locked screen pauses automation. Never is simplest for a device that stays on your desk.
   </Step>
-  <Step title="Brightness ≥ 50%">
-    **Settings → Display & Brightness**: set the slider to the middle or higher.
+  <Step title="Brightness at 50% or higher">
+    **Settings > Display & Brightness**: set the slider to the middle or higher.
 
     **Why:** Warmr reads the screen to find tap targets. A very dim screen makes that less reliable.
   </Step>
   <Step title="Appearance = Light (required)">
-    **Settings → Display & Brightness → Appearance → Light.**
+    **Settings > Display & Brightness > Appearance > Light.**
 
     **Why:** on Dark appearance some app screens render in near-black, and Warmr can't reliably find on-screen targets. Uploads stall. **Automatic** is just as bad because it flips to Dark at night and breaks scheduled sessions. Use **Light**.
   </Step>
   <Step title="Disable iCloud Photos">
-    **Settings → Photos → iCloud Photos → Off.**
+    **Settings > Photos > iCloud Photos > Off.**
 
     **Why:** keeps the iPhone's gallery limited to the content you staged for posting. Otherwise photos from your iCloud library can sync down and accidentally end up in a post.
   </Step>
   <Step title="StandBy = Off (required)">
-    **Settings → StandBy → Off.**
+    **Settings > StandBy > Off.**
 
     **Why:** StandBy is the iOS 17+ feature that turns a charging iPhone into a desk clock when it's lying on its side. It kicks in after ~30 seconds when the device is **charging + horizontal + locked + idle**: exactly the state a desk iPhone sits in. **Once StandBy is active, iOS blocks app launches**, so Warmr can't open the app and the session stalls.
 
@@ -69,7 +69,7 @@ Run through this checklist **once per iPhone, in order, before you install the r
     </Note>
   </Step>
   <Step title="Reduce Motion = On (optional)">
-    **Settings → Accessibility → Motion → Reduce Motion → On.**
+    **Settings > Accessibility > Motion > Reduce Motion > On.**
 
     **Why:** disables animated transitions, which makes screens settle faster and slightly more reliable to read. Optional, but recommended.
   </Step>
@@ -83,10 +83,10 @@ Run through this checklist **once per iPhone, in order, before you install the r
 Use this as a quick pass before installing the runner:
 
 - [ ] Developer Mode = On
-- [ ] **UI Automation = On** (Settings → Developer)
+- [ ] **UI Automation = On** (Settings > Developer)
 - [ ] Trusted this Mac
-- [ ] Auto-Lock = Never (or ≥ 5 minutes)
-- [ ] Brightness ≥ 50%
+- [ ] Auto-Lock = Never (or at least 5 minutes)
+- [ ] Brightness at 50% or higher
 - [ ] **Appearance = Light** (not Dark, not Automatic)
 - [ ] iCloud Photos = Off
 - [ ] **StandBy = Off**
