@@ -73,7 +73,7 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **Good result:** each changed post comes back `applied`, and the refreshed list shows its new state. If a post comes back `unknown`, your agent reads the list again before it tries anything else.
 
-These tools use the Warmr app on your Mac and its sign-in, so they work on every plan, including Solo, with no API key. Retry works only on real failures, never on a post that may already be live. Edit and cancel work only on queued posts. Your agent never switches a post to **Post now**: it can switch a post to **Save as draft**, cancel it or dismiss it. A Mac app without these tools still answers the read with `warmr.runs.list`.
+These tools use the Warmr app on your Mac and its sign-in, so they work on every plan, including Solo, with no API key. Retry works only on failed drafts that never reached the posting step; use **Rerun** in the Warmr app for the rest. Edit and cancel work only on queued posts, and your agent edits only drafts. It never switches a post to **Post now**: it can switch a post to **Save as draft**, cancel it or dismiss it. The same confirmed change is held back for 30 minutes. A Mac app without these tools still answers the read with `warmr.runs.list`.
 
 **CLI:** `warmrctl schedule list --json`, then `warmrctl schedule retry --id <UUID>` (or `dismiss`, `edit`, `cancel`). Add `--confirm` to apply a change.
 
