@@ -25,6 +25,7 @@ This page separates three things: what ships in the current Warmr app (3.2.1), w
 | Scheduled runs survive restarts | A scheduled warm-up keeps its place through a crash, quit, update or Mac restart. | `Warmr/Services/Control/DurableQueueFeature.swift` |
 | Warmr MCP | Claude Code, Codex, Cursor or any MCP client can check setup, diagnose, repair taps and start or stop runs, with your yes first. | `Warmr/Resources/AgentSkill/SKILL.md`, `Tools/warmr-mcp/tool-inventory.json` |
 | Read-only agent connection | Use your own Claude Code or Codex subscription with read access only. | `Warmr/Resources/AgentSkill/SKILL.md` |
+| Grok Bot | Available on Warmr now. Click **Copy for Grok Bot** on Get started at app.warmr.so and paste it into Grok Bot, which sets up and checks Warmr on your Mac through `warmrctl`. | `web/drop-upload/app/(cockpit)/get-started/agent-handoff.tsx` |
 | Cloud API | Queue posts and read runs from your own code (Rack and Scale). | `web/drop-upload/app/api/v1/runs/route.ts` |
 | Locked-down control channel | In release builds, only Warmr's own signed tools can drive the running app. | `Warmr/Services/Control/PeerAuthVerifier.swift` |
 
@@ -34,7 +35,7 @@ Built after 3.2.1, on the main branch or a work branch. Not in the app you can d
 
 | Feature | What it will do | Source |
 |---|---|---|
-| Grok Bot | Grok Bot sets up and checks Warmr on your Mac through `warmrctl`, and runs read-only check-ins as Grok Bot routines. | `Warmr/Resources/AgentSkill/GROK-BOT.md`, `docs/agents/grokbot-skill.md` |
+| Grok Bot guide in Warmr.app | Warmr.app gives Grok Bot its own guide in one setup step, and Grok Bot runs read-only check-ins as Grok Bot routines. | `Warmr/Resources/AgentSkill/GROK-BOT.md`, `docs/agents/grokbot-skill.md` |
 | Queue and run history screens | See each iPhone's queue of scheduled runs and each run's full history in the app. Built on a branch, off by default. | `STATUS.md` (Durable queue lane), `docs/plans/2026-11-20-0237-feat-durable-scheduler-queue-plan.md` |
 
 ## Planned
