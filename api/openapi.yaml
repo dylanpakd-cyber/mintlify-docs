@@ -8,7 +8,7 @@ info:
     *enqueue* work and read org-scoped state; your own connected iPhones *execute* it.
     A server-side **airlock** prevents an API session from ever driving a device.
 
-    The API key for whitelisting is included on Rack and Scale. Scale includes Rack.
+    The API key for whitelisting is included on Pro and Scale. Scale includes Pro.
     Solo includes MCP and has no API key.
 
     Auth is a two-step flow: exchange a `wk_live_` API key at the exchange endpoint for a
