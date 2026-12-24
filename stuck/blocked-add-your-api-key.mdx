@@ -1,0 +1,49 @@
+---
+title: "Blocked: Add your App Store Connect API key above, then install."
+sidebarTitle: "Install without a key"
+description: "A free Apple ID needs no key. Install the runner with Xcode and renew it weekly. With a paid Apple Developer account, add your key under Phones."
+keywords: ["Add your App Store Connect API key above, then install.", "Install the runner on your iPhone", "follow Steps 4 and 5 in the setup guide", "where do I add my API key", "free Apple ID setup", "Sign & Install grey", "install without paying", "Xcode testing never stops", "where to get p8 key"]
+---
+
+The checklist shows the paid account message even with a free Apple ID. The runner is the small helper app Warmr puts on your iPhone.
+
+Plug in your unlocked iPhone with [**Developer Mode**](/stuck/developer-mode) on. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. Find **XCTest setup**.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl" aria-label="Installing the runner with a free Apple ID: download the project in Warmr, set the team in Xcode and press Command U." poster="/images/stuck/install-with-xcode.jpg" src="/images/stuck/install-with-xcode.mp4">
+  Installing the runner with a free Apple ID: download the project in Warmr, set the team in Xcode and press Command U.
+</video>
+
+## You have a free Apple ID
+
+1. Open **Xcode** once. Sign in under **Xcode > Settings > Accounts** or **Apple Accounts**.
+2. In **Downloads**, delete any old **WarmrRunner-Xcode** folder.
+3. In Warmr, open **Sign via Xcode Manually (Free Apple ID)**. Click **Download Fresh Xcode Project**.
+4. Double-click **WarmrRunner-Xcode.zip** in **Downloads**. In Warmr, click **Open in Xcode**.
+5. Click the blue **WarmrRunner** at the top left. Under **TARGETS**, select **WarmrRunner**.
+6. Under **Signing & Capabilities**, tick **Automatically manage signing** and choose your **Team**. Repeat for **WarmrRunnerUITests**.
+7. At the top, choose **WarmrRunnerTests** and your iPhone. Click **Product > Test** (Command + U).
+8. When Xcode says **Testing**, the runner is installed. Click **Stop**. The test never ends by itself. If Xcode says **Could not launch WarmrRunner**, trust the developer as shown below. Then click **Product > Test** again.
+9. Trust and open Warmr on your iPhone as shown below.
+10. The install lasts 7 days. Repeat **Product > Test** weekly. See [Renew after 7 days](/stuck/runner-stops-after-7-days).
+
+## You have a paid Apple Developer account
+
+1. In App Store Connect, open **Users and Access > Integrations > App Store Connect API > Team Keys**.
+2. Create a key with **App Manager** or **Admin** access. Download and keep the `.p8` file. Apple allows one download.
+3. Find **Key ID** and **Issuer ID** there. Find **Team ID** under **Membership details** at https://developer.apple.com/account.
+4. In Warmr, open **App Store Connect API (Paid Apple Developer Account)**. Enter all three IDs.
+5. Click **Choose .p8 key…**, pick your file and click **Save Apple Key**.
+6. Click **Sign & Install** beside your iPhone.
+
+## Trust and open Warmr on your iPhone
+
+1. Under **Settings > General > VPN & Device Management**, tap your Apple ID, then **Trust**.
+2. Tap the Warmr icon once. A blank screen is right. Close it.
+
+## It worked when
+
+In Warmr on your Mac, under **Phones**, your iPhone has a green **Warmr App (iOS)** beside it.
+
+## Still stuck
+
+See [the full install guide](/setup/install-runner).

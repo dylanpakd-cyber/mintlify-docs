@@ -1,0 +1,35 @@
+---
+title: "unsupported in Warmr HID"
+sidebarTitle: "Switch to XCTest"
+description: "On a new Mac, Warmr 3.3.2 cannot finish Phone HID (Recommended) setup. Switch your iPhone to XCTest under Phones."
+keywords: ["Phone HID (Recommended)", "Check phone input", "~/.local/bin/warmr-hid setup", "Your turn", "Warmr HID command failed", "phone input stuck", "HID setup window missing", "switch to XCTest", "Finish setup missing"]
+---
+
+Warmr 3.3.2 cannot finish Phone HID setup on a new Mac. The Terminal command does not open a setup window.
+
+## Switch your iPhone to XCTest
+
+XCTest uses the runner, the small helper app Warmr puts on your iPhone.
+
+1. In Warmr, click **Advanced** at the bottom left.
+2. Click **Phones** on the left.
+3. On the **Devices** tab, find your iPhone under **Input method**.
+4. Click **XCTest** beside your iPhone. Warmr saves it at once.
+5. If you see **No Warmr App (iOS)**, scroll down to **XCTest setup**.
+6. Open **Sign via Xcode Manually (Free Apple ID)** or **App Store Connect API (Paid Apple Developer Account)** to install the runner.
+
+## Check phone input never gets a tick
+
+With Phone HID selected, **Check phone input** stays open. The checklist itself does not stop warm-ups.
+
+1. On a new Mac, switch to **XCTest** as shown above.
+2. Open **Settings > Set up** to check the new row.
+3. If Phone HID already works on this Mac, you can ignore the row. Click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+
+## It worked when
+
+Under **XCTest**, you see **Uses the installed XCTest runner over USB.** The checklist row changes to **Install the runner on your iPhone**.
+
+## Still stuck
+
+If your iPhone is missing, install Xcode from the App Store and open it once. If **XCTest** is grey, click **Check again** above it.

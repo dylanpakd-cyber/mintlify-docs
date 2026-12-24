@@ -1,7 +1,7 @@
 ---
 title: "Proxies"
 sidebarTitle: "Proxies"
-description: "Assign a dedicated ISP or SOCKS5 proxy to each iPhone when running two or more devices, then configure it with Stash or Shadowrocket."
+description: "Give each iPhone its own proxy. Set up the gateway on your Mac or use Stash or Shadowrocket on the iPhone."
 ---
 
 A proxy gives an iPhone its own network identity so platforms don't see several phones (and all their accounts) coming from one shared IP. The unit that matters is the **iPhone**: each phone gets one dedicated IP, and the accounts on that phone share it.
@@ -66,9 +66,9 @@ For Warmr, the best all-round choice is a **dedicated ISP proxy over SOCKS5**: h
   Steer clear of cheap shared pools, datacenter proxies, and free proxies. Their IPs are heavily reused and recycled, well known to posting history-and-safety systems, and one of the fastest ways to land in a reduced reach, no matter which brand sells them. Stick to dedicated ISP, residential, mobile, or SIM IPs.
 </Warning>
 
-## Always use the SOCKS5 type
+## Pick a proxy type
 
-Whatever provider you choose, use its **SOCKS5** proxies, not HTTP, and not any other type. Warmr is built around SOCKS5, and it's the type that routes each iPhone's traffic reliably through Stash or Shadowrocket.
+Start with **Gateway** on your Mac. It works with **SOCKS5** and **HTTP**. We recommend **SOCKS5**.
 
 <Warning>
   When you add a proxy in Warmr, set the type to **SOCKS5**. Most providers let you pick SOCKS5 when you create or export the proxy; if you're given both a SOCKS5 and an HTTP endpoint, use the SOCKS5 one.
@@ -76,30 +76,70 @@ Whatever provider you choose, use its **SOCKS5** proxies, not HTTP, and not any 
 
 ## Assign one proxy to each iPhone
 
-Each iPhone gets its own dedicated proxy. On the iPhone, you use a proxy client app, **Stash** or **Shadowrocket** (both on the App Store), and Warmr routes that phone's traffic through its assigned IP.
+Start with **Gateway** on the Mac. You need no extra app on the iPhone. Keep your Mac awake and Warmr open. You can also use Stash or Shadowrocket on the iPhone.
 
 <Steps>
-  <Step title="Add your SOCKS5 proxies in Warmr">
-    Open the **Proxy** section in Warmr and paste in your provider's **SOCKS5** proxies (host, port, and credentials), with the type set to SOCKS5.
+  <Step title="Show Proxies">
+    Click **Advanced** at the bottom of the sidebar.
+  </Step>
+  <Step title="Add one proxy">
+    Open **Proxies** and click **+ Add Proxy**. Add one proxy at a time.
+  </Step>
+  <Step title="Enter the proxy">
+    In **Quick Import**, paste one line in this form: `host:port:user:pass`.
+  </Step>
+  <Step title="Set the type">
+    For a SOCKS5 proxy, change **HTTP** to **SOCKS5** before you save. A line without `socks5://` keeps the preset type.
   </Step>
   <Step title="Pin one proxy to each iPhone">
-    Assign a single proxy to each connected device, so every iPhone has its own dedicated IP. No two iPhones should share the same proxy.
+    Plug in the iPhone so it appears in the list. In **Assigned device**, change **Any device (global)** to that iPhone before you save. The preset shares the proxy with every phone.
   </Step>
-  <Step title="Install Stash or Shadowrocket on the iPhone">
-    Install whichever client you prefer from the App Store. Both work the same way with Warmr.
-  </Step>
-  <Step title="Import the config via QR">
-    Warmr's Proxy page shows a QR code (and a **Copy URL** option) for that device. In Stash or Shadowrocket, scan the QR to import the config, then turn the VPN toggle on.
+</Steps>
 
+## Set up Gateway on your Mac
+
+<Steps>
+  <Step title="Open Internet Sharing">
+    In **Proxies > Gateway**, click **Open Internet Sharing**.
+  </Step>
+  <Step title="Share the connection">
+    On your Mac, turn on **Internet Sharing** for **iPhone USB**.
+  </Step>
+  <Step title="Check the connection">
+    Back in **Gateway**, click **Check again**.
+  </Step>
+  <Step title="Set up the gateway">
+    Click **Set up gateway** in **Gateway**.
+  </Step>
+</Steps>
+
+## Other option on the iPhone
+
+<Steps>
+  <Step title="Install the app">
+    On the iPhone, install Stash or Shadowrocket from the App Store. Stash uses a QR code. Shadowrocket uses a link.
+  </Step>
+  <Step title="Open the app options">
+    In **Proxies**, open **Per-phone app fallback (Stash / Shadowrocket)**.
+  </Step>
+  <Step title="Choose your app">
+    Under **Proxy app**, pick **Stash** or **Shadowrocket**.
+  </Step>
+  <Step title="Import your settings">
+    - **Stash**. Scan the QR code in Stash.
+    - **Shadowrocket**. Click **Copy URL** in Warmr. In Shadowrocket, paste the link in **Config > Add from URL**.
+  </Step>
+  <Step title="Turn on the VPN">
+    In the iPhone app, turn on the VPN switch.
   </Step>
 </Steps>
 
 <Note>
-  Traffic leaves the iPhone directly to your proxy provider. The Mac is never on that path and never sees your account traffic. Keep the iPhone and Mac on the same wifi when you first import a config or add new servers.
+  With **Gateway**, iPhone traffic goes through your Mac to the proxy provider. With Stash or Shadowrocket, it goes straight from the iPhone to the provider. For these apps, keep the iPhone and Mac on the same Wi-Fi when you first import settings or add servers.
 </Note>
 
 <Warning>
-  **Never assign the same proxy IP to more than one iPhone.** One dedicated ISP proxy belongs to one iPhone. The accounts on that phone share its IP. It's one IP per phone, not one per account. IP collisions across phones are one of the most common causes of account flags at scale.
+  **Never assign the same proxy IP to more than one iPhone.** One dedicated ISP proxy belongs to one iPhone. The accounts on that phone share its IP. It's one IP per phone. IP collisions across phones are one of the most common causes of account flags at scale.
 </Warning>
 
 Not sure which provider fits your regions and budget? Reach out at [hi@warmr.so](mailto:hi@warmr.so). We'll point you in the right direction.

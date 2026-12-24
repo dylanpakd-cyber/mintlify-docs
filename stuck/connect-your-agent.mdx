@@ -1,0 +1,42 @@
+---
+title: "Connect your agent to check accounts, or add them by hand."
+sidebarTitle: "Connect your agent"
+description: "Add accounts by hand with any agent. If Claude Code is set up but Warmr says Not connected, check the result of the install command in Terminal."
+keywords: ["Not connected", "Waiting for your agent…", "Your agent couldn't check this iPhone. Check again or add its accounts by hand.", "Your agent didn't return a valid account list for this iPhone.", "MCP (claude): added", "MCP (claude): skipped", "MCP (claude): kept", "connect Claude to Warmr", "Claude Code already connected", "Codex not connecting", "Grok Bot not connecting", "add accounts without an agent"]
+---
+
+Warmr only checks for Claude Code. **Copy setup prompt** can give Claude a read-only connection, which fails this check.
+
+## Add accounts by hand
+
+This works with any agent, including Codex and Grok Bot.
+
+1. In **Set up accounts**, click **Cancel**.
+2. Open **Accounts > Add by hand** in the sidebar.
+3. For one TikTok or Instagram account, pick **One account**. Fill in the details and click the button at the bottom. Its name depends on the account's age.
+4. For Facebook or several accounts, pick **A list of accounts**. Fill in the details, turn on your iPhone under **Device** and click **Save**.
+
+## Claude Code is set up but Warmr says **Not connected**
+
+1. In Terminal, run `claude mcp remove -s user warmr`.
+2. In Warmr, open **Agent** and click **Copy install config**.
+3. Paste the command into Terminal and press Return. Look for **MCP (claude): added**.
+4. If it says **skipped**, install Node.js 18 or newer from nodejs.org. Paste the command again and press Return.
+5. If it says **kept**, the old connection is still there. Repeat the remove step, then run the copied command again.
+6. If it says **added** but Warmr still says **Not connected**, use **Add by hand**.
+
+## Claude Code shows **Connected**
+
+1. In **Agent**, turn off any switches you don't want. **Agent autopilot** and **Comment for me while scrolling** start on.
+2. On **Home**, click **Set up with your agent** in the **New iPhone** row. This option appears only before the iPhone has an account.
+3. Your agent lists the accounts it found under **Choose the accounts to add to this iPhone.** Nothing is saved yet.
+4. Tick the accounts you want.
+5. Click **Add N accounts**. The button shows how many you picked.
+
+## It worked when
+
+Your accounts appear in **Accounts**. If Claude Code connected, **Agent** shows **Connected** with a green tick.
+
+## Still stuck
+
+If the iPhone check still fails, add the accounts by hand.

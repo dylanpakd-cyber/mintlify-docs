@@ -64,6 +64,63 @@
         ]
       },
       {
+        "group": "I'm stuck",
+        "pages": [
+          "stuck",
+          {
+            "group": "Sign in",
+            "pages": [
+              "stuck/sign-in-closed",
+              "stuck/couldnt-sign-in-with-whop",
+              "stuck/license-tab",
+              "stuck/activate-a-license",
+              "stuck/whop-verified-email"
+            ]
+          },
+          {
+            "group": "iPhone and Mac",
+            "pages": [
+              "stuck/iphone-not-listed",
+              "stuck/no-developer-tools",
+              "stuck/developer-mode",
+              "stuck/enable-ui-automation"
+            ]
+          },
+          {
+            "group": "Runner",
+            "pages": [
+              "stuck/blocked-add-your-api-key",
+              "stuck/use-command-u",
+              "stuck/build-failed",
+              "stuck/no-warmr-app-ios",
+              "stuck/untrusted-developer",
+              "stuck/runner-stops-after-7-days",
+              "stuck/phone-hid"
+            ]
+          },
+          {
+            "group": "Accounts",
+            "pages": [
+              "stuck/connect-your-agent",
+              "stuck/phone-offline-unassigned",
+              "stuck/your-accounts-show-up-here",
+              "stuck/add-your-accounts"
+            ]
+          },
+          {
+            "group": "Warm-ups",
+            "pages": [
+              "stuck/no-phones-are-ready",
+              "stuck/warm-up-stops-right-away",
+              "stuck/unknown-screen",
+              "stuck/needs-you-log-in"
+            ]
+          },
+          "setup/troubleshooting",
+          "faq"
+        ]
+      },
+      {
         "group": "Agents and MCP",
         "pages": [
           "set-up-with-claude",
@@ -124,13 +181,6 @@
           "billing/plans",
           "billing/license-key",
           "billing/faq"
-        ]
-      },
-      {
-        "group": "Troubleshooting",
-        "pages": [
-          "setup/troubleshooting",
-          "faq"
         ]
       },
       {
@@ -214,6 +264,21 @@
     {
       "source": "/fix",
       "destination": "/agents/fix",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/stuck",
+      "permanent": true
+    },
+    {
+      "source": "/im-stuck",
+      "destination": "/stuck",
+      "permanent": true
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/stuck",
       "permanent": true
     }
   ]

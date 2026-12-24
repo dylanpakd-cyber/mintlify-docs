@@ -1,0 +1,46 @@
+---
+title: "No developer tools are selected on this Mac."
+sidebarTitle: "Set up Xcode"
+description: "Install Xcode and choose it in Xcode settings. Check both setup rows in Warmr to see if your Mac now has the developer tools it needs."
+keywords: ["This Mac's developer tools point at Command Line Tools", "Install Xcode from the App Store and open it once.", "Warmr needs Xcode to install the runner.", "Install the runner on your iPhone", "Blocked: Add your App Store Connect API key above, then install.", "Xcode already installed", "setup blocked", "select developer tools", "invalid developer directory"]
+---
+
+Warmr needs Xcode to install the runner, the small helper app that Warmr puts on your iPhone.
+
+## You see **Install Xcode from the App Store and open it once.**
+
+1. Find **Xcode** in the Mac **App Store** and click **Get**.
+2. When the download ends, open **Xcode** from **Applications**.
+3. Accept the license and enter your Mac password if asked.
+4. Let **Xcode** finish installing.
+5. In Warmr, click **Settings** in the sidebar, then **Set up** if there are two tabs.
+6. Check **Connect an iPhone** and **Install the runner on your iPhone**. With an iPhone plugged in, the message can move to the second row.
+
+## Either row still says **developer tools**
+
+1. Open **Xcode > Settings > Locations** on your Mac.
+2. Next to **Command Line Tools**, choose **Xcode**.
+3. Enter your Mac password if asked.
+
+## Use Terminal instead
+
+With Xcode installed, you can use this command instead of the menu.
+
+1. Open **Terminal** on your Mac.
+2. Paste only the line below. Leave out **Then:** and everything after it on the Warmr screen.
+3. `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`
+4. Press **Return**.
+5. Type your Mac password. Nothing shows as you type.
+6. Press **Return**.
+
+## **Blocked: Add your App Store Connect API key above, then install.**
+
+This is the next setup step. See [Install without a key](/stuck/blocked-add-your-api-key).
+
+## It worked when
+
+In Warmr on your Mac, **developer tools** is gone from both **Connect an iPhone** and **Install the runner on your iPhone**.
+
+## Still stuck
+
+If you see **invalid developer directory**, check that **Xcode** has finished downloading and is named **Xcode** in **Applications**.

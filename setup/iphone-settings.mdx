@@ -4,7 +4,7 @@ sidebarTitle: "Prepare iPhones"
 description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before installing the runner to avoid failed sessions."
 ---
 
-Run through this checklist **once per iPhone, in order, before you install the runner.** The one you cannot skip is **UI Automation** (Settings > Developer): without it, Warmr can't drive the phone and **nothing runs at all**. Two more, **Appearance = Light** and **StandBy = Off**, are the most common reason a set-up iPhone looks like it's hanging. Do all three and you'll avoid the majority of first-run problems.
+Install the full Xcode app in **Applications** on your Mac. Open it once. Then follow these steps on each iPhone before you install the runner. The runner is the small helper app that Warmr puts on the iPhone.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -16,35 +16,35 @@ Run through this checklist **once per iPhone, in order, before you install the r
 />
 
 <Warning>
-  **The three that matter most.** Turn **UI Automation** **On** (Settings > Developer). Without it nothing runs at all. Set **Appearance** to **Light** (not Dark, not Automatic) and turn **StandBy** **Off**. Skip either and sessions stall silently with no obvious error.
+  Turn on **Settings > Developer > Enable UI Automation**. Warmr needs it to tap and type. Set **Appearance** to **Light**. Turn **StandBy** off. These settings help keep sessions from getting stuck.
 </Warning>
 
 ## The settings, in order
 
 <Steps>
-  <Step title="Developer Mode = On">
-    **Settings > Privacy & Security > Developer Mode > On.** The iPhone prompts to restart. Confirm. After it reboots, unlock the phone and confirm Developer Mode again at the second prompt.
+  <Step title="Trust the Mac">
+    Plug the iPhone into your Mac with a USB data cable. Unlock the iPhone. When **Trust This Computer?** appears, tap **Trust**. Enter your passcode if asked.
+  </Step>
+  <Step title="Turn on Developer Mode">
+    On the iPhone, open **Settings > Privacy & Security > Developer Mode**. Turn it on. Confirm the restart. After the restart, unlock the iPhone and confirm **Developer Mode** again.
 
-    **Why:** required on iOS 17+. Without Developer Mode, iOS refuses to launch the runner (which is signed with a development certificate).
+    The iPhone needs **Developer Mode** to run the helper app.
 
     <Note>
-      If **Developer Mode** isn't in Privacy & Security, the option only appears after the iPhone has been connected to a Mac running Xcode at least once. Connect it to your Mac, then re-check.
+      **Developer Mode** appears after you connect the iPhone to a Mac with Xcode. If it's still missing, see [Developer Mode](/stuck/developer-mode).
     </Note>
   </Step>
   <Step title="Enable UI Automation (required)">
-    Open **Settings** and scroll to the very bottom, then **Developer > Enable UI Automation > On.** The **Developer** menu only appears at the bottom of Settings once Developer Mode (above) is on.
+    On the iPhone, open **Settings**. Scroll to the bottom. Open **Developer**. Turn on **Enable UI Automation**.
 
-    **Why:** this is the switch that lets the runner actually drive the phone. **Without UI Automation, Warmr cannot tap or type and no session runs at all**. The Mac connects, but every automation attempt fails (this is the cause of the **Code 41** error). It's the single most-skipped step, so don't move on until it's on.
-  </Step>
-  <Step title="Trust the Mac">
-    Plug the iPhone into the Mac. When **Trust This Computer?** appears, tap **Trust** and enter the passcode. If the prompt never appears, the device is already trusted. That's fine.
+    **Developer** appears after you turn on **Developer Mode**. If Warmr shows **Code 41**, check [Enable UI Automation](/stuck/enable-ui-automation).
   </Step>
   <Step title="Auto-Lock = Never">
     **Settings > Display & Brightness > Auto-Lock > Never** (or at least 5 minutes).
 
     **Why:** a locked screen pauses automation. Never is simplest for a device that stays on your desk.
   </Step>
-  <Step title="Brightness at 50% or higher">
+  <Step title="Brightness at half or higher">
     **Settings > Display & Brightness**: set the slider to the middle or higher.
 
     **Why:** Warmr reads the screen to find tap targets. A very dim screen makes that less reliable.
@@ -80,13 +80,14 @@ Run through this checklist **once per iPhone, in order, before you install the r
 
 ## Per-iPhone checklist
 
-Use this as a quick pass before installing the runner:
+Check these in order before you install the runner:
 
-- [ ] Developer Mode = On
-- [ ] **UI Automation = On** (Settings > Developer)
-- [ ] Trusted this Mac
+- [ ] Installed Xcode in **Applications** on the Mac and opened it once
+- [ ] Plugged in the iPhone and trusted the Mac
+- [ ] Turned on **Settings > Privacy & Security > Developer Mode**
+- [ ] Turned on **Settings > Developer > Enable UI Automation**
 - [ ] Auto-Lock = Never (or at least 5 minutes)
-- [ ] Brightness at 50% or higher
+- [ ] Brightness at half or higher
 - [ ] **Appearance = Light** (not Dark, not Automatic)
 - [ ] iCloud Photos = Off
 - [ ] **StandBy = Off**

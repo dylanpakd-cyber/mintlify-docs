@@ -1,113 +1,366 @@
 ---
 title: "Setup and run errors"
-sidebarTitle: "Setup and run errors"
-description: "Fixes for the most common Warmr setup and run-time problems: runner install errors, signing issues, stalled sessions, and device disconnects."
+sidebarTitle: "More errors"
+description: "Find help for Build failed, Untrusted Developer, Failed to register bundle identifier, Maximum App ID limit reached, code 41, code 45 and Mac password prompts."
 ---
 
+Find the words you see on your screen below. You can also [browse all setup fixes](/stuck).
+
 <Tip>
-  Using an agent? Ask it to find and fix the problem with the Warmr MCP. [Debug](/agents/debug) and [Fix](/agents/fix) list what to ask, which tool it calls and what a good result looks like.
+  If you use an agent, ask it to check the problem in Warmr. [Debug](/agents/debug) and [Fix](/agents/fix) show what to ask.
 </Tip>
 
+## Sign-in and license
 
-Most setup problems come down to a handful of causes. Find your symptom below and apply the fix. If you're still stuck after trying these, reach out at [hi@warmr.so](mailto:hi@warmr.so).
+- [The sign-in window closed](/stuck/sign-in-closed)
+- [**Couldn't sign in with Whop**](/stuck/couldnt-sign-in-with-whop)
+- [You can't find the **License** tab](/stuck/license-tab)
+- [**Activate a license**](/stuck/activate-a-license)
+- [Whop asks for a verified email](/stuck/whop-verified-email)
 
-## Install and signing errors
+## Connect your iPhone
+
+Install Xcode in **Applications** on your Mac first. Open it once. Warmr needs it to see your iPhone, even with a paid Apple Developer account.
+
+To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. Open the **Devices** tab. Leave **Input method** on **XCTest**.
+
+- [Your iPhone is missing from **Devices**](/stuck/iphone-not-listed)
+- [Warmr can't find the developer tools on your Mac](/stuck/no-developer-tools)
+- [You can't find or turn on **Developer Mode**](/stuck/developer-mode)
+- [You can't find **Enable UI Automation**](/stuck/enable-ui-automation)
+- [You can't set up **Phone HID** on a new Mac](/stuck/phone-hid)
 
 <AccordionGroup>
-  <Accordion title='"Could not launch WarmrRunner" or "Untrusted Developer"'>
-    The developer certificate hasn't been trusted on the iPhone yet. On the device, go to **Settings > General > VPN & Device Management**, tap your developer profile, and tap **Trust**. Then click **Reinstall** in Warmr and start the run again.
-  </Accordion>
+  <Accordion title="1 device hidden: 1-device limit on your plan. Upgrade to Rack.">
+    Solo shows one iPhone at a time. **Connected** counts all the phones on your Mac. You can see **Connected** with a count of 2 and still have one row under **Phones on this Mac**.
 
-  <Accordion title='Xcode says "the test runner exited with code 45", or the runner icon opens then bounces back to the home screen'>
-    **This is expected. The runner installed fine.** Two things to know first:
+    To use the other iPhone on Solo:
 
-    - The runner has **no interface of its own.** Tapping its home-screen icon just opens a blank screen (or closes right away). That's normal: Warmr launches and drives the runner for you, so you never tap it.
-    - **"Exited with code 45" after Command-U is not a failure.** The runner is a long-running automation host, so the Command-U test never "finishes". You can ignore that message. The icon being on your phone means the install succeeded.
+    1. Unplug the iPhone you don't want to use.
+    2. Keep **Phones** open for about 15 seconds.
+    3. Look for the other iPhone under **Phones on this Mac**.
 
-    The one remaining step is to **trust the developer certificate** so iOS will actually run it:
+    Leave the first iPhone unplugged. If you plug both in, Warmr hides the same one again.
 
-    1. **Settings > Privacy & Security > Developer Mode > On** (the phone restarts, then tap **Turn On**).
-    2. **Settings > General > VPN & Device Management > Developer App**, tap your Apple ID, tap **Trust**, then confirm.
-    3. Tap the **WarmrRunner** icon **once** (iOS won't let Warmr launch a developer app you've never opened by hand), then swipe it closed.
-    4. Back in Warmr, the phone goes green in **Devices**. Start a short warm-up to confirm.
+    To use both, email [hi@warmr.so](mailto:hi@warmr.so) about changing your plan. **Rack** is the old name for Pro on the website. Pro and Ultimate have no iPhone limit.
 
-    Until you trust the certificate (and Developer Mode is on), iOS kills the runner the instant it launches. That is exactly what "code 45" and "opens then closes" both mean.
-
-    **Why it can come back every week (free Apple IDs).** A free Apple ID's signing expires after **7 days**. When it lapses, the runner stops launching again, and Warmr's **Devices** tab will say the helper isn't ready. The fix is the same: click **Reinstall** in Warmr, then re-do the **Trust** step above. A **paid Apple Developer account** ($99/yr) signs for a full year, so the runner keeps working without the weekly reinstall. That's the single biggest reason to upgrade once you're using Warmr regularly.
-  </Accordion>
-
-  <Accordion title="The runner installed, but warm-ups can't connect / nothing happens">
-    You almost certainly built with the **Run button (Command-R)** instead of **Product > Test (Command-U)**. Run installs the app but **not** the automation runner. Open the project in Xcode, select the **WebDriverAgentRunner** scheme, and run **Product > Test (Command-U)** again. See [Install the runner](/setup/install-runner).
-  </Accordion>
-
-  <Accordion title="Code-signature error on install / signing-team mismatch">
-    Two common causes:
-
-    1. **Team not set on both targets.** In Xcode, the **Team** must be set on **WarmrRunner** *and* **WarmrRunnerUITests**. Setting one doesn't set the other. Set both, then reinstall.
-    2. **A stale certificate for another team.** Open **Keychain Access > My Certificates**, delete any **Apple Development** certificates for teams you no longer use, then click **Reinstall** in Warmr.
-  </Accordion>
-
-  <Accordion title='"Failed to register bundle identifier"'>
-    With a current runner project this shouldn't happen: when you pick your **Team** in Signing & Capabilities, the runner's bundle identifier becomes `com.<your-team-id>.warmrrunner` automatically, unique to your team, so there's nothing to collide with. **Don't edit the Bundle Identifier by hand**: a custom value stops Warmr from finding the runner you install. If you still hit this, you're on an old downloaded project: re-download via **Devices > Download Xcode Project**, then pick your Team again on **both** targets.
-  </Accordion>
-
-  <Accordion title='"Maximum App ID limit reached"'>
-    Free Apple IDs are capped at 10 unique App IDs every 7 days. Wait it out, use a different Apple ID, or move to a paid Apple Developer account (which also removes the weekly re-signing).
-  </Accordion>
-
-  <Accordion title='"This device has reached the maximum number of installed apps"'>
-    A free Apple ID can install at most 3 developer-signed apps on one device. Remove one and try again, or switch to a paid account.
-  </Accordion>
-
-  <Accordion title='"Test connection" fails, or "This key is Individual"'>
-    The key was created on the **Individual Keys** tab. Re-create it on the **Team Keys** tab at **App Store Connect > Users and Access > Integrations**. Individual keys can't create signing profiles. Also double-check the **Issuer ID** and **Key ID** for typos.
-  </Accordion>
-
-  <Accordion title='"Regenerate as App Manager" / the key role is too low'>
-    The API key's role must be **App Manager or higher**: the **Developer** role is blocked from creating signing profiles. Re-issue the key with the **App Manager** (or Admin) role.
-  </Accordion>
-
-  <Accordion title="Certificate quota reached (2 of 2)">
-    Your team hit Apple's development certificate limit. Open the [Apple Developer portal](https://developer.apple.com/account), find **your own** orphan certificate (where **Created By** is your name), revoke it, and retry. Don't touch other team members' certificates.
-  </Accordion>
-
-  <Accordion title="Warmr is waiting for the first device to register its certificate">
-    Expected when installing onto 5 or more devices at once. The first device registers its certificate with Apple, and the rest wait for it to finish. No action needed; it clears on its own.
-  </Accordion>
-
-  <Accordion title="Xcode or Warmr doesn't see the iPhone">
-    Work through these in order: unlock the phone, re-confirm **Trust This Computer**, make sure you're using a **data** cable (not charge-only), try a different USB port, then restart Xcode. As a last resort, restart the Mac.
-  </Accordion>
-
-  <Accordion title="The build is slow or seems stuck">
-    A typical first build is 30 to 60 seconds; on a slow Mac it can stretch to a few minutes. If it's clearly hung, quit Xcode, delete `~/Library/Developer/Xcode/DerivedData`, and build again.
+    If you already changed plans, open **Settings > Set up**. On the license card, click **Sign out**. Then click **Sign in with Whop** to get your new plan on this Mac.
   </Accordion>
 </AccordionGroup>
 
-## Problems during warm-ups and posts
+## Install the runner
+
+The runner is the small helper app that Warmr puts on the iPhone. See [Install the runner](/setup/install-runner) for the full setup.
+
+- [**Blocked: Add your App Store Connect API key above, then install.**](/stuck/blocked-add-your-api-key)
+- [**Build failed**](/stuck/build-failed)
+- [**Runner not installed · Use ⌘U, not ▶ Run**](/stuck/use-command-u)
+- [**No Warmr App (iOS)**](/stuck/no-warmr-app-ios)
+- [**Untrusted Developer** or **Could not launch WarmrRunner**. Tap **Trust**, then start the run again.](/stuck/untrusted-developer)
+- [Warm-ups stopped 7 days after your last free Apple ID install, even though **Devices** still looks green](/stuck/runner-stops-after-7-days)
+
+On **Phones > Devices**, look for a green **Warmr App (iOS)** with **Helper v…**. This tells you the runner is on the phone and its version is new enough. The **Warmr** icon alone can't tell you that.
+
+Start a short warm-up from **Home** to check that the iPhone trusts the runner. The green label can stay there even when signing has expired.
+
+## Xcode signing errors
+
+Look for the red text under **Signing & Capabilities** in Xcode. You can also click the red mark at the top of Xcode to read the error.
 
 <AccordionGroup>
-  <Accordion title="A session sits idle, then stalls: the device shows as standby">
-    **StandBy is on.** Once StandBy activates on a charging, horizontal, idle iPhone, iOS blocks app launches. Turn it off at **Settings > StandBy > Off**, or keep the device upright while charging. See [Prepare each iPhone](/setup/iphone-settings).
+  <Accordion title='Signing for "WarmrRunner" requires a development team.'>
+    You may see the same message for **WarmrRunnerUITests**. Set the team in both places each time you download a fresh project.
+
+    1. In Xcode, click the blue **WarmrRunner** at the top of the left sidebar.
+    2. Under **TARGETS**, click **WarmrRunner**.
+    3. Open **Signing & Capabilities**.
+    4. Turn on **Automatically manage signing**.
+    5. In **Team**, pick your team. A free Apple ID shows as **Personal Team**.
+    6. Under **TARGETS**, click **WarmrRunnerUITests**.
+    7. Turn on **Automatically manage signing** for this target too.
+    8. In **Team**, pick the same team.
+    9. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+    10. Choose **Product > Test** (Command-U).
+
+    If **Team** is empty, click **Add Account…** and sign in with your Apple ID. The red error should go away under both targets.
   </Accordion>
 
-  <Accordion title="An upload stalls on a near-black screen">
-    **Appearance is set to Dark or Automatic.** Some app screens render in near-black on Dark mode, and Warmr can't find the on-screen targets. Set **Settings > Display & Brightness > Appearance > Light** and restart the session.
+  <Accordion title="Failed to register bundle identifier">
+    Leave **Bundle Identifier** as it is, even if Xcode asks you to change it. Warmr uses that ID to find the runner. Xcode fills it in when you pick your team.
+
+    1. In **Downloads**, delete the old `WarmrRunner-Xcode` folder.
+    2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+    3. On **Devices**, open **Sign via Xcode Manually (Free Apple ID)** under **XCTest setup**.
+    4. Click **Download Fresh Xcode Project**.
+    5. In **Downloads**, double-click `WarmrRunner-Xcode.zip`.
+    6. In the new folder, open `WarmrRunner.xcodeproj`.
+    7. In Xcode, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests** under **Signing & Capabilities**.
+    8. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+    9. Choose **Product > Test** (Command-U).
   </Accordion>
 
-  <Accordion title="An iPhone disconnects mid-run">
-    Almost always a cable issue. Use an **original Apple or MFi-certified** cable. Generic cables drop under sustained data load. For 4 or more devices, use a **powered** USB hub. A single lane dropping doesn't require restarting the whole app: replug the cable, re-confirm Trust if prompted, and resume.
+  <Accordion title="No profiles for '…' were found">
+    Check **Team** under **Signing & Capabilities** in Xcode. Pick the same team for **WarmrRunner** and **WarmrRunnerUITests**.
+
+    If you see **Register** under **Signing**, click it to register the iPhone. Then choose **Product > Test** (Command-U).
   </Accordion>
 
-  <Accordion title='Warmr says the runner is "outdated" or asks you to reinstall'>
-    The on-device runner is behind the Mac app. In Warmr, open **Devices** and click **Reinstall** for that iPhone. Runner updates normally ship inside the Mac app automatically; a manual reinstall covers the rare case where it didn't apply.
+  <Accordion title="To create a new … signing certificate, you must revoke your existing certificate.">
+    Check which Mac uses the old certificate first. A certificate lets your Mac sign the runner. If you revoke one that another Mac uses, that Mac loses the ability to sign with it.
+
+    If you've reached Apple's certificate limit:
+
+    1. Open your account in the [Apple Developer portal](https://developer.apple.com/account).
+    2. Find a certificate you no longer use. Check that **Created By** shows your name.
+    3. Revoke only that unused certificate.
+
+    Leave other team members' certificates alone.
+
+    **Paid Apple key:** In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. Under **XCTest setup**, open **App Store Connect API (Paid Apple Developer Account)**. Click **Sign & Install** next to your iPhone.
+
+    **Free Apple ID:** In Xcode, choose **WarmrRunnerTests** and your iPhone. Choose **Product > Test** (Command-U).
   </Accordion>
 
-  <Accordion title="Automation won't start at all">
-    Confirm the iPhone is unlocked and trusted, the runner is installed and trusted, and the device shows green in the **Devices** panel. If a device vanished briefly and came back, give it a moment to reconnect before starting a run.
+  <Accordion title="Maximum App ID limit reached">
+    An App ID is the name Apple uses to tell apps apart. A free Apple ID can register up to 10 App IDs. Each one expires after 7 days.
+
+    Wait until 7 days have passed since you made the oldest App ID. Keep **Bundle Identifier** as it is. Changing it can use up more App IDs.
+
+    You can also use another Apple ID or a paid Apple Developer account. If you switch teams, set **Team** again on both targets in Xcode. Check **Your Apple Team ID** in Warmr if you saved one.
+  </Accordion>
+
+  <Accordion title="The maximum number of apps for free development profiles has been reached.">
+    You may also see **This device has reached the maximum number of installed apps**.
+
+    A free Apple ID lets you install 3 apps on one iPhone through Xcode or a similar tool. Warmr can use all 3 spots. Its photo helper can take the last spot when you first post.
+
+    1. On the iPhone, find other apps you installed through Xcode or a similar tool. Check for old copies of Warmr from another Apple ID too.
+    2. Remove the ones you no longer need. Keep your current Warmr apps.
+    3. In Xcode, choose **WarmrRunnerTests** and your iPhone.
+    4. Choose **Product > Test** (Command-U).
+  </Accordion>
+
+  <Accordion title="The developer disk image could not be mounted on this device">
+    Xcode could not get the iPhone ready. Try these steps in order.
+
+    1. Unlock the iPhone and keep it unlocked.
+    2. Unplug the cable and plug it back in.
+    3. On your Mac, update Xcode in the App Store.
+    4. In **Xcode > Settings > Components**, install support for the iOS version on your iPhone.
+    5. Restart the iPhone and your Mac.
+    6. If the error stays, turn off **Settings > Privacy & Security > Developer Mode** on the iPhone.
+    7. Restart the iPhone.
+    8. Turn **Developer Mode** back on.
+    9. In Xcode, choose **Product > Test** (Command-U).
+  </Accordion>
+</AccordionGroup>
+
+## App Store Connect keys
+
+If **Sign & Install** fails, check the key in [App Store Connect](https://appstoreconnect.apple.com). Saving a key in Warmr checks the format of the fields. The install checks whether Apple accepts the key.
+
+<AccordionGroup>
+  <Accordion title="Individual Keys">
+    If your key is under **Individual Keys**, it can't create the profiles needed to install the runner.
+
+    1. In App Store Connect, open **Users and Access > Integrations > App Store Connect API > Team Keys**.
+    2. With an **Admin** account, click **Generate API Key** or **+**.
+    3. Give the key a name.
+    4. Under **Access**, choose **App Manager** or **Admin**.
+    5. Click **Generate**.
+    6. Click **Download API Key**. Keep the `.p8` file somewhere safe. Apple lets you download it once.
+
+    Follow the paid steps in [Install the runner](/setup/install-runner) to save the new key and install the runner.
+  </Accordion>
+
+  <Accordion title="Developer">
+    If **Access** shows **Developer** for your key, the key can't create the profiles needed to install the runner.
+
+    In App Store Connect, open **Users and Access > Integrations > App Store Connect API > Team Keys**. Have an **Admin** create a team key with **App Manager** or **Admin** access.
+
+    In Warmr, check **Key ID**, **Issuer ID** and **Team ID** against the new key and your Apple account. Pick the matching file with **Choose .p8 key…**. Click **Save Apple Key**, then **Sign & Install**.
+  </Accordion>
+</AccordionGroup>
+
+## Mac password prompts
+
+<AccordionGroup>
+  <Accordion title="Stop the repeated Mac password prompt">
+    If a Mac window says **codesign wants to access key "Apple Development: ..." in your keychain** or something similar, use the password you log in to this Mac with.
+
+    1. Enter your Mac login password in the window.
+    2. Click **Always Allow**. Do this for each window that opens.
+
+    To give Apple's signing tools access in Warmr:
+
+    1. Click **Advanced** at the bottom of the sidebar, then **Phones**.
+    2. In the **Stop the repeated Mac password prompt** banner, click **Stop it**.
+    3. Enter your password in **Mac login password**.
+    4. Click **Grant Access**.
+
+    **If the banner is missing:**
+
+    1. Click **Settings** in the sidebar. If **Set up** opens, click the **Settings** tab.
+    2. Click **App Settings** at the bottom left.
+    3. Open **Signing**.
+    4. Turn on **Let the signing tool use my key without asking**.
+    5. Enter your Mac login password.
+    6. Click **Grant Access**.
+
+    The banner goes away when access is granted. A new key or a locked keychain can bring the prompt back.
+  </Accordion>
+
+  <Accordion title="Your signing certificate rotated">
+    Your signing key changed. In the banner on **Phones**, click **Re-grant**. Enter your Mac login password and click **Grant Access**.
+  </Accordion>
+
+  <Accordion title="That Mac password wasn’t accepted. Check it and try again.">
+    Use the password you use to log in to your Mac. If you changed it recently, your keychain may still use the old password. Try the old Mac password.
+  </Accordion>
+</AccordionGroup>
+
+## Code 41 and code 45
+
+<AccordionGroup>
+  <Accordion title="Not authorized for performing UI testing actions.">
+    You may see **XCTDaemonErrorDomain Code=41** in Xcode or the logs. The iPhone needs to let Warmr tap the screen.
+
+    1. On the iPhone, turn on **Settings > Privacy & Security > Developer Mode**. The iPhone restarts.
+    2. Turn on **Settings > Developer > Enable UI Automation**.
+    3. Unlock the iPhone.
+    4. In Warmr, open **Home** and click **Warm up**.
+    5. Enter the iPhone passcode if the phone asks for it.
+
+    The warm-up should get past its first tap.
+  </Accordion>
+</AccordionGroup>
+
+### The test runner exited with code 45 before finishing running tests.
+
+If Xcode shows **The test runner exited with code 45 before finishing running tests.**, the runner stopped early. The number alone does not tell you why.
+
+1. On the iPhone, check that [**Developer Mode** is on](/stuck/developer-mode).
+2. If you see the **Warmr** icon, open **Settings > General > VPN & Device Management** on the iPhone. Tap your Apple ID, then **Trust**. See [Trust the developer](/stuck/untrusted-developer).
+3. Tap **Warmr** once on the iPhone. A blank screen is normal.
+4. In Xcode, click **Stop**.
+5. Under **Signing & Capabilities**, check that **WarmrRunner** and **WarmrRunnerUITests** have the same **Team**.
+6. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+7. Choose **Product > Test** (Command-U).
+
+If code 45 comes back, restart the iPhone. Unlock it and try **Product > Test** again. If it stays, email [hi@warmr.so](mailto:hi@warmr.so).
+
+Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with **Helper v…** on **Advanced > Phones > Devices**. Click **Stop** in Xcode before you start a warm-up.
+
+## Accounts and warm-ups
+
+- [Connect your agent](/stuck/connect-your-agent)
+- [Your phone shows as offline or unassigned](/stuck/phone-offline-unassigned)
+- [**Your accounts show up here**](/stuck/your-accounts-show-up-here)
+- [**Add your accounts**](/stuck/add-your-accounts)
+- [**No phones are ready**](/stuck/no-phones-are-ready)
+- [A warm-up stops right away](/stuck/warm-up-stops-right-away)
+- [Warmr sees an unknown screen](/stuck/unknown-screen)
+- [**Needs you** or a request to log in](/stuck/needs-you-log-in)
+
+<AccordionGroup>
+  <Accordion title="Facebook runs require exactly one personal Profile per phone.">
+    On **Home**, you may see **Warming up** and then **Ready** again. Check **Settings > Monitoring** or **Settings > Logs** for the full message.
+
+    Warmr checks every Facebook name saved for that iPhone, even in lists you turned off. Keep the one personal Profile open in the Facebook app on that phone. Warmr does not switch between Profiles and Pages.
+
+    1. In Warmr, click **Accounts**.
+    2. Use **Search devices, usernames, or lists** to find the Facebook rows for this iPhone.
+    3. Click the row with the extra name to open **Edit List**.
+
+    **Both names are in one list:** In **Facebook Accounts (one per line)**, remove the extra line. Click **Save**.
+
+    **The extra name has its own list:** Check that the list has nothing else in it. Click **Delete List**. When you see **Delete this list?**, click **Delete 1 account**. This removes the list from Warmr. It leaves the Facebook account alone.
+
+    **You want to use both Profiles**
+
+    Each needs its own iPhone. Open the right profile in Facebook on each phone.
+
+    1. If both names are in one list, remove the second name and click **Save**.
+    2. In **Accounts**, click **Add by hand > A list of accounts**. Fill in **List Name**. Pick **Facebook** under **Platform**. Enter the second name with its spaces.
+    3. If the second name already has its own list, click its row to open **Edit List** instead.
+    4. Under **Device**, turn on the second iPhone and click **Save**.
+    5. [Make a warm-up plan for the second iPhone](/setup/adding-accounts#you-saved-a-list).
+
+    Open **Home** and click **Warm up**. Look for **Warming @name**. If the error comes back, check for another spelling of the same name in your lists.
+  </Accordion>
+</AccordionGroup>
+
+## A warm-up or post stops mid-run
+
+### The iPhone is charging on its side
+
+<AccordionGroup>
+  <Accordion title="StandBy">
+    **StandBy** can block apps from opening while the iPhone charges on its side.
+
+    On the iPhone, go to **Settings > StandBy** and turn it off. You can also keep the phone upright while it charges. See [Prepare each iPhone](/setup/iphone-settings).
+  </Accordion>
+</AccordionGroup>
+
+### An upload stops on a near-black screen
+
+<AccordionGroup>
+  <Accordion title="Appearance">
+    If **Dark** or **Automatic** is on, Warmr can miss buttons on a dark screen.
+
+    1. On the iPhone, open **Settings > Display & Brightness**.
+    2. Under **Appearance**, choose **Light**.
+    3. Start the session again in Warmr.
+  </Accordion>
+</AccordionGroup>
+
+### An iPhone drops off the list during a run
+
+<AccordionGroup>
+  <Accordion title="Phones on this Mac">
+    Click **Advanced** at the bottom of the sidebar, then **Phones**. Check whether the iPhone is still listed under **Phones on this Mac**.
+
+    1. Unplug the iPhone cable and plug it back in.
+    2. On the iPhone, tap **Trust** if you see **Trust This Computer?**.
+    3. Once the iPhone is back on the list, resume the run.
+
+    If it keeps dropping out, try an Apple or MFi-certified data cable. For 4 or more iPhones, use a USB hub with its own power supply.
+  </Accordion>
+</AccordionGroup>
+
+### Warmr says the runner is too old
+
+<AccordionGroup>
+  <Accordion title="Reinstall the runner from Devices before starting automation.">
+    The runner on the iPhone is too old to start a run. A Warmr update can bring a new runner to your Mac. You need to install it on the iPhone yourself.
+
+    In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On **Devices**, find **XCTest setup**.
+
+    **Paid Apple key:**
+
+    1. Open **App Store Connect API (Paid Apple Developer Account)**.
+    2. Click **Sign & Install** next to the iPhone.
+
+    **Free Apple ID:**
+
+    1. Open **Sign via Xcode Manually (Free Apple ID)**.
+    2. Click **Download Fresh Xcode Project**.
+    3. Unzip the new project in **Downloads**.
+    4. Open `WarmrRunner.xcodeproj` in Xcode.
+    5. Under **Signing & Capabilities**, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests**.
+    6. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+    7. Choose **Product > Test** (Command-U).
+    8. Once Xcode stays on **Testing**, click **Stop**.
+    9. If the iPhone asks, tap **Trust** again.
+
+    Check for a green **Warmr App (iOS)** with **Helper v…** on **Devices**. Start a short warm-up to check that the runner works.
   </Accordion>
 </AccordionGroup>
 
 <Note>
-  When an app changes its layout and a post or warm-up action fails, your agent can usually fix the tap on your Mac with the tap repair tools. See [Fix: a tap misses a button](/agents/fix#a-tap-misses-a-button). Warmr also ships fixes in app updates.
+  If an app changes its layout and Warmr misses a button, your agent can help fix the tap on your Mac. See [Fix a missed tap](/agents/fix#a-tap-misses-a-button).
 </Note>
+
+## Get help
+
+Email [hi@warmr.so](mailto:hi@warmr.so) with the exact error and your Warmr version from the bottom of the sidebar. For an install error, include your iOS version, your Xcode version from **Xcode > About Xcode**, and whether you use a free or paid Apple account. Leave your `.p8` key file out of the email.

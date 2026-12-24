@@ -1,0 +1,77 @@
+---
+title: "I'm stuck"
+sidebarTitle: "I'm stuck"
+description: "Find the words on your screen and get the steps to fix sign-in, iPhone setup, runner installs, missing accounts and warm-ups in Warmr 3.3.2."
+keywords: ["Warmr won't let me sign in", "where do I paste my license key", "Warmr can't find my iPhone", "enable Developer Mode", "runner won't install", "Xcode build failed", "Phone HID setup stuck", "accounts missing after save", "phone offline", "Warm up is grey", "warm up stops right away", "already logged in to TikTok"]
+icon: "life-buoy"
+---
+
+Find the words on your screen in the list below. Or press Command + K and paste them into the search box.
+
+## I can't sign in
+
+| On your screen | What to do |
+|---|---|
+| [Sign-in closed. No plan yet? Start your trial on warmr.so, then sign in again.](/stuck/sign-in-closed) | Sign in again so Warmr can finish linking your Mac. |
+| [Couldn’t sign in with Whop. Try again or use a license key.](/stuck/couldnt-sign-in-with-whop) | Use your license key to see why sign-in failed. |
+| [Paste your license key in the License tab to unlock Warmr.](/stuck/license-tab) | Look in **Settings** for the license field. |
+| [Activate a license to use Warmr](/stuck/activate-a-license) | Warmr may have an old license or a missed plan check. |
+| [Your Whop account needs a verified email address. Verify it on Whop, then try again.](/stuck/whop-verified-email) | Verify your email on Whop, even if you already pay. |
+
+## Connect my iPhone
+
+| On your screen | What to do |
+|---|---|
+| [Plug an iPhone into this Mac over USB, unlock it, and tap Trust.](/stuck/iphone-not-listed) | Check the cable, trust settings and whether Xcode can see your iPhone. |
+| [No developer tools are selected on this Mac.](/stuck/no-developer-tools) | Warmr needs Xcode to install the helper app on your iPhone. |
+| [Enable Developer Mode when iOS prompts you](/stuck/developer-mode) | Turn it on in your iPhone settings without waiting for a prompt. |
+| [Enable UI Automation](/stuck/enable-ui-automation) | Check your iPhone for a question about letting your Mac control it. |
+| [1 device hidden: 1-device limit on your plan. Upgrade to Rack.](/setup/troubleshooting#connect-your-iphone) | Solo shows one iPhone at a time. |
+
+## Get the runner working
+
+| On your screen | What to do |
+|---|---|
+| [Blocked: Add your App Store Connect API key above, then install.](/stuck/blocked-add-your-api-key) | The checklist shows this message even with a free Apple ID. |
+| [Use ⌘U, not ▶ Run](/stuck/use-command-u) | Only the first part of the iPhone helper app installed. |
+| [Build failed](/stuck/build-failed) | Open the log to find out why the install failed. |
+| [No Warmr App (iOS)](/stuck/no-warmr-app-ios) | Check which Apple team Warmr is looking under. |
+| [Untrusted Developer](/stuck/untrusted-developer) | Your iPhone still needs your OK to open the installed runner. |
+| [The runner worked and stopped after 7 days](/stuck/runner-stops-after-7-days) | Renew the runner install if you used a free Apple ID. |
+| [unsupported in Warmr HID](/stuck/phone-hid) | Warmr 3.3.2 can't finish Phone HID setup on a new Mac. |
+| [Signing for "WarmrRunner" requires a development team.](/setup/troubleshooting#xcode-signing-errors) | Set **Team** on both targets in Xcode. |
+| [codesign wants to access key](/setup/troubleshooting#mac-password-prompts) | For repeated Mac password requests, click **Always Allow** or let Warmr stop them. |
+| [The test runner exited with code 45](/setup/troubleshooting#code-41-and-code-45) | The runner stopped early. Restart it in Xcode with **Product > Test**. |
+
+## Add or fix my accounts
+
+| On your screen | What to do |
+|---|---|
+| [Connect your agent to check accounts, or add them by hand.](/stuck/connect-your-agent) | Use **Add by hand** or check the Claude Code connection. |
+| [Unassigned, Phone offline](/stuck/phone-offline-unassigned) | Check the **iPhone** column to see which phone the list uses. |
+| [Your accounts show up here](/stuck/your-accounts-show-up-here) | Click **Add by hand** and enter one username per line. |
+| [Add your accounts](/stuck/add-your-accounts) | Check which other rows still have empty circles. |
+| [Save is grey in Add List](/setup/adding-accounts#if-a-button-is-grey) | Fill in **List Name**, enter an account and turn on the iPhone's switch. |
+| [No connected phone. Plug one in to add an account.](/setup/adding-accounts#if-a-button-is-grey) | Plug in the iPhone, unlock it and wait about 10 seconds. |
+
+## My warm-up won't run
+
+| On your screen | What to do |
+|---|---|
+| [No phones are ready to warm up](/stuck/no-phones-are-ready) | Open your iPhone's **Warm-up** tab to make a plan. |
+| [Warm up goes back to Ready](/stuck/warm-up-stops-right-away) | Read the red text in **Monitoring** before you close Warmr. |
+| [Warmr got stuck on an unknown TikTok screen](/stuck/unknown-screen) | Click **Show screen** to see what stopped the run. |
+| [Needs you: log in to](/stuck/needs-you-log-in) | Check the username, then clear the saved result in **Accounts**. |
+| [Facebook runs require exactly one personal Profile per phone.](/setup/troubleshooting#accounts-and-warm-ups) | Keep one Facebook personal profile name per iPhone. |
+
+## Ask an AI
+
+Paste this into ChatGPT, Claude or another AI that can open web pages. Add the words on your screen at the end.
+
+```text
+Read https://docs.warmr.so/llms.txt, find the page for my problem and open it. Give me the steps for Warmr 3.3.2 using only what that page says. On my screen it says:
+```
+
+## Still stuck
+
+If nothing fits, email hi@warmr.so the exact words on your screen, a screenshot and the Warmr version at the bottom of the sidebar. Never send a password or your license key.

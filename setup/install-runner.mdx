@@ -1,10 +1,12 @@
 ---
 title: "Install the runner"
 sidebarTitle: "Install the runner"
-description: "Install the automation runner once per iPhone using App Store Connect API or Xcode with a free Apple ID, then trust it in iOS settings."
+description: "Install the Warmr runner with a free Apple ID or a paid Apple Developer account. Trust it on your iPhone and check that it works."
 ---
 
-The Warmr runner is a small helper that lives on each iPhone and lets your Mac drive the device: tapping, scrolling, and posting inside the real apps. **Every iPhone needs the runner installed once before it can warm up or post.** This is the single most important setup step, and the one most people skip.
+Leave **Input method** on **XCTest** for each iPhone.
+
+Install the runner on each iPhone before you warm up or post. The runner is the small helper app that Warmr puts on the iPhone. It lets your Mac tap, scroll and post in the apps on your phone.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -16,20 +18,26 @@ The Warmr runner is a small helper that lives on each iPhone and lets your Mac d
 />
 
 <Note>
-  You install the runner **once per iPhone**. After that it stays on the device, and runner updates ship inside the Warmr Mac app. You never reinstall it for an app update.
+  After some Warmr updates, **Devices** asks you to install the runner again. The Mac app comes with the new runner. You need to put it on the iPhone. If you use Xcode, download a fresh project first.
 </Note>
 
 ## Before you start
 
 <Steps>
+  <Step title="Install Xcode">
+    Install Xcode from the Mac App Store. It's free. Keep it in **Applications**. Warmr needs Xcode to see your iPhone and to install the runner, even with a paid Apple Developer account.
+  </Step>
+  <Step title="Open Xcode once">
+    Open Xcode in **Applications**. Let it finish setup.
+  </Step>
   <Step title="Connect and trust the iPhone">
-    The device must be plugged in and showing in Warmr's **Devices** panel. See [Connect iPhones](/setup/iphones).
+    Plug the iPhone into your Mac. Follow [Connect iPhones](/setup/iphones).
   </Step>
-  <Step title="Prepare the iPhone's settings">
-    Developer Mode must be on (and a few other settings configured). See [Prepare each iPhone](/setup/iphone-settings). Do this first, or the install will fail.
+  <Step title="Find your iPhone in Warmr">
+    Click **Advanced** at the bottom of the sidebar, then **Phones**. Look for your iPhone on the **Devices** tab.
   </Step>
-  <Step title="Install Xcode (free, from the Mac App Store)">
-    Xcode is required for the manual signing path, and its developer tools back the one-button path too. Open it once after installing so it finishes its first-launch setup.
+  <Step title="Prepare the iPhone">
+    Turn on **Developer Mode** and check the other settings in [Prepare each iPhone](/setup/iphone-settings).
   </Step>
 </Steps>
 
@@ -39,7 +47,7 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
 
 <CardGroup cols={2}>
   <Card title="App Store Connect API: recommended" icon="bolt">
-    For paid **Apple Developer** accounts ($99/year). One-button install, and Warmr re-signs automatically. The certificate is valid for **1 year**.
+    For paid **Apple Developer** accounts ($99/year). Signing lasts **1 year**. After a year, click **Sign & Install** again.
   </Card>
   <Card title="Sign via Xcode: free" icon="hammer">
     Works with a **free Apple ID**, no paid account needed. The trade-off: the certificate expires every **7 days**, so you re-sign weekly.
@@ -54,6 +62,10 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
       Yes. This is the official, Apple-supported way to authenticate with your developer account. Warmr signs locally with short-lived JWT tokens generated from your `.p8` key. **The key never leaves your machine**, no Apple ID password is stored, and your account's 2FA is untouched. Warmr only creates **Development** certificates and provisioning profiles, the same kind Xcode makes when you run a project on a connected iPhone. Your App Store / TestFlight / Distribution certificates are never touched, and revoking the key in App Store Connect cuts off access immediately.
     </Accordion>
 
+    <video autoPlay muted loop playsInline className="w-full rounded-xl" aria-label="Installing the runner with a paid account: save the key in Warmr and press Sign & Install." poster="/images/stuck/install-with-apple-key.jpg" src="/images/stuck/install-with-apple-key.mp4">
+      Installing the runner with a paid account: save the key in Warmr and press Sign & Install.
+    </video>
+
     <Steps>
       <Step title="Create an App Store Connect API key">
         Go to [App Store Connect](https://appstoreconnect.apple.com) > **Users and Access** > **Integrations** > **App Store Connect API**. Generate a **Team key** (not an Individual key) with the role **Admin** or **App Manager**.
@@ -63,17 +75,28 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
         </Warning>
       </Step>
       <Step title="Download the .p8 key file">
-        After generating the key, click **Download** to save the `.p8` file. **Apple only lets you download it once**: keep it somewhere safe. Note the **Key ID** and **Issuer ID** shown on the same page.
+        In App Store Connect, click **Download API Key**. Keep the `.p8` file somewhere safe. Apple lets you download it once.
       </Step>
-      <Step title="Enter your key in Warmr">
-        In Warmr, open the **Devices** tab and choose **App Store Connect API**. Paste your **Issuer ID** and **Key ID**, then select the `.p8` file you downloaded.
-
+      <Step title="Copy your key details">
+        Copy the **Key ID** and **Issuer ID** from the same page.
       </Step>
-      <Step title="Test the connection">
-        Click **Test connection**. Warmr verifies the key can talk to Apple and auto-detects your Team ID. Fix any errors before continuing. A failed test almost always means the wrong key role or a typo in the IDs.
+      <Step title="Find your Team ID">
+        Open **Membership details** at [developer.apple.com/account](https://developer.apple.com/account). Copy your 10-character **Team ID**. Everyone needs this ID.
+      </Step>
+      <Step title="Open the paid account card">
+        In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On the **Devices** tab, find **XCTest setup**. Click **App Store Connect API (Paid Apple Developer Account)** to open the card.
+      </Step>
+      <Step title="Enter your IDs">
+        Fill in **Key ID**, **Issuer ID** and **Team ID** on the card.
+      </Step>
+      <Step title="Choose your key file">
+        Click **Choose .p8 key…** and pick the file you downloaded.
+      </Step>
+      <Step title="Save your key">
+        Click **Save Apple Key**.
 
         <Note>
-          If your team is brand new with no registered identifiers yet, Warmr may ask for your **Team ID**: the 10-character string in the top-right corner at [developer.apple.com/account](https://developer.apple.com/account).
+          Saving checks the format of the fields. A wrong key or role shows up when you click **Sign & Install**.
         </Note>
       </Step>
       <Step title="Sign & Install on each device">
@@ -83,7 +106,7 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
     </Steps>
 
     <Check>
-      With a paid account, Warmr re-signs the runner automatically as the certificate nears expiry. There's no weekly maintenance.
+      With a paid account, you can skip the weekly install. Once a year, click **Sign & Install** again for each iPhone. Warmr does not sign the runner again on its own.
     </Check>
   </Tab>
 
@@ -92,13 +115,25 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
 
     Then install the runner:
 
+    <video autoPlay muted loop playsInline className="w-full rounded-xl" aria-label="Installing the runner with a free Apple ID: download the project in Warmr, set the team in Xcode and press Command U." poster="/images/stuck/install-with-xcode.jpg" src="/images/stuck/install-with-xcode.mp4">
+      Installing the runner with a free Apple ID: download the project in Warmr, set the team in Xcode and press Command U.
+    </video>
+
     <Steps>
       <Step title="Add your Apple ID to Xcode first">
         Open **Xcode > Settings > Accounts** (Command-Comma), click **+**, choose **Apple ID**, and sign in. Your name appears as a **Personal Team**: that's your free signing team. If you have two-factor auth, enter the code Apple pushes to your trusted device.
       </Step>
+      <Step title="Open the free Apple ID card">
+        In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On the **Devices** tab, find **XCTest setup**. Click **Sign via Xcode Manually (Free Apple ID)** to open the card.
+      </Step>
+      <Step title="Clear out the old project">
+        If you have an old `WarmrRunner-Xcode` folder in **Downloads**, delete that folder first.
+      </Step>
       <Step title="Download the Xcode project">
-        In Warmr, open the **Devices** tab and click **Download Xcode Project**. A ZIP lands in your Downloads folder. Unzip it.
-
+        On the card in Warmr, click **Download Fresh Xcode Project**.
+      </Step>
+      <Step title="Unzip the project">
+        In **Downloads**, double-click `WarmrRunner-Xcode.zip`.
       </Step>
       <Step title="Open WarmrRunner.xcodeproj">
         Inside the unzipped folder, double-click **`WarmrRunner.xcodeproj`** to open it in Xcode. Wait for Xcode to finish indexing (the progress bar at the top goes idle).
@@ -119,7 +154,7 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
         Connect the iPhone via USB and unlock it. If iOS shows **Trust This Computer?**, tap **Trust** and enter your passcode.
       </Step>
       <Step title="Select the runner scheme">
-        In the scheme selector at the top of Xcode, choose **WebDriverAgentRunner** (not WarmrRunner), and pick your iPhone as the destination.
+        At the top of Xcode, choose the **WarmrRunnerTests** scheme. Leave **WarmrRunner** alone. Pick your iPhone next to the scheme.
       </Step>
       <Step title="Build with Product > Test (Command-U)">
         Open the **Product** menu and click **Test** (Command-U). This builds the runner (about a minute the first time) and installs it on your iPhone.
@@ -129,20 +164,28 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
         </Warning>
 
         <Note>
-          Xcode will say **"the test runner exited with code 45"** and the new **WarmrRunner** icon may open and immediately close if you tap it. **Both are normal.** The runner is a long-running automation host with no interface of its own, so its Command-U test never "finishes." The icon appearing on your phone means the install worked. Your next step is to **trust the developer certificate** (next section) so iOS will let Warmr launch it.
+          Xcode should stay on **Testing** until you click **Stop**. If you see **The test runner exited with code 45 before finishing running tests.**, the runner stopped early. See [Setup troubleshooting](/setup/troubleshooting).
+
+          The **Warmr** icon alone does not prove the runner is installed. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On **Devices**, look for a green **Warmr App (iOS)** with **Helper v…** next to your iPhone.
+
+          **Runner not installed · Use ⌘U, not ▶ Run** means the install did not work. See [Use Command-U](/stuck/use-command-u).
         </Note>
       </Step>
       <Step title="Repeat for each iPhone">
-        Switch the destination to the next device and press Command-U again. One free Apple ID covers up to 3 devices.
+        At the top of Xcode, pick the next iPhone. Press Command-U again. Apple lets a free Apple ID register up to 3 devices for 7 days. See [Apple's free account limits](https://developer.apple.com/support/compare-memberships/).
       </Step>
-      <Step title="Tell Warmr your Team ID">
-        In Warmr, open **Devices > "Sign via Xcode Manually"** and paste your 10-character **Team ID** into **Your Apple Team ID**, then click **Save**. This points Warmr at the exact runner you just installed (`com.<your-team-id>.warmrrunner`) instead of the default. Find the ID at [developer.apple.com/account](https://developer.apple.com/account) > Membership, or read it from Xcode's build log.
+      <Step title="Check your Team ID if needed">
+        If the iPhone has a runner from only one team, Warmr can find it on its own.
+
+        To save the ID, open **Sign via Xcode Manually (Free Apple ID)** on the **Devices** tab. Check **Your Apple Team ID** against the 10-character **Team ID** in **Membership details** at [developer.apple.com/account](https://developer.apple.com/account). Click **Save** if the ID is right.
       </Step>
     </Steps>
 
     <AccordionGroup>
       <Accordion title='Xcode says "Failed to register bundle identifier"'>
-        With a current runner project this shouldn't happen: picking your **Team** makes the bundle identifier `com.<your-team-id>.warmrrunner` automatically, unique to your team. **Leave the Bundle Identifier field alone**; typing a custom value there stops Warmr from finding the runner you install. If you still see this, re-download a fresh project from **Devices > Download Xcode Project** and set your Team again on both targets.
+        Leave **Bundle Identifier** as it is, even if Xcode asks you to change it. Xcode fills it in when you pick your **Team**. A custom ID stops Warmr from finding the runner.
+
+        In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On **Devices**, open **Sign via Xcode Manually (Free Apple ID)** under **XCTest setup**. Click **Download Fresh Xcode Project**. Unzip the project and set **Team** again on both targets in Xcode.
       </Accordion>
       <Accordion title='"Maximum App ID limit reached"'>
         Free Apple IDs are capped at 10 unique App IDs per 7 days. Wait it out, use a different Apple ID, or move to a paid Apple Developer account.
@@ -150,7 +193,21 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
     </AccordionGroup>
 
     <Note>
-      **Every 7 days:** a free Apple ID signature expires and the runner stops launching. To refresh it, plug in the iPhone, open the same `WarmrRunner.xcodeproj`, pick the device, and press **Product > Test** (Command-U) again. Tired of the weekly refresh? A paid Apple Developer account extends signing to a year and lets Warmr re-sign automatically.
+      With a free Apple ID, signing lasts **7 days** from the last install. The runner can stop working even if **Devices** still looks green.
+
+      1. Plug the iPhone into your Mac and unlock it.
+      2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+      3. On **Devices**, open **Sign via Xcode Manually (Free Apple ID)** under **XCTest setup**.
+      4. Click **Download Fresh Xcode Project**.
+      5. Unzip the new project in **Downloads**.
+      6. Open `WarmrRunner.xcodeproj` in Xcode.
+      7. Under **Signing & Capabilities**, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests**.
+      8. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+      9. Choose **Product > Test** (Command-U).
+      10. Once Xcode stays on **Testing**, click **Stop**.
+      11. If the iPhone asks, tap **Trust** again as shown below.
+
+      With a paid Apple Developer account, signing lasts **1 year**. Then click **Sign & Install** again. Neither method renews on its own.
     </Note>
   </Tab>
 </Tabs>
@@ -168,16 +225,20 @@ The first time the runner is installed with a free or personal Apple ID, iOS doe
 
   </Step>
   <Step title="Launch the runner once">
-    Find the **WarmrRunner** icon on the home screen and tap it. It opens to a blank white screen. That's expected; the runner has no interface of its own. Swipe it closed. You won't need to open it again.
+    Tap **Warmr** on the iPhone's home screen. A blank screen is normal. Swipe it closed.
   </Step>
 </Steps>
 
 ## Verify it worked
 
-Back in Warmr's **Devices** panel, the iPhone should now show a green status and a runner-installed badge. The fastest confirmation is to start a short warm-up on the device. If it runs, the install is good.
+In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On **Devices**, look for a green **Warmr App (iOS)** with **Helper v…** next to your iPhone.
+
+Green means the runner is installed and its version is new enough. It does not tell you if the iPhone trusts it.
+
+If this is your first iPhone, [add an account](/setup/adding-accounts) before you test the runner. If you saved a list, [make a warm-up plan](/setup/adding-accounts#you-saved-a-list) too.
 
 <Check>
-  Runner installed and trusted? You're ready to [add an account](/setup/adding-accounts) and start warming up.
+  Click **Lite** at the bottom of the sidebar. Open **Home** and click **Warm up**. If the feed scrolls, the iPhone trusts the runner. If the button is grey, see [No phones are ready to warm up](/stuck/no-phones-are-ready).
 </Check>
 
 Stuck on any step? See [Setup troubleshooting](/setup/troubleshooting) for the exact fix to each common error.

@@ -20,8 +20,8 @@ Once it is connected, these three pages are the day-to-day guide:
 |---|---|
 | Claude Code | Supported. `bootstrap` connects it for you. |
 | Codex | Supported. `bootstrap` connects it for you. |
-| Cursor | Supported. Add the printed server to `~/.cursor/mcp.json`. |
-| Any MCP client | Supported. Add the printed server the way your client adds one. |
+| Cursor | Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --agent cursor`. Add the full entry it prints to `~/.cursor/mcp.json`. |
+| Any MCP client | Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config --mcp-profile full`. Add `--allow-mutations` to `args`. Add the entry to your client. |
 | Grok Bot | Available on Warmr now. Click **Copy for Grok Bot** on [Get started](https://app.warmr.so/get-started) and paste it into Grok Bot. It runs Warmr's commands on your Mac through Execution on this computer. |
 
 ## Connect it
@@ -29,12 +29,16 @@ Once it is connected, these three pages are the day-to-day guide:
 You need Warmr installed and **Node.js 18 or newer** (`node --version`). Then run one command:
 
 ```bash
-warmrctl bootstrap
+/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap
 ```
 
-It copies Warmr's agent skill into your agent's skills folder and connects the Warmr MCP. Nothing is downloaded: both come from the signed Warmr.app on your Mac. Restart your agent once so the tools load (Claude Code: `/exit`, then `claude --continue`; Codex: `codex resume --last`; Cursor: restart Cursor). Then ask it to call `warmr.setup.status`.
+For Claude Code and Codex, this installs the guide and adds the MCP from Warmr.app. For Cursor, follow the table above.
 
-To see the server settings without changing anything, run `warmrctl bootstrap --mcp-config`. The full walkthrough, with a prompt you can paste, is in [Set up with Claude](/set-up-with-claude).
+If you see **kept**, remove the old entry with `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run the setup command again.
+
+Restart your agent. In Claude Code, type `/exit`, then run `claude --continue`. In Codex, run `codex resume --last`. Ask your agent to call `warmr.setup.status`.
+
+To see the settings without making changes, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config`. The full walkthrough, with a prompt you can paste, is in [Set up with Claude](/set-up-with-claude).
 
 ## What your agent can do
 
@@ -57,7 +61,7 @@ To see the server settings without changing anything, run `warmrctl bootstrap --
 | `repair` | Adds the tap-repair reads, for finding a bug. Writes still refused. |
 | `full` | Adds writes and the phone tools. This is what `bootstrap` sets up. |
 
-Using your own Claude Code or Codex subscription? Connect it read-only with `warmrctl bootstrap --subscription-host claude --mcp-config` (or `codex`), where your build supports it.
+For read-only access with your subscription, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --subscription-host claude`. For Codex, replace `claude` with `codex`. Leave out `--mcp-config`, which only prints settings. The server is `warmr-readonly`. Expect **Not connected** on the **Agent** page.
 
 ## Safety
 
@@ -74,7 +78,7 @@ touch ~/.warmr-mcp-kill                                            # stops every
 defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO    # turns the phone tools off
 ```
 
-To go back to reads only, remove the `warmr` server from your agent and run `warmrctl bootstrap --mcp-profile readonly`.
+To go back to reads only, remove the `warmr` server from your agent. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-profile readonly`. Restart your agent. Expect **Not connected** on the **Agent** page. Agent autopilot, fixes and comments stop.
 
 ## Related
 
