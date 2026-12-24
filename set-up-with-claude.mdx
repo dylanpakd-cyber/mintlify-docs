@@ -39,6 +39,8 @@ Your part right now is local setup and diagnostics: install the bundled command-
 Before anything that changes Warmr or touches a phone, tell me what you will do and wait for my yes. Do the shell parts yourself, and tell me the few steps only I can do on the phone (Trust This Computer, Developer Mode, Xcode signing, AssistiveTouch, signing into TikTok/Instagram). If /Applications/Warmr.app isn't there, walk me through https://docs.warmr.so/installation first.
 ```
 
+When the agent asks, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method** for each iPhone.
+
 That prompt works **whether or not Warmr is installed yet**: with the app present, the agent installs the bundled CLI and skill, connects the Warmr MCP and lets the skill drive; without it, the agent reads these public docs and gets you to install first. It also works with an older Warmr app: the agent connects the MCP by hand (see below).
 
 ## What the setup command does
@@ -49,7 +51,9 @@ If you already have the Warmr Mac app, a single command wires everything up. The
 /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap
 ```
 
-`bootstrap` puts the `warmrctl` command (bundled inside Warmr.app) onto your `PATH`, copies the Warmr setup skill into your agent's skills folder (`~/.claude/skills/warmr/` for Claude Code), connects the Warmr MCP, and verifies the connection. The skill files are plain Markdown (data, not code), the MCP comes from the same signed app, and nothing is fetched from the network.
+`bootstrap` installs `warmrctl` and checks that Warmr answers. If you see **command not found**, use `/Applications/Warmr.app/Contents/MacOS/warmrctl`. The command may be in `~/.local/bin`.
+
+Restart your agent. Ask it to call `warmr.setup.status` to check the MCP connection. The tools and setup guide come from the signed app.
 
 If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step fallback:
 
@@ -82,13 +86,23 @@ The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr
 - **Off switches.** `touch ~/.warmr-mcp-kill` stops the MCP's actions. `defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO` turns agent phone actions off.
 - **Restart once.** An agent loads MCP tools only when it starts. After the MCP is connected: in Claude Code, type `/exit`, then run `claude --continue`. In Codex, quit, then run `codex resume --last`. In Cursor, restart Cursor.
 
-`bootstrap` connects the MCP for you. If its output has no "MCP" line (an older Warmr.app), your agent connects it by hand. First it prints the server settings from the installed app. This changes nothing:
+Check the MCP line after `bootstrap` runs.
+
+- **added** means Claude Code or Codex now has the `warmr` entry.
+- **alreadyPresent** means the same entry was there.
+- **kept** means a different entry stayed in place. Remove it with `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap` again. Restart your agent.
+- **manual** means you add the entry by hand. Cursor always needs this.
+- **skipped** means setup skipped that agent.
+
+If an older app shows no MCP line, add the entry by hand. This command only prints the settings:
 
 ```bash
-/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config
+/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config --mcp-profile full
 ```
 
-The output has one server, `warmr`, with a `command` (Node) and `args` (the MCP file inside Warmr.app plus its flags). On an older Warmr app (2.0.1), this MCP has no phone tools and no writes. Then it adds that server to your agent:
+For full access, add `--allow-mutations` to the printed `args` for `warmr`. With `--mcp-config` alone, Warmr 3.3.2 gives you no phone tools, guides or writes. Warmr 2.0.1 has no phone tools or writes.
+
+Add the entry for your agent.
 
 <Tabs>
   <Tab title="Claude Code">
@@ -106,12 +120,12 @@ The output has one server, `warmr`, with a `command` (Node) and `args` (the MCP 
     Use the printed `command`, then each of the `args` in order. `warmr` must show `enabled`.
   </Tab>
   <Tab title="Cursor">
-    Add the printed `warmr` entry under `mcpServers` in `~/.cursor/mcp.json`, keeping any servers already there. Then restart Cursor.
+    Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --agent cursor`. Add its full `warmr` entry under `mcpServers` in `~/.cursor/mcp.json`. Keep the other servers. Restart Cursor. Cursor gets no setup guide file. It reads guides through `warmr.skills.*`.
   </Tab>
 </Tabs>
 
 <Tip>
-  Already inside the app? The same prompt and **Copy setup prompt** button live on the **License** page and in **Setup Center** of the Warmr Mac app.
+  Sign in first. In **Settings > Set up**, **Copy setup prompt** gives your agent read-only access. **Agent** shows **Not connected**. To let your agent fix things, remove the old entry with `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap` without a profile. Restart your agent.
 </Tip>
 
 ## You do the taps; the agent does the rest
@@ -122,7 +136,7 @@ Apple makes a few steps physically impossible to automate. The agent is honest a
 |---|---|
 | Plug in + **Trust** the iPhone, enable **Developer Mode** | Detects the device, polls until it's ready |
 | Add your Apple ID to Xcode + set the signing **Team** | Builds and installs the runner from the shell |
-| Trust the developer certificate on the phone | Confirms the runner is installed and healthy |
+| Trust the developer profile on the iPhone. Tap **WarmrRunner** once. | Checks the runner, the small helper app Warmr puts on the iPhone. |
 | Log into TikTok/Instagram on the phone | Adds the account and starts warm-ups on schedule |
 
 ## The videos the agent points you to

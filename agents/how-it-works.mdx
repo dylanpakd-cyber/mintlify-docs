@@ -24,7 +24,7 @@ Warmr finds buttons by reading the text in the screenshot, and by matching icons
 
 ## What this means when you debug
 
-- **Both ports must answer.** If `warmr.doctor` shows the runner or the bridge not answering, it is a connection problem. See [The runner keeps stopping](/agents/fix#the-runner-keeps-stopping-code-45).
+- **Check the phone's status.** Read `overall` and `nextAction` in `warmr.doctor`. The runner port field is always empty. The bridge field can be empty when the phone is idle. An empty field alone means no check ran. See [The runner keeps stopping](/agents/fix#the-runner-keeps-stopping-code-45).
 - **One owner per phone.** Only one copy of Warmr can drive a phone at a time. Two copies open, or an Xcode test holding the phone, shows up as a `runtime` or connection failure.
 - **Evidence is a screenshot.** Saved failures include the screenshot Warmr read, so your agent can open it with `warmr.repair.ui_tree` and see exactly what Warmr saw.
 - **The phone stays yours.** Your logins stay in the apps on your iPhone. Warmr never needs your passwords.

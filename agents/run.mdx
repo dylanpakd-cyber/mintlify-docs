@@ -17,7 +17,9 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **It calls:** `warmr.setup.status`
 
-**Good result:** every phase is done, in this order: license, cloud credentials, device, runner, lane, accounts, posting. `nextAction` says nothing is left. If a phase is not done, the reply says who acts (you or the agent) and what to do next.
+**Good result:** `complete: true` means setup is done. `nextAction` then says `open_autopilot`.
+
+The six checks are `licensed`, `cloud_credentials`, `device_connected`, `runner_installed`, `accounts_logged_in` and `autopilot_ready`. If one is left, the reply says who acts next and what to do.
 
 **CLI:** `warmrctl setup status --json`
 
@@ -27,7 +29,7 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **It calls:** `warmr.devices.list` to find the phone, then `warmr.doctor` with its `udid`.
 
-**Good result:** the phone is connected, the runner is installed, both runner ports answer, `overall` is `ready` and `nextAction` is `none`. Any other `nextAction` (for example `reconnect_cable` or `install_runner`) is the next step. See [Fix](/agents/fix).
+**Good result:** `overall: ready` with `nextAction: start_thread` or `nextAction: none`. Both mean the phone is ready. The runner is the small helper app Warmr puts on the iPhone. For other steps, see [Fix](/agents/fix).
 
 **CLI:** `warmrctl devices doctor --udid <UDID> --json`
 
@@ -45,14 +47,16 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **Ask:** "Start a warm-up on my iPhone 13" or "Stop the run on my iPhone 13."
 
-**It calls:** `warmr.configs.list` to find the configuration for that phone, then `warmr.thread.start` or `warmr.thread.stop` with its `configurationId`, after your yes.
+Use a [full connection](/agents/mcp) for all the jobs on this page. **Copy setup prompt** gives read-only access. Runs, routines and settings need writes. Facebook also needs `full` or `operate`.
+
+**It calls:** `warmr.configs.list` to find the phone's settings. After your yes, it calls `warmr.thread.start` or `warmr.thread.stop` with the `configurationId`.
 
 **Good result:** the run appears in `warmr.thread.list`. Starting a run is not proof it worked: check the result with the next job.
 
 **CLI:** `warmrctl thread start` or `warmrctl thread stop` with the configuration id (see `warmrctl thread start --help`)
 
 <Tip>
-  Autopilot runs warm-ups and posts on its own schedule. You only start a run by hand to test a phone or a change.
+  Set a [schedule](/setup/posting-schedule) first. Click **Advanced** at the bottom of the sidebar. Open **Accounts > Warm-up**. Pick the phone. Click **Edit schedule**. Accounts in **Incubator** warm up each day without a schedule.
 </Tip>
 
 ## Check that a run worked
@@ -69,7 +73,9 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **Ask:** "Check that my last TikTok post is live."
 
-**It calls:** `warmr.skills.get` with `warmr-verify-posted`, then follows it: `warmr.phone.lease` on an idle phone, `warmr.phone.launch`, `warmr.phone.screen`, then `warmr.phone.release`. This only reads.
+Phone checks need full access (`full` or `operate`). **Copy install config** gives `repair` access, even when **Agent** says **Connected**.
+
+**It calls:** `warmr.skills.get` with `warmr-verify-posted`, then `warmr.phone.lease` on an idle phone, `warmr.phone.launch`, `warmr.phone.screen` and `warmr.phone.release`. This only reads.
 
 **Good result:** the agent finds the post on your own profile, matching a few words of the caption.
 
@@ -81,7 +87,7 @@ Each job below has the same four parts: what to ask, the tool your agent calls, 
 
 **It calls:** `warmr.routines.set-step-enabled` with the phone or routine, the account and `enabled: false`. It runs with `dryRun: true` first, then for real after your yes.
 
-**Good result:** that account's step is off. The other accounts on the phone keep running. Turn it back on with `enabled: true`.
+**Good result:** that account's step is off. The other accounts on the phone keep running. Wait 30 minutes before your agent uses `enabled: true` on that step. To turn it back on sooner, use the app or `warmrctl routines set-step-enabled`.
 
 **CLI:** `warmrctl routines set-step-enabled` (see `--help`)
 

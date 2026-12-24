@@ -8,20 +8,26 @@ icon: "wrench"
 Start from what [Debug](/agents/debug) found. Each problem below says what to ask, what your agent calls, what a good result looks like, and the `warmrctl` command when there is no tool. Some fixes are a step only you can do on the phone or the Mac; the agent tells you exactly which one.
 
 <Note>
-  Every fix on this page changes something. Your agent shows you the change, runs a dry run where the tool has one, and waits for your yes. If Warmr refuses a change, the agent reports it and does not try to get around it.
+  Fixes need write access. If **Agent** says **Not connected** or a tool is **OFF** or **unknown**, check your [connection](/agents/mcp). Only Claude Code can show **Connected**.
+
+  To replace a read-only entry, run `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap`. Restart your agent. Phone tools need full access. **Copy install config** gives `repair` access.
+
+  Your agent shows each change, tests it first when it can and waits for your yes. It stops if Warmr refuses.
 </Note>
 
 ## Warmr is locked on this Mac
 
-**You see:** "Warmr is locked on this Mac" from any tool.
+- **Warmr is locked on this Mac** means the license is inactive. Open Warmr. Click **Sign in with Whop** or renew your license. For a key, click **Use a license key**. Never paste it into chat. See [License key](/billing/license-key).
+- **Agent tools stay off because the license could not be verified** means Warmr needs a fresh check. Go online. Reopen Warmr.
 
-**Fix:** the license is not active or has not been confirmed recently. Open the Warmr app and activate your license key there. Never paste the key into a chat. Then ask your agent to call `warmr.setup.status` again; the license phase should be done. See [License key](/billing/license-key).
+Ask your agent to call `warmr.setup.status` again.
 
 ## Automation is turned off
 
-**You see:** `automation disabled`, exit code 4, from a command that changes things.
+- In Terminal, `warmrctl` shows **automation disabled** and exit code 4.
+- In chat, the agent says **Agent changes are off in Warmr Settings. This tool did not run.**
 
-**Fix:** someone turned automation off on this Mac. To turn it back on, run this yourself:
+There is no switch in **Settings**. To turn automation back on, run this command in Terminal.
 
 ```bash
 defaults delete com.warmr.app automation.enabled
@@ -36,17 +42,19 @@ defaults delete com.warmr.app automation.enabled
 | `nextAction` | What happens |
 |---|---|
 | `reconnect_cable` | You unplug and plug in the phone with a data cable, unlock it and tap **Trust This Computer**. |
-| `install_runner` | The agent installs the runner with `warmrctl devices install-runner --udid <UDID>` (CLI only), after your yes. |
+| `install_runner` | The runner is the small helper app Warmr puts on the iPhone. First save a paid developer key in Warmr or add your Apple ID and team in Xcode. After your yes, the agent runs `warmrctl devices install-runner` with the phone's `--udid` and, for Xcode, `--team-id`. With a free Apple ID, [install again after about 7 days](/stuck/runner-stops-after-7-days). If only the photo helper is old, use `warmrctl devices reinstall-importer` below. |
+| `wait_for_lane_allocation` | Wait for Warmr to assign the phone a connection. |
+| `fleet_at_cap` | Warmr has reached the phone limit. |
 | `restart_lane` | The agent restarts that phone's connection (see the next problem). |
 | `start_thread` | The phone is ready. Start a run. |
 
-**Good result:** `warmr.doctor` shows `overall: ready` and `nextAction: none`.
+**Good result:** `warmr.doctor` shows `overall: ready` with `nextAction: start_thread` or `nextAction: none`.
 
 **Steps only you can do on the phone:**
 
 - **Developer Mode:** Settings > Privacy & Security > Developer Mode, restart, then confirm.
 - **UI Automation:** Settings > Developer > Enable UI Automation. Without it, nothing runs.
-- **Trust the runner:** Settings > General > VPN & Device Management, then trust the developer profile.
+- **Trust the runner.** On the iPhone, open **Settings > General > VPN & Device Management**. Trust the developer profile. Tap **WarmrRunner** once.
 - **Too many developer apps:** a free Apple ID allows only a few. Remove one you no longer use, then install the runner again.
 - **Xcode has no Apple ID:** add one under Xcode > Settings > Accounts, then install the runner again.
 
@@ -54,21 +62,20 @@ More detail: [Setup and run errors](/setup/troubleshooting).
 
 ## The runner keeps stopping (code 45)
 
-**You see:** "test runner exited with code 45", or a phone whose runner port is taken.
+**You see:** **test runner exited with code 45**.
 
-**Ask:** "The runner on my iPhone 13 keeps exiting. Clean it up."
+**Ask:** "Check which app is using my iPhone 13."
 
-**It calls:** no MCP tool. The agent uses `warmrctl`, in this order, with your yes before each change:
+1. Quit other copies of Warmr on the Mac.
+2. Stop Xcode tests on that phone.
+3. Check that nothing is running on the phone.
+4. Ask your agent to run `warmrctl tunnel status` with the phone's `--udid`. If another app still holds the connection, leave it alone.
+5. Ask for `warmrctl tunnel restart --dry-run` on that phone.
+6. Check the result before you say yes to `warmrctl tunnel restart`.
 
-```bash
-warmrctl tunnel status --udid <UDID>               # read only: see the port clash
-warmrctl tunnel restart --udid <UDID> --dry-run    # see what a restart would clean up
-warmrctl tunnel restart --udid <UDID>              # clear old helpers and rebuild the connection
-warmrctl devices reset-runner --udid <UDID>        # clear a stuck runner
-warmrctl devices reboot --udid <UDID> --confirm    # last resort: restarts the iPhone (60 to 90 s)
-```
+Use `warmrctl devices reset-runner` only if the runner is still stuck. Use `warmrctl devices reboot --confirm` last. Each change needs your yes.
 
-**Good result:** `warmr.doctor` shows the runner ports answering and `overall: ready`.
+**Good result:** `warmr.doctor` shows `overall: ready`. The bridge only answers while the connection is open.
 
 ## Posts fail at the save-to-Photos step
 
@@ -109,7 +116,7 @@ An app update can move a button, so a tap lands in the wrong place. Only failure
     `warmr.repair.test_tap` with the new point. Good: `safe` is true and the point sits on the right button.
   </Step>
   <Step title="Back up, then save after your yes">
-    `warmr.repair.snapshot` saves a backup. Then `warmr.repair.recalibrate` with `dryRun: true`, and again for real after your yes. A fix applies to that one phone.
+    The agent saves a backup with `warmr.repair.snapshot`. It tests `warmr.repair.recalibrate` with `dryRun: true`. Once it checks the point and gets your yes, it saves with `verified: true` for that phone.
   </Step>
   <Step title="Check it">
     The next run reaches that step without failing (`warmr.runs.get`, then `warmr.repair.failures`), or, with your yes, one live `warmr.repair.test_tap` and a screenshot.
@@ -126,7 +133,7 @@ An app update can move a button, so a tap lands in the wrong place. Only failure
 
 **It calls:** `warmr.repair.reports`, then `warmr.repair.apply_fix` with `dryRun: true`, and for real after your yes. `warmr.repair.revert_fix` undoes it.
 
-**Good result:** the report names the expected button, the point and a screenshot, and the fix applies cleanly. If the reply says the screen needs a parity check, the agent changes nothing and offers `warmr.repair.export_report` so you can send it to the Warmr team.
+**Good result:** the report names the expected button, the point and a screenshot, and the fix applies cleanly. On iPhone 13, 16, 16 Pro and XR, the reply asks for a **parity check**. Leave the taps alone. Skip the **scoped** save. Warmr stores it but does not use it. Use `warmr.repair.export_report` to send the report to the Warmr team yourself.
 
 ## Set up taps on a new phone
 

@@ -17,7 +17,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 
 **It calls:** `warmr.diagnose`
 
-**Good result:** one report with app health, each phone's readiness, setup progress and every active issue with its fix. No issues means the problem is in a specific run: go to step 2.
+**Good result:** one report with app health, each phone's readiness, setup progress and every active issue with its fix. If you see **USB.SELECT**, tell your agent which phone, app and account to check. Ask it to run `warmr.doctor` with the phone's ID (`udid`). Even a healthy phone can show **USB.SELECT**. If no issues show up, go to step 2.
 
 **CLI:** `warmrctl doctor --json`
 
@@ -45,7 +45,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 
 **Ask:** "Is this a tap problem or something else?"
 
-**It calls:** `warmr.repair.failures`, optionally with `deviceUDID` or `platform`.
+**It calls:** `warmr.repair.failures` with `repair` or full access. Your agent can filter by `deviceUDID` or `platform`. With read-only access, use `warmr.repair.inspect` from step 3.
 
 **Good result:** each failure has a `category` and an `advice` line:
 
@@ -56,6 +56,10 @@ Debugging is read-only. Your agent can do every step on this page without your y
 | `content` | The video or photo, for example a missing file | Add the content again |
 | `account-switch` | Warmr could not switch to the account | Check the account is signed in on that phone first |
 | `tap-or-screen` | A tap missed or a screen looked different | [Fix: a tap misses](/agents/fix#a-tap-misses-a-button) |
+| `post-or-screen` | A post failed or the screen changed | Read the `advice` line |
+| `classification-miss` | Warmr did not know the screen | Send the report to the Warmr team. Leave the tap point alone. |
+| `build-or-runner` | The build or the runner failed | Follow the fix in the `advice` line |
+| `other` | The failure does not fit these groups | Read the `advice` line |
 
 **CLI:** none.
 
@@ -73,7 +77,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 
 **Ask:** "Show me what is on the iPhone 13 screen right now."
 
-**It calls:** `warmr.phone.lease` on an idle phone (after your yes), then `warmr.phone.screen` for the text and tap points, or `warmr.phone.screenshot` for a picture, then `warmr.phone.release`. For a saved failure, `warmr.repair.ui_tree` with the saved screenshot's `imagePath` shows the screen at the moment it failed, with no phone needed.
+**It calls:** With full access (`full` or `operate`) and your yes, the agent uses `warmr.phone.lease` on an idle phone, then `warmr.phone.screen` for the text and tap points, or `warmr.phone.screenshot` for a picture, then `warmr.phone.release`. For a saved failure, `warmr.repair.ui_tree` with the saved screenshot's `imagePath` shows the screen at the moment it failed, with no phone needed.
 
 **Good result:** the agent names the screen (for example a pop-up over the feed, or the wrong account) and compares it with what Warmr expected.
 
@@ -89,7 +93,7 @@ The phone tools only read, tap safe buttons, scroll, press Home and open apps. T
 
 **Ask:** "Package this failure so I can send it to Warmr support."
 
-**It calls:** `warmr.repair.export_report` (after your yes, since it writes a file), or `warmr.repair.snapshot` to save the current tap setup.
+**It calls:** For a filed tap report, `warmr.repair.export_report` needs the report `id`, `repair` or full access, writes on and your yes. The file leaves out the screenshot. For other failures, use `warmrctl evidence export`. To save the current tap setup, use `warmr.repair.snapshot`.
 
 **Good result:** one file on your Mac that you send to [hi@warmr.so](mailto:hi@warmr.so) or the [Discord](https://discord.gg/t4Dqu5r9zh). Nothing is sent for you.
 
