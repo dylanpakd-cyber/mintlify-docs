@@ -1,10 +1,10 @@
 ---
 title: "Add accounts"
 sidebarTitle: "Add accounts"
-description: "Log in to TikTok or Instagram on a connected iPhone, then add the account in Warmr so it begins warm-up and joins the posting rotation."
+description: "Sign in on your iPhone, then add one account or a list in Warmr. Pick which accounts need a warm-up."
 ---
 
-Once your iPhones are connected, configured, and have the [runner installed](/setup/install-runner), you are ready to add social media accounts. Warmr supports TikTok, Instagram, Facebook, X and LinkedIn. You sign in to each app yourself on your own iPhone, and Warmr never needs your password. From then on Warmr warms the account up in Incubator, then moves it into Autopilot and your posting schedule when it is ready.
+Sign in to each account in the social app on your iPhone first. Warmr never needs your password.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,54 +15,102 @@ Once your iPhones are connected, configured, and have the [runner installed](/se
   allowFullScreen
 />
 
-## Account limits by plan
+This video was made on an earlier version. Follow the written steps when they differ.
 
-| Plan  | Accounts |
-|-------|----------|
-| Solo  | Up to 8 per platform, on 1 iPhone |
-| Pro  | Unlimited. Up to 8 per platform on each iPhone |
-| Ultimate | Unlimited. Up to 8 per platform on each iPhone |
-
-## Add an account
+## Add accounts by hand
 
 <Steps>
-  <Step title="Select a connected iPhone">
-    In the Warmr **Devices** panel, click the iPhone you want to add the account to. Confirm the device is online and the runner is installed.
+  <Step title="Sign in on the iPhone">
+    Sign in to each account in its app. Make sure you have [installed the runner](/setup/install-runner), the small helper app that Warmr puts on the iPhone.
   </Step>
-  <Step title="Click Add Account and choose a platform">
-    Click **Add Account**, then select **TikTok**, **Instagram**, **X**, or **LinkedIn** from the platform picker.
+  <Step title="Connect the iPhone">
+    Plug the iPhone into your Mac and unlock it.
   </Step>
-  <Step title="Warmr opens the platform app on the iPhone">
-    Warmr launches the selected app on the iPhone automatically. You will see the app come to the foreground on the device.
+  <Step title="Open your accounts">
+    In the Warmr sidebar, click **Accounts**.
   </Step>
-  <Step title="Log in with your credentials on the iPhone">
-    Enter the account's username and password on the iPhone. Complete any two-factor authentication or verification steps as prompted.
-  </Step>
-  <Step title="Warmr detects the login and registers the account">
-    Once the login succeeds, Warmr detects the authenticated session and adds the account to the Devices panel under that iPhone.
-  </Step>
-  <Step title="The account enters warm-up automatically">
-    If the account is new or freshly created, Warmr places it into **warm-up** immediately. It will not post until it has matured through the warm-up.
+  <Step title="Choose how to add them">
+    On the left, below the accounts, click **Add by hand**.
   </Step>
 </Steps>
 
-## What happens after you add an account
+**Add accounts** opens **Ask your agent**. To enter the accounts yourself, use **Add by hand**.
+
+### One account
+
+Choose **One account** for TikTok or Instagram.
+
+1. Under **Platform**, pick **TikTok** or **Instagram**.
+2. In **Handle**, type the username you signed in with.
+3. Under **Phone**, choose the iPhone.
+4. Under **Account age**, pick the card that fits.
+5. Click the button at the bottom. Its name depends on the card you picked.
+
+| Account age | What happens | Button |
+|---|---|---|
+| **Brand new** | Pick 3, 5 or 7 days of warm-up. Start with 3. | **Add and start warming** |
+| **Aged, active** | Skip warm-up in **Incubator**. | **Add to Autopilot** |
+| **Aged, but dormant** | Tell Warmr how long the account was quiet. Your answer sets how long it warms up again. | **Add and start re-warming** |
+
+### A list of accounts
+
+Choose **A list of accounts** for several accounts or for a single Facebook, X or LinkedIn account.
+
+1. In **List Name**, type a name for the list.
+2. Under **Platform**, pick **TikTok**, **Instagram**, **Facebook**, **X** or **LinkedIn**.
+3. In the accounts box, type one username per line. For Facebook, use the profile name with its spaces.
+4. Under **Device**, turn on the switch next to the iPhone. It starts off.
+5. Click **Save**.
+
+<Warning>
+  You can save a list with the phone switch off. Those accounts have no iPhone and cannot run. See [Assign an iPhone](/stuck/phone-offline-unassigned).
+</Warning>
+
+## What happens next
+
+The window closes. Look for the account on **Accounts**. The **iPhone** column shows the phone's name.
 
 <CardGroup cols={2}>
-  <Card title="New accounts" icon="sprout">
-    Enter the warm-up automatically. Warmr runs daily scroll, like, follow, and search activity. The account is locked out of the posting rotation until it matures.
+  <Card title="New or quiet accounts" icon="sprout">
+    Only TikTok and Instagram accounts added through **One account** as **Brand new** or **Aged, but dormant** go into **Incubator**. Warmr waits until they finish warm-up before it posts.
   </Card>
-  <Card title="Existing / aged accounts" icon="bolt">
-    Already-aged accounts with an established history may pass through warm-up faster and join the posting rotation sooner. Warmr evaluates each account individually.
+  <Card title="Active accounts and lists" icon="bolt">
+    **Aged, active** skips **Incubator**. Accounts added by list or through your agent skip it too. A list starts at **Not checked yet**. X and LinkedIn support warm-up only.
   </Card>
 </CardGroup>
 
-<Tip>
-  An iPhone can hold up to 8 accounts per platform, but **3 to 4 TikTok or Instagram accounts per iPhone is the best-practice sweet spot** for keeping them healthy. You can still mix platforms on one device, for example, a few TikTok accounts alongside a few Instagram accounts.
-</Tip>
+**Incubator** picks a time near 8 AM, 2 PM or 6 PM for the first run. Keep Warmr open and the iPhone plugged in. To start now, click **Home > Warm up**.
+
+A new iPhone has no daily warm-up schedule. For accounts outside **Incubator**, [set warm-up times](/setup/posting-schedule) or click **Home > Warm up**.
 
 <Note>
-  Warmr does not post for an account you add as **Brand new** until it finishes its warm-up in Incubator. Pick 3 days: warming up only takes 2 to 3 days, and longer is overkill (5 and 7 days are still available). After 3 successful days you can end a 5 or 7 day warm-up early with **Graduate now**. See [Account lifecycle](/concepts/account-lifecycle).
+  After 3 successful days, you can end a 5 or 7 day warm-up early. Click **Advanced** at the bottom of the sidebar. Open **Incubator**, then open the account. In its actions, click **Graduate now**. The button also shows a number in brackets. See [Account lifecycle](/concepts/account-lifecycle).
 </Note>
 
-To understand the full warm-up-to-posting lifecycle, see [Account Lifecycle](/concepts/account-lifecycle).
+## Account limits by plan
+
+| Plan | Name in Warmr | Accounts |
+|---|---|---|
+| Solo | **Solo** | Up to 8 per platform on 1 iPhone |
+| Pro | **Rack** | Unlimited |
+| Ultimate | **Scale** | Unlimited |
+
+<Tip>
+  On Pro and Ultimate, 8 accounts per platform on each iPhone is a guide. Your social app may set its own limit. We suggest 3 to 4 TikTok or Instagram accounts per iPhone.
+</Tip>
+
+## If a button is grey
+
+**Save** in **Add List**
+
+Type a name in **List Name**. The grey **My accounts** is an example. Enter at least one account in the accounts box. Turn on the iPhone's switch under **Device** before you save.
+
+**Add and start warming** in **Add account**
+
+Type the username in **Handle**. Choose the iPhone under **Phone**. The same two fields are needed for **Add to Autopilot** and **Add and start re-warming**.
+
+**No connected phone. Plug one in to add an account.**
+
+Plug in the iPhone and unlock it. Wait about 10 seconds. When **Phone** appears, choose the iPhone even if it is the only one. If the message stays, see [iPhone not listed](/stuck/iphone-not-listed).
+
+If the window closes but the account is missing, see [Your accounts show up here](/stuck/your-accounts-show-up-here).

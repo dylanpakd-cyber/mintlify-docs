@@ -1,10 +1,10 @@
 ---
 title: "Posting schedule"
 sidebarTitle: "Posting schedule"
-description: "Set time slots for each account and Warmr fills them with queued content, wrapping every post with warm-up activity before and after it."
+description: "Post now, let Warmr pick a time or set an exact time for one post. Choose whether to save a draft or publish it."
 ---
 
-Warmr uses a slot-based scheduling system. You define the times of day you want an account to post, and Warmr handles everything else. It pulls content from your queue in order, wraps each post in warm-up activity, and locks each slot once it is claimed to prevent double-posting. You do not need to babysit the schedule; once slots are set and content is queued, Warmr runs autonomously.
+Click **Home > Post now** to make a post in Warmr 3.3.2. You can send it now or pick a time for later.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,57 +15,90 @@ Warmr uses a slot-based scheduling system. You define the times of day you want 
   allowFullScreen
 />
 
-## How scheduling works
+This video was made on an earlier version. Follow the written steps when they differ.
 
-You assign one or more **time slots** to each account. At each scheduled time, Warmr:
-
-1. Runs warm-up activity (scrolling, liking, following) **before** the post, if you have enabled it for that account
-2. Posts the next piece of content from the account's queue
-3. Runs a second warm-up pass **after** the post
-
-Slots are locked as soon as they are claimed, so there is no risk of the same content going out twice even if Warmr restarts mid-session.
-
-## Set a posting schedule
+## Make a post
 
 <Steps>
-  <Step title="Select an account in Warmr">
-    Open the **Devices** panel and click the account you want to schedule.
+  <Step title="Open the post editor">
+    In Lite, click **Home > Post now**. To use the sidebar instead, click **Advanced** at the bottom of the sidebar, then **Clips**.
   </Step>
-  <Step title="Go to Schedule">
-    Click the **Schedule** tab within the account view.
+  <Step title="Pick your accounts">
+    On the **Compose** tab, tick the accounts under **Pick accounts** on the left.
   </Step>
-  <Step title="Add a time slot">
-    Click **+** and choose a time from the picker, for example, **9:00 AM**. The slot appears in the schedule grid.
+  <Step title="Start a post">
+    In the account's column, click **New post**.
   </Step>
-  <Step title="Add more slots as needed">
-    Repeat the previous step for each posting window you want. A typical setup might be **9 AM**, **2 PM**, and **8 PM** for three posts per day.
+  <Step title="Add your file">
+    Add the photo or video to the post.
   </Step>
-  <Step title="Save your schedule">
-    Click **Save**. Warmr begins filling those slots from the content queue at the next scheduled time, provided the account has matured and content is available.
+  <Step title="Write your caption">
+    Enter the caption in the post editor.
+  </Step>
+  <Step title="Choose whether to publish">
+    In each account's column, set the switch to **Post** if you want the post to go public.
   </Step>
 </Steps>
 
-## Managing your content queue
+<Note>
+  Each account starts on **Draft**. Warmr saves the video as a draft in the social app. Nothing goes public while the switch is on **Draft**.
+</Note>
+
+## Post now or later
+
+**To post now**, click **Post now · N**. The number shows how many posts you picked.
+
+**To post later**, choose a time for each post in the editor.
+
+| Choice | What it does |
+|---|---|
+| **Autopilot** | Warmr picks a time for the post. |
+| **Pinned** | You set an exact time for this post. |
+
+Use **Auto-spread** to set how many posts Warmr spreads over a day. It starts at **3×/day**. You can choose **2×/day** or **Off**.
+
+Click **Queue all · N** to save the posts for later. Open **Calendar** to see what's in the queue.
+
+<Tip>
+  At post time, keep your Mac on, Warmr open and the iPhone plugged in.
+</Tip>
+
+<Warning>
+  Warmr skips posts while an account is warming up in **Incubator**. This includes posts you start by hand. See [Account lifecycle](/concepts/account-lifecycle).
+</Warning>
+
+## Choose where your files go
 
 <CardGroup cols={2}>
-  <Card title="From anywhere: app.warmr.so" icon="cloud-upload">
-    Drop content from any browser at [app.warmr.so](https://app.warmr.so), on your phone or laptop. It lands in the queue automatically and is distributed across accounts in the posting rotation. The easiest option for day-to-day use.
+  <Card title="From a browser" icon="cloud-upload">
+    Open [app.warmr.so](https://app.warmr.so) on your phone or laptop. Pick the account for each file you upload. The file goes to that account only.
   </Card>
   <Card title="From your Mac" icon="monitor">
-    Drag content files straight into the Warmr app on your Mac to add them to an account's queue. Useful for precise, per-account control when you're already at your laptop.
+    Drag your files into Warmr on your Mac. Use the column for the account you want to post from.
   </Card>
 </CardGroup>
 
-<Tip>
-  Three to four posting slots per day per account is a healthy cadence for most platforms. Avoid scheduling posts less than two hours apart. Platforms can interpret rapid repeat posting as inauthentic behaviour.
-</Tip>
+See [Cloud Drop](/concepts/cloud-drop) for more on uploads.
 
-<Note>
-  If no content is queued for a slot, Warmr skips the post for that slot but still runs the warm-up activity. Your account stays active and healthy even when the queue is temporarily empty.
-</Note>
+## What happens after a post
 
-<Warning>
-  Warmr does not post for an account while it is warming up in Incubator. A post queued for it is skipped, including one you start by hand. See [Account lifecycle](/concepts/account-lifecycle).
-</Warning>
+Warmr posts first. Then it warms up the account for about 10 minutes. It does not follow anyone during this warm-up.
 
-For a deeper look at how slots, queues, and rotation interact, see [Scheduling Concepts](/concepts/scheduling). To learn more about uploading content via Cloud Drop, see [Cloud Drop](/concepts/cloud-drop).
+**Settings > Drop Cloud > Warm around posts** controls this for all accounts. It starts on. The app says **before and after**, but in 3.3.2 this warm-up runs after the post.
+
+## Warm up on days without posts
+
+A post needs to go out for its warm-up to run. To warm up now without a post, click **Home > Warm up**.
+
+You can also set warm-up times for each iPhone. A new iPhone has no schedule. These times control warm-ups only.
+
+1. Click **Advanced** at the bottom of the sidebar.
+2. Open **Accounts > Warm-up**.
+3. Click the tab with your iPhone's name.
+4. Under **Auto-start schedule**, click **Edit schedule**.
+5. In **Manual**, pick the times and days. Or choose **Auto** to let Warmr spread the runs over the day.
+6. Click **Done**.
+
+Leave Warmr open with **Keep awake** on in the sidebar. Keep the iPhone plugged in.
+
+Accounts in **Incubator** have their own warm-up times. See [Scheduling Concepts](/concepts/scheduling).

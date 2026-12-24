@@ -18,7 +18,7 @@ Warmr runs on real, physical iPhones: no emulators, cloud phones, or virtual dev
 ## What you need
 
 - A **supported iPhone** (see below) running iOS 17 or later, with at least 5 GB free
-- A Mac with Warmr installed
+- A Mac with Warmr and the full Xcode app installed. Open Xcode in **Applications** once before you plug in the iPhone.
 - An **original Apple or MFi-certified** USB data cable. Generic cables are the single most common cause of mid-session disconnects, and **Wi-Fi is not an alternative**: the cable is required at all times
 - A **powered** USB hub once you connect 6 or more devices
 
@@ -42,10 +42,23 @@ Each iPhone needs at least **5 GB free** (15 GB or more is better) to leave room
     Unlock the iPhone. When the **Trust This Computer** prompt appears, tap **Trust** and enter your passcode if asked. This step is required for Warmr to communicate with the device.
   </Step>
   <Step title="Open Warmr and confirm the device appears">
-    Launch Warmr on your Mac. The connected iPhone shows up in the **Devices** panel within a few seconds. If it does not appear, unplug and reconnect the cable.
+    Open Warmr on your Mac. It starts in **Lite** mode.
+
+    - **Lite**: Open **Settings > Set up**. Click **Set up by hand** at the bottom. Click **Open Devices**. This button shows while the phone or runner step is open.
+    - **Advanced**: Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**.
+
+    If the iPhone is missing, check these in order:
+
+    1. Check that Xcode is in **Applications** on your Mac. Open it once.
+    2. Unlock the iPhone. Tap **Trust** if **Trust This Computer?** appears.
+    3. Check that the cable can carry data. Unplug it and plug it back in.
+
+    If the iPhone is still missing, see [iPhone not listed](/stuck/iphone-not-listed).
   </Step>
   <Step title="Name the device (optional)">
-    Click the device in the Devices panel and assign it a friendly name, for example, **Desk iPhone 3** or **TikTok iPhone A**. This makes it easier to identify devices at a glance when managing a large setup.
+    Click **Advanced** at the bottom of the sidebar. Open **Home > Fleet**. Click the pencil next to the iPhone. Give it a name you know, like Desk iPhone 3.
+
+    **Phones > Devices** still shows the iPhone's own name. To change that name, rename the iPhone on the iPhone itself.
   </Step>
 </Steps>
 
@@ -64,7 +77,7 @@ A connected iPhone can't run activity or post until you finish two more one-time
 
 ## Tips for managing multiple iPhones
 
-- **Use a powered USB hub** for four or more devices. Unpowered hubs can cause connection drops under load.
+- **Use a powered USB hub** for 6 or more iPhones. Unpowered hubs can cause connection drops under load.
 - **Label each cable or port** so you always know which physical iPhone maps to which device in Warmr.
 - **Keep iPhones plugged in and charging** throughout sessions. Warm-up and posting runs are continuous, and a device that powers off mid-session will pause its accounts.
 
@@ -81,7 +94,7 @@ A connected iPhone can't run activity or post until you finish two more one-time
 | Plan  | Max iPhones |
 |-------|-------------|
 | Solo  | 1           |
-| Pro  | Unlimited   |
-| Ultimate | Unlimited   |
+| Pro (**Rack** in the Mac app) | Unlimited |
+| Ultimate (**Scale** in the Mac app) | Unlimited |
 
-Need more iPhones than your current plan allows? Upgrade from your Warmr account settings or reach out at [hi@warmr.so](mailto:hi@warmr.so).
+To add more iPhones than your plan allows, go to [app.warmr.so](https://app.warmr.so). Open **Plan & billing** to upgrade. For help, email [hi@warmr.so](mailto:hi@warmr.so).
