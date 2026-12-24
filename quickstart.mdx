@@ -49,6 +49,8 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 
     Turn on **Settings > Developer > Enable UI Automation**. Set **Appearance** to **Light**. Turn **StandBy** off. Set **Auto-Lock** to **Never**.
 
+    Before you post, open **Settings > Photos** and turn off **iCloud Photos**. A photo from your own library could end up in a post.
+
     See [Prepare each iPhone](/setup/iphone-settings).
   </Step>
   <Step title="Install the Warmr runner">
@@ -56,17 +58,25 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 
     Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**. Under **XCTest setup**, choose how to install the runner:
 
-    - **Paid Apple Developer account**: Open **App Store Connect API (Paid Apple Developer Account)**. Use **Sign & Install**. Install it again once a year.
-    - **Free Apple ID**: Open **Sign via Xcode Manually (Free Apple ID)**. Sign in to Xcode. Choose **Product > Test** (Command-U). Install it again every 7 days.
+    - **Free Apple ID**. Open **Sign via Xcode Manually (Free Apple ID)**. Follow [the free install steps](/stuck/blocked-add-your-api-key#you-have-a-free-apple-id) to get the project and pick your team. Use **Product > Test** in Xcode. Repeat the test every 7 days.
+    - **Paid Apple Developer account**. Open **App Store Connect API (Paid Apple Developer Account)**. Follow [the paid install steps](/stuck/blocked-add-your-api-key#you-have-a-paid-apple-developer-account) to make and save your key. Click **Sign & Install** beside your iPhone. Repeat once a year.
 
-    A Warmr update may ask you to install it again sooner. See [Install the runner](/setup/install-runner).
+    A Warmr update may ask you to install the runner again sooner.
 
     On the iPhone, open **Settings > General > VPN & Device Management**. [Trust the developer](/stuck/untrusted-developer).
   </Step>
   <Step title="Add a social account">
     Log in to the account in its app on the iPhone.
 
-    For TikTok or Instagram, open **Accounts** in Warmr. Click **Add by hand > One account**. Choose the iPhone in the form.
+    For TikTok or Instagram, open **Accounts** in Warmr. Click **Add by hand > One account**.
+
+    1. Pick the app under **Platform**. Type your username in **Handle**. Pick your iPhone under **Phone**.
+    2. Under **Account age**, pick the card that fits.
+    3. For **Brand new**, pick the number of days and click **Add and start warming**.
+    4. For **Aged, but dormant**, say how long you were away. Click **Add and start re-warming**.
+    5. For **Aged, active**, click **Add to Autopilot**. This skips the first warm-up.
+
+    For Facebook, choose **Add by hand > A list of accounts**. Use one personal profile name per iPhone.
 
     See [Adding accounts](/setup/adding-accounts).
   </Step>
@@ -83,7 +93,11 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 </Steps>
 
 <Check>
-  Watching the iPhone scroll its feed on its own means everything is wired up correctly. Click **Advanced** at the bottom of the sidebar. Open **Clips** to [queue posts](/setup/posting-schedule). Warmr spreads out the post times. Use [Cloud Drop](/concepts/cloud-drop) to add content.
+  When the feed scrolls on its own, the warm-up is running. To [queue posts](/setup/posting-schedule), click **Advanced** at the bottom of the sidebar, then **Clips**.
+
+  Check the time before you click **Queue all · N**. A new post starts on **Pinned**. It may go out in a few minutes. Change the time or choose **Autopilot** to let Warmr pick one.
+
+  Leave the switch on **Draft** to keep the post private. Choose **Post** to make it public.
 </Check>
 
 <Tip>
