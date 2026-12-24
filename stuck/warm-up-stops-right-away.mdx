@@ -1,0 +1,44 @@
+---
+title: "Warm up goes back to Ready"
+sidebarTitle: "Warm-up stops right away"
+description: "Read the red text in Monitoring before you close Warmr. Match it to the fix, then start the warm-up again in Lite."
+keywords: ["Ready", "Warming up", "Warming @name", "Stop", "Stop current warm-ups", "Stopped", "Errors", "Warmr Runner is not installed. Open Devices and install the runner.", "Warmr cannot verify the installed helper version. Reconnect the phone and check Devices.", "Warmr device helper did not answer on localhost", "Unlock the iPhone on that phone.", "passcode to turn on UI Automation", "Facebook runs require exactly one personal Profile per phone.", "Warmr Runner is half-installed.", "Account step: stuck on", "Not enough free memory for another device", "it keeps erroring when I warm up", "TikTok closes right away", "warm up stops after one video"]
+---
+
+**Home** shows **Ready** when a run ends. Warmr closes TikTok when the account's turn ends, even if a check failed.
+
+## Find the red text
+
+The cards disappear when you restart Warmr.
+
+1. In Warmr on your Mac, click **Settings** in the sidebar, then the **Settings** tab at the top and **Monitoring**.
+2. Read your account's card. For cut-off text, check the same time in **Logs**.
+3. If there's no card, check the line under the name in **Accounts**.
+
+## Match the red text
+
+After each fix, click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+
+- **Unlock the iPhone on that phone.** Unlock it. On the iPhone, set **Settings > Display & Brightness > Auto-Lock** to **Never**.
+- **passcode to turn on UI Automation**. The question has closed. In **Lite**, press **Home > Warm up** again. Watch the iPhone and enter its passcode within a minute.
+- **Warmr device helper did not answer**. Unlock the iPhone and check for a question. Free Apple ID install over 7 days old? See [Renew after 7 days](/stuck/runner-stops-after-7-days).
+- **Warmr Runner is half-installed.** See [Finish the runner install](/stuck/use-command-u).
+- **Warmr Runner is not installed.** or **is older than the minimum**. Install the runner, the iPhone helper app, in **Advanced > Phones > Devices**.
+- **Warmr cannot verify the installed helper version.** Reconnect the iPhone.
+- **Trust prompt**. Tap **Trust** on the iPhone.
+- **Facebook runs require exactly one personal Profile per phone.** See [More errors](/setup/troubleshooting#accounts-and-warm-ups).
+- **Account step: stuck on**. In **Accounts**, click **Show screen** if available.
+- **Not enough free memory for another device**. Close other Mac apps.
+
+## **Home** says **Warming** but nothing moves
+
+1. Unlock the plugged-in iPhone with its passcode and answer any question. Warmr waits up to 90 seconds.
+2. If **Ready** returns, click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+
+## It worked when
+
+The feed moves. The **videos watched** count on **Home** goes up.
+
+## Still stuck
+
+Email hi@warmr.so the red text, your sidebar version and the text from **Logs > Copy**. Read it first because it includes account names.

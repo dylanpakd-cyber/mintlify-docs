@@ -1,0 +1,48 @@
+---
+title: "Build failed"
+sidebarTitle: "Find the install error"
+description: "Check your iPhone and retry Sign & Install. If it fails again, find the last error in the install log and match it to the steps below."
+keywords: ["Host install failed", "Runner install failed", "Signing-team mismatch", "VPN & Device Management", "pairing record", "Unable to find a destination", "Ineligible destinations", "No profiles for", "Sign & Install failed", "where is the install log", "Xcode build error", "iPhone install error", "can't find Reinstall"]
+---
+
+Warmr could not build or install the runner, the small helper app it puts on your iPhone. The install log records the error.
+
+## Check your iPhone and try again
+
+1. Unlock your iPhone and plug it straight into your Mac.
+2. On your iPhone, check **Settings > Privacy & Security > Developer Mode** is on.
+3. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+4. Open **App Store Connect API (Paid Apple Developer Account)**. Click **Sign & Install** beside your iPhone.
+
+## If it fails again, open the newest install log
+
+1. In Finder, click **Go > Go to Folder…**, paste `~/Library/Logs/Warmr` and press **Return**.
+2. Sort by date and open the newest file starting with `install-`.
+3. Read the last error and the lines above it. If the log says **click Reinstall**, use **Sign & Install**.
+
+## Match the words in the log
+
+- **Unlock your iPhone**. Keep it unlocked.
+- **Unable to find a destination**. Plug your iPhone straight into your Mac.
+- **Developer Mode**. Turn it on as shown above.
+- **license agreement**. Accept the license in Xcode.
+- **Ineligible destinations**. Install your iPhone's iOS version under **Xcode > Settings > Components**.
+- **No profiles for**. Check that your team key has **App Manager** or **Admin** access.
+- **VPN & Device Management**. Trust the developer on your iPhone. See [Untrusted Developer](/stuck/untrusted-developer).
+- **pairing record**. Unplug and reconnect your iPhone. Tap **Trust** and enter its passcode.
+- After the fix, click **Sign & Install** again.
+
+## **Signing-team mismatch**
+
+1. The log names two teams. Compare the second ID after **the configured team is** with **Membership details** at https://developer.apple.com/account.
+2. Second ID wrong? Correct **Team ID** in Warmr. Click **Save Apple Key**, then **Sign & Install**.
+3. Second ID right? Xcode used an old certificate from the first team.
+4. Only if you no longer use the first team, delete its **Apple Development** certificate in **Keychain Access > My Certificates**. Then click **Sign & Install**.
+
+## It worked when
+
+In Warmr on your Mac, the error goes away and **Warmr App (iOS)** turns green.
+
+## Still stuck
+
+The log holds your **Key ID** and **Issuer ID**. Email hi@warmr.so only the last error and the 20 lines above it, plus your Warmr version and the orange message.

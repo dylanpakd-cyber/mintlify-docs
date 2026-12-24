@@ -1,0 +1,52 @@
+---
+title: "No Warmr App (iOS)"
+sidebarTitle: "Warmr can't find the runner"
+description: "Check whether Warmr is on your iPhone. If it is, check which Apple team Warmr uses and match the Team ID in Xcode."
+keywords: ["Install via Xcode below", "Warmr Runner is not installed. Open Devices and install the runner.", "Your Apple Team ID", "runner already installed", "wrong Apple Team ID", "Warmr app missing", "grey phone status", "Xcode install not detected", "can't save Team ID"]
+---
+
+The runner is the small helper app Warmr puts on your iPhone. It may be missing, or Warmr may be looking under the wrong Apple team.
+
+## There is no Warmr app on the iPhone
+
+Install it first. See [Install without a key](/stuck/blocked-add-your-api-key).
+
+## Warmr is on the iPhone
+
+Keep your iPhone plugged in and unlocked for a minute.
+
+1. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+2. Under **XCTest setup**, check the paid account card first. If it says **Active**, you can't save **Your Apple Team ID**. Follow the next section.
+3. Otherwise, go to **Save your Xcode Team ID** below.
+
+## The paid account card says **Active**
+
+Warmr uses the team from your saved key.
+
+1. To keep that key, click **Sign & Install** in the paid account card.
+2. To use your Xcode team instead, keep a copy of your `.p8` file first.
+3. In Warmr, press Command + comma.
+4. Under **Signing > API Key (recommended)**, click **Clear**. Then save your Xcode Team ID below.
+
+## Save your Xcode Team ID
+
+1. In Warmr under **Phones**, open **Sign via Xcode Manually (Free Apple ID)**.
+2. In Xcode, open **WarmrRunner > Signing & Capabilities**.
+3. Find **Bundle Identifier**. Your Team ID is the middle part of `com.YOUR-TEAM-ID.warmrrunner`. It has 10 letters or digits.
+4. If the middle part says `warmr`, choose your **Team** in Xcode first.
+5. In Warmr, enter the ID in **Your Apple Team ID**. Click **Save** and wait about 30 seconds.
+
+## You changed **Bundle Identifier** in Xcode
+
+1. Delete the old **WarmrRunner-Xcode** folder in **Downloads**.
+2. In the free Apple ID card, click **Download Fresh Xcode Project**.
+3. Set **Team** on both targets in the new project. Leave **Bundle Identifier** alone.
+4. Choose **WarmrRunnerTests** and click **Product > Test**.
+
+## It worked when
+
+In Warmr on your Mac, **Warmr App (iOS)** turns green beside your iPhone under **Phones**. **Runner not installed** means Warmr found the right team but only half the runner.
+
+## Still stuck
+
+Email hi@warmr.so your Warmr version, saved Team ID, Xcode **Bundle Identifier** and whether you used more than one Apple ID.
