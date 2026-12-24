@@ -6,7 +6,7 @@ description: "Warmr warms up your own Facebook accounts and posts your videos as
 
 import IphoneSetup from '/snippets/iphone-setup.mdx';
 
-Warmr 3.2 added Facebook. It works the same way as TikTok and Instagram: Warmr drives the real Facebook app on your own iPhone, warms each new account up first, then posts your videos as Reels.
+Warmr 3.2 added Facebook. Warmr drives the real Facebook app on your own iPhone. It can warm up your accounts and post your videos as Reels.
 
 ## What Warmr does on Facebook
 
@@ -15,7 +15,7 @@ Warmr 3.2 added Facebook. It works the same way as TikTok and Instagram: Warmr d
     Watches Reels and the feed and likes a few. It never taps ads.
   </Card>
   <Card title="Reels posting" icon="circle-play">
-    Posts one video as a Reel with your caption and the audience you pick.
+    Posts one video as a Reel with your caption.
   </Card>
   <Card title="Autopilot" icon="repeat">
     Keeps the account active between posts, like your other accounts.
@@ -24,12 +24,17 @@ Warmr 3.2 added Facebook. It works the same way as TikTok and Instagram: Warmr d
 
 ## Warm-up
 
-A new Facebook account warms up in Incubator before Warmr posts for it. Facebook has its own built-in warm-up plan, separate from TikTok and Instagram. You can change it in the app or with your agent. See [Account lifecycle](/concepts/account-lifecycle).
+Warmr 3.3.2 has no **Incubator** for Facebook. If you add a Facebook account with a list, there's no wait. You can post on day one.
+
+If you want a warm-up first, [make a warm-up plan](/setup/adding-accounts#you-saved-a-list). Start it a few days before you post.
 
 ## Posting a Reel
 
 - Warmr posts videos as **Reels**. Photos and carousels are not supported on Facebook.
-- In the Mac app, pick **Public** (the default) or **Only me**. Your agent can also keep your Facebook default or choose **Friends**. The choice applies to that Reel only.
+- Each account starts on **Draft**. Posts stay private until you switch to **Post**. Warmr remembers that choice for each account, even after a restart. Check the switch for each account you ticked before you send.
+- When you post a clip from the queue or the web, its audience is **Public**.
+- **Only me** is available only in an upload template. Open **Advanced > Accounts > Templates**. Open a Facebook upload template. Under **Publishing > Facebook audience**, pick **Only me**.
+- Your agent can also choose the audience when it posts a Reel for you.
 - Before it posts, Warmr checks that **Share to Instagram** and **Share to your story** are off. If either is on, it stops and leaves the switch for you. Warmr never changes them.
 - If Facebook asks for photo access, give it **Full Access**: **Settings** > **Facebook** > **Photos** > **Full Access**.
 

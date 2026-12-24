@@ -240,16 +240,16 @@ If **Sign & Install** fails, check the key in [App Store Connect](https://appsto
 If Xcode shows **The test runner exited with code 45 before finishing running tests.**, the runner stopped early. The number alone does not tell you why.
 
 1. On the iPhone, check that [**Developer Mode** is on](/stuck/developer-mode).
-2. If you see the **Warmr** icon, [check that you trust the developer](/stuck/untrusted-developer).
+2. If you see the **Warmr** icon, open **Settings > General > VPN & Device Management** on the iPhone. Tap your Apple ID, then **Trust**. See [Trust the developer](/stuck/untrusted-developer).
 3. Tap **Warmr** once on the iPhone. A blank screen is normal.
 4. In Xcode, click **Stop**.
 5. Under **Signing & Capabilities**, check that **WarmrRunner** and **WarmrRunnerUITests** have the same **Team**.
 6. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
 7. Choose **Product > Test** (Command-U).
 
-If code 45 comes back, restart the iPhone. Unlock it and try **Product > Test** again.
+If code 45 comes back, restart the iPhone. Unlock it and try **Product > Test** again. If it stays, email [hi@warmr.so](mailto:hi@warmr.so).
 
-Xcode should stay on **Testing**. Check for **Warmr App (iOS)** with **Helper v…** on **Phones > Devices** in Warmr. Click **Stop** in Xcode before you start a warm-up.
+Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with **Helper v…** on **Advanced > Phones > Devices**. Click **Stop** in Xcode before you start a warm-up.
 
 ## Accounts and warm-ups
 
