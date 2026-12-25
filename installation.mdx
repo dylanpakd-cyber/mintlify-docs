@@ -15,7 +15,8 @@ Warmr is a **Mac-only** app. There is no Windows version.
 - **Recommended: Apple Silicon** (M1, M2, M3, M4 or newer) on **macOS 14 or later**. This is what Warmr is built and tested on. On-device screen recognition runs on the Apple Silicon Neural Engine, which keeps sessions fast even across many iPhones at once.
 - **Older Macs may work: Intel Macs and macOS 13 (Ventura).** The app installs and runs on them, but they are less tested. Known limits:
   - Screen recognition is built for the Apple Silicon Neural Engine, so warmups can run slower on an Intel Mac.
-  - Use macOS 14 or later to install the runner, the small helper app that Warmr puts on the iPhone. On macOS 13, **Sign & Install** stops.
+  - On Intel Macs, choose **XCTest**. **Phone HID** requires a Mac with Apple Silicon and macOS 14 or later.
+  - On macOS 13, **Sign & Install** stops and **Phone HID** does not start. Update to macOS 14 or later before setting up a new iPhone.
 
 ### How many iPhones a Mac can drive
 
@@ -32,7 +33,7 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
 ### Also needed
 
-- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone and install the runner, even with a paid Apple Developer account.
+- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Keep Xcode 15 or newer if installed, or check your macOS version before installing. On 24 December 2026, the App Store's Xcode required macOS 26.6 or later and an M1 or newer chip. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone and install the runner, even with a paid Apple Developer account.
 - **An Apple ID**: a free one works; a paid Apple Developer account ($99/year) makes runner installs one-button and removes weekly re-signing.
 - **Physical iPhones you own**: Warmr drives real devices; emulators, cloud phones, and virtual machines are not supported. See [Connect iPhones](/setup/iphones) for supported models.
 

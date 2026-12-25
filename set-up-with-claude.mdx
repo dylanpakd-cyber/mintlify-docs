@@ -39,7 +39,7 @@ Your part right now is local setup and diagnostics: install the bundled command-
 Before anything that changes Warmr or touches a phone, tell me what you will do and wait for my yes. Do the shell parts yourself, and tell me the few steps only I can do on the phone (Trust This Computer, Developer Mode, Xcode signing, AssistiveTouch, signing into TikTok/Instagram). If /Applications/Warmr.app isn't there, walk me through https://docs.warmr.so/installation first.
 ```
 
-When the agent asks, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method** for each iPhone.
+When the agent asks, click **Advanced** at the bottom of the sidebar. Open **Phones** and select the **Devices** tab. For each new iPhone, choose **XCTest** under **Input method**. [Phone HID](/stuck/phone-hid) stays part of Warmr. If it already works, leave it as is.
 
 That prompt works **whether or not Warmr is installed yet**: with the app present, the agent installs the bundled CLI and skill, connects the Warmr MCP and lets the skill drive; without it, the agent reads these public docs and gets you to install first. With an older Warmr app, the agent connects the MCP by hand.
 
