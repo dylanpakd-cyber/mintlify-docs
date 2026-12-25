@@ -108,7 +108,7 @@ If you switched Xcode, show `sudo xcode-select -s OLD_PATH` with the old path. O
 
 Keep **Phone HID** on any iPhone where it already works. For all other iPhones, including new ones, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method**.
 
-The agent checks your setup and asks you to approve one short plan. Only steps outside the plan need another yes. It installs the command-line tool and setup guide from Warmr, helps finish setup, checks your iPhone and starts one warm-up. After confirming a video was watched, it asks separately if you want to connect the Warmr MCP.
+The agent checks your setup and asks you to approve one short plan. Steps outside the plan need another yes. It installs the command-line tool and setup guide from Warmr, helps finish setup, checks your iPhone and starts one warm-up. After confirming a video was watched, it asks separately if you want to connect the Warmr MCP.
 
 ## What the setup command does
 
@@ -144,7 +144,7 @@ If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step f
 
 ## The Warmr MCP
 
-The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). Your agent uses these tools first and runs `warmrctl` only for steps with no tool, such as installing the runner.
+The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). With the prompt above, your agent uses `warmrctl` first and the MCP only to read.
 
 - **Node.js 18 or newer** is required. Check with `node --version`. Without Node, your agent sets up Warmr with `warmrctl` alone.
 - **What your agent can do.** From Warmr 3.0, `bootstrap` connects the full MCP. Your agent can read setup, status and runs; diagnose problems; start or stop runs and edit settings; check and fix where Warmr taps on each iPhone; and borrow an idle iPhone to read its screen, tap safe buttons, scroll and open TikTok or Instagram.
