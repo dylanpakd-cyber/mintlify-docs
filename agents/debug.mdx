@@ -5,7 +5,7 @@ description: "When a warm-up or post fails: what to ask your agent, which Warmr 
 icon: "bug"
 ---
 
-Debugging is read-only. Your agent can do every step on this page without your yes, because nothing here changes Warmr or touches a live account. Find the cause first, then go to [Fix](/agents/fix).
+Steps 1 to 5 only read. Your agent needs your yes to borrow a phone in step 6 or save a file in step 7. Find the cause first, then go to [Fix](/agents/fix).
 
 <Tip>
   The fastest start: "Something failed in Warmr. Find out why, and do not change anything yet."
@@ -83,7 +83,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 
 **CLI:** `warmrctl phone lease` handles leases only. Reading the screen needs the MCP.
 
-The phone tools only read, tap safe buttons, scroll, press Home and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. Each action needs `confirm: true`. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 
 <Warning>
   A lease only borrows an idle phone. A run, routine, post or runner install always takes it back, and the agent never takes a phone another agent holds.
@@ -95,7 +95,7 @@ The phone tools only read, tap safe buttons, scroll, press Home and open apps. T
 
 **It calls:** For a filed tap report, `warmr.repair.export_report` needs the report `id`, `repair` or full access, writes on and your yes. The file leaves out the screenshot. For other failures, use `warmrctl evidence export`. To save the current tap setup, use `warmr.repair.snapshot`.
 
-**Good result:** one file on your Mac that you send to [hi@warmr.so](mailto:hi@warmr.so) or the [Discord](https://discord.gg/t4Dqu5r9zh). Nothing is sent for you.
+**Good result:** one file on your Mac that you send to [hi@warmr.so](mailto:hi@warmr.so) or the [Discord](https://discord.gg/t4Dqu5r9zh). Warmr does not send this file. By default, it sends separate bug reports with log lines and some details hidden. Turn them off in **Settings > Bug reports**.
 
 **CLI:** `warmrctl evidence export`
 

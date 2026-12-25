@@ -50,24 +50,26 @@ To see the settings without making changes, run `/Applications/Warmr.app/Content
 | Start or stop a run, change a configuration | `warmr.thread.start`, `warmr.thread.stop`, `warmr.configs.update` |
 | Check and fix where Warmr taps on each iPhone | `warmr.repair.*` |
 | Look at one idle iPhone and move around it | `warmr.phone.*` |
-| Facebook jobs: watch, dry-run or post a Reel | `warmr.facebook.*` |
+| Watch, test or post a Facebook Reel | `warmr.facebook.*` |
+| Send comments | `warmr.comments.*` |
 | Step-by-step guides for common jobs | `warmr.skills.list`, `warmr.skills.get` |
 
 ## Access levels
 
 | Level | What it allows |
 |---|---|
-| `readonly` | Reads state, runs, events and guides. No writes and no phone. |
-| `repair` | Adds the tap-repair reads, for finding a bug. Writes still refused. |
-| `full` | Adds writes and the phone tools. This is what `bootstrap` sets up. |
+| `readonly` | **Settings > Set up > Copy setup prompt** gives read-only access to status, runs, events and guides. No phone tools. |
+| `repair` | **Agent > Copy install config** allows reads and writes. You can fix taps, change settings and start or stop runs. No phone, Facebook or comment tools. |
+| `operate` | `bootstrap --mcp-profile operate` adds phone, Facebook and comment tools. |
+| `full` | `bootstrap` without a profile gives the same access as `operate`. |
 
 For read-only access with your subscription, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --subscription-host claude`. For Codex, replace `claude` with `codex`. Leave out `--mcp-config`, which only prints settings. The server is `warmr-readonly`. Expect **Not connected** on the **Agent** page.
 
 ## Safety
 
 - **It asks first.** Before anything that changes Warmr or touches a phone, your agent says what it will do and on which phone, then waits for your yes. Tools with a dry run use it first.
-- **Warmr checks every call.** An active license, automation turned on, cooldowns and a cap of 10 writes an hour.
-- **What the phone tools never do.** They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+- **Warmr checks every call.** Keep the Mac online and automation on. Warmr must have checked your license online in the last 70 minutes. You get 10 writes an hour. Wait 30 minutes to repeat the same action on the same target. Dry runs do not count.
+- **Phone tools.** `warmr.phone.*` tools never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. Each action needs `confirm: true`. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 - **Runs come first.** A phone tool only borrows an idle iPhone. A run, a post or a runner install always takes it back.
 - **A refusal is final.** If Warmr refuses a call, your agent reports it and does not try to get around it.
 

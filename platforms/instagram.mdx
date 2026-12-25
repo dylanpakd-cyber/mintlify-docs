@@ -1,7 +1,7 @@
 ---
 title: "Instagram"
 sidebarTitle: "Instagram"
-description: "Warmr warms up Instagram accounts and auto-posts Reels, carousels, and photos on schedule using real iPhone taps. No API access required."
+description: "Warmr warms up Instagram accounts and posts one video at a time as a Reel through the Instagram app on your iPhone."
 ---
 
 import IphoneSetup from '/snippets/iphone-setup.mdx';
@@ -15,7 +15,7 @@ Instagram is fully supported for both warm-up and auto-posting. Warmr drives the
     Scrolls the main feed and Reels tab, likes posts, follows accounts, and browses Explore and Search to build a consistent activity pattern.
   </Card>
   <Card title="Auto-Posting" icon="circle-play">
-    Uploads Reels, carousels, and single photos; attaches music when applicable; and publishes each post at the scheduled time.
+    Uploads one video as a Reel. Instagram posts cannot include photos, carousels or a sound added in Warmr.
   </Card>
   <Card title="Stays active" icon="shield-check">
     Daily warm-up activity continues in parallel with the posting rotation. The account never goes dormant between posts.
@@ -32,16 +32,16 @@ You can run up to **8 Instagram accounts** per iPhone, with **3 to 4 the best-pr
 
 <CardGroup cols={2}>
   <Card title="Videos & Reels" icon="video">
-    Upload standard video files. Warmr posts them as Reels automatically through the Instagram app.
+    Upload one video. **Draft** saves it in Reels drafts on the iPhone by default. Choose **Post** to publish it.
   </Card>
   <Card title="Carousels" icon="images">
-    Multi-image carousels are fully supported. Arrange your images in the desired order before adding them to the queue.
+    Instagram takes one video as a Reel. Warmr posts carousels on TikTok only.
   </Card>
   <Card title="Single Photos" icon="image">
-    Static image posts are supported alongside video and carousel formats.
+    Warmr cannot post photos on Instagram.
   </Card>
   <Card title="Music" icon="music">
-    Specify a track in your post configuration and Warmr attaches it during the upload flow where Instagram allows it.
+    Put the sound in your video before you upload it. Warmr cannot add a sound to an Instagram Reel.
   </Card>
 </CardGroup>
 
@@ -53,7 +53,7 @@ An Instagram account you add as **Brand new** warms up in Incubator. **Pick 3 da
 
 Each iPhone supports up to **8 Instagram accounts**, though **3 to 4 per iPhone is the best-practice sweet spot** for keeping accounts healthy. Use **Cloud Drop** to queue content from anywhere. Warmr picks it up on the next posting cycle without you needing physical access to the device.
 
-If a device crashes or stalls mid-upload, Warmr restarts and resumes from the last checkpoint. The post will not publish as a duplicate and will not be silently dropped.
+If the upload stops before Warmr taps **Post**, it starts over. If Warmr may have tapped **Post**, it marks the post as failed. Check your Instagram profile. If the Reel is missing, click **Retry** on the post at [app.warmr.so](https://app.warmr.so).
 
 ## Instagram layout updates
 
@@ -63,11 +63,11 @@ Instagram ships frequent app updates. When a layout change breaks one of Warmr's
   <Step title="Warmr detects the failed tap">
     Because Warmr reads the screen in real time, a moved button causes the action to fail rather than tapping the wrong thing, and the run is halted immediately.
   </Step>
-  <Step title="Your agent fixes the tap">
-    Ask your agent to fix it with the Warmr MCP tap repair tools, one phone at a time, with your yes before each save. See [Fix: a tap misses a button](/agents/fix#a-tap-misses-a-button).
+  <Step title="Check which tap missed">
+    Your agent can [fix a missed tap](/agents/fix#a-tap-misses-a-button) only on the profile tab or the arrow next to the account name.
   </Step>
-  <Step title="Warmr ships the fix in an update">
-    The Warmr team also updates the tap map in a Mac app update, so every phone gets it.
+  <Step title="Posting buttons">
+    A missed tap on a posting button needs a Warmr Mac app update.
   </Step>
 </Steps>
 
