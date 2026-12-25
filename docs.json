@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Warmr",
-  "description": "Warmr is the warm-up app for TikTok, Instagram and Facebook. It warms up new accounts on iPhones you own, then posts your videos in the real apps. Your agent can set it up through the Warmr MCP.",
+  "description": "Warmr is the warm-up app for TikTok, Instagram and Facebook. Warm up accounts on iPhones you own before you post, then post in the real apps. Your agent can set it up through the Warmr MCP.",
   "colors": {
     "primary": "#4d6600",
     "light": "#cfff3a",
@@ -87,7 +87,7 @@
             ]
           },
           {
-            "group": "Runner",
+            "group": "iPhone helper",
             "pages": [
               "stuck/blocked-add-your-api-key",
               "stuck/use-command-u",

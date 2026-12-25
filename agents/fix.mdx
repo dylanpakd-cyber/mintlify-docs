@@ -42,7 +42,7 @@ defaults delete com.warmr.app automation.enabled
 | `nextAction` | What happens |
 |---|---|
 | `reconnect_cable` | You unplug and plug in the phone with a data cable, unlock it and tap **Trust This Computer**. |
-| `install_runner` | The runner is the small helper app Warmr puts on the iPhone. First save a paid developer key in Warmr or add your Apple ID and team in Xcode. After your yes, the agent runs `warmrctl devices install-runner` with the phone's `--udid` and, for Xcode, `--team-id`. With a free Apple ID, [install again after about 7 days](/stuck/runner-stops-after-7-days). If only the photo helper is old, use `warmrctl devices reinstall-importer` below. |
+| `install_runner` | The iPhone helper is the small app Warmr puts on the iPhone. First save a paid developer key in Warmr or add your Apple ID and team in Xcode. After your yes, the agent runs `warmrctl devices install-runner` with the phone's `--udid` and, for Xcode, `--team-id`. With a free Apple ID, [install again after about 7 days](/stuck/runner-stops-after-7-days). If only the photo helper is old, use `warmrctl devices reinstall-importer` below. |
 | `wait_for_lane_allocation` | Wait for Warmr to assign the phone a connection. |
 | `fleet_at_cap` | Warmr has reached the phone limit. |
 | `restart_lane` | The agent restarts that phone's connection (see the next problem). |
@@ -54,15 +54,15 @@ defaults delete com.warmr.app automation.enabled
 
 - **Developer Mode:** Settings > Privacy & Security > Developer Mode, restart, then confirm.
 - **UI Automation:** Settings > Developer > Enable UI Automation. Without it, nothing runs.
-- **Trust the runner.** On the iPhone, open **Settings > General > VPN & Device Management**. Trust the developer profile. Tap the **Warmr** icon once.
-- **Too many developer apps:** a free Apple ID allows only a few. Remove one you no longer use, then install the runner again.
-- **Xcode has no Apple ID:** add one under Xcode > Settings > Accounts, then install the runner again.
+- **Trust the iPhone helper.** On the iPhone, open **Settings > General > VPN & Device Management**. Trust the developer profile. Tap the **Warmr** icon once.
+- **Too many developer apps:** a free Apple ID allows only a few. Remove one you no longer use, then install the iPhone helper again.
+- **Xcode has no Apple ID:** add one under Xcode > Settings > Accounts, then install the iPhone helper again.
 
 More detail: [Setup and run errors](/setup/troubleshooting).
 
-## The runner keeps stopping (code 45)
+## The iPhone helper keeps stopping (code 45)
 
-**You see:** **test runner exited with code 45**.
+**You see:** **exited with code 45**.
 
 **Ask:** "Check which app is using my iPhone 13."
 
@@ -73,7 +73,7 @@ More detail: [Setup and run errors](/setup/troubleshooting).
 5. Ask for `warmrctl tunnel restart --dry-run` on that phone.
 6. Check the result before you say yes to `warmrctl tunnel restart`.
 
-Use `warmrctl devices reset-runner` only if the runner is still stuck. Use `warmrctl devices reboot --confirm` last. Each change needs your yes.
+Use `warmrctl devices reset-runner` only if the iPhone helper is still stuck. Use `warmrctl devices reboot --confirm` last. Each change needs your yes.
 
 **Good result:** `warmr.doctor` shows `overall: ready`. The bridge only answers while the connection is open.
 

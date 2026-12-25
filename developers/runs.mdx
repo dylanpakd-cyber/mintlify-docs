@@ -5,7 +5,7 @@ description: "The runs resource: enqueue a warm_up or post, bulk-enqueue a batch
 
 # Runs
 
-Status: Current (Pro and Ultimate).
+Status: Current (Pro and Studio).
 
 A **run** is one unit of automation work (a `warm_up` or a `post`) that your own connected iPhone picks up and executes. The API enqueues and reads; the [airlock](/developers/overview) keeps the API session off the device itself.
 
@@ -50,7 +50,7 @@ const run = await warmr.runs.create({
 
 ### Target app resolution
 
-The platform a run executes against is derived from your **org's account roster at dispatch**: the runner looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`**; the platform comes from the roster, never from the API caller.
+The platform a run executes against is derived from your **org's account roster at dispatch**: your Mac looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`**; the platform comes from the roster, never from the API caller.
 
 ## Bulk-enqueue: `POST /v1/runs/batch`
 

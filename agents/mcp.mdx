@@ -11,7 +11,7 @@ Once it is connected, these three pages are the day-to-day guide:
 <CardGroup cols={3}>
   <Card title="Run" icon="play" href="/agents/run">Check setup, start and stop runs, confirm posts.</Card>
   <Card title="Debug" icon="bug" href="/agents/debug">Find out why a warm-up or post failed.</Card>
-  <Card title="Fix" icon="wrench" href="/agents/fix">Fix phones, runners and taps, with your yes.</Card>
+  <Card title="Fix" icon="wrench" href="/agents/fix">Fix a phone, the iPhone helper or a tap, with your yes.</Card>
 </CardGroup>
 
 ## Which agents
@@ -38,7 +38,7 @@ If you see **kept**, remove the old entry with `claude mcp remove -s user warmr`
 
 Restart your agent. In Claude Code, type `/exit`, then run `claude --continue`. In Codex, run `codex resume --last`. Ask your agent to call `warmr.setup.status`.
 
-To see the settings without making changes, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config`. The full walkthrough, with a prompt you can paste, is in [Set up with Claude](/set-up-with-claude).
+To see the settings without making changes, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config`. The full walkthrough, with a prompt you can paste, is in [Set up with your agent](/set-up-with-claude).
 
 ## What your agent can do
 
@@ -68,7 +68,7 @@ For read-only access with your subscription, run `/Applications/Warmr.app/Conten
 - **It asks first.** Before anything that changes Warmr or touches a phone, your agent says what it will do and on which phone, then waits for your yes. Tools with a dry run use it first.
 - **Warmr checks every call.** An active license, automation turned on, cooldowns and a cap of 10 writes an hour.
 - **What the phone tools never do.** They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
-- **Runs come first.** A phone tool only borrows an idle iPhone. A run, a post or a runner install always takes it back.
+- **Runs come first.** A phone tool only borrows an idle iPhone. A run, a post or an iPhone helper install always takes it back.
 - **A refusal is final.** If Warmr refuses a call, your agent reports it and does not try to get around it.
 
 ### Your off switches
@@ -78,10 +78,10 @@ touch ~/.warmr-mcp-kill                                            # stops every
 defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO    # turns the phone tools off
 ```
 
-To go back to reads only, remove the `warmr` server from your agent. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-profile readonly`. Restart your agent. Expect **Not connected** on the **Agent** page. Agent autopilot, fixes and comments stop.
+To go back to reads only, remove the `warmr` server from your agent. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-profile readonly`. Restart your agent. Expect **Not connected** on the **Agent** page. Your agent stops acting by itself, and its fixes and comments stop.
 
 ## Related
 
-- [Set up with Claude](/set-up-with-claude)
+- [Set up with your agent](/set-up-with-claude)
 - [Cloud API](/developers/overview), for your own code instead of an agent
 - [Troubleshooting](/setup/troubleshooting)

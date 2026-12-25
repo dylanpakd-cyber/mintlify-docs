@@ -52,13 +52,13 @@ Debugging is read-only. Your agent can do every step on this page without your y
 | Category | What it means | Where to go |
 |---|---|---|
 | `runtime` | Warmr itself, for example two copies of the app open | Follow the advice line |
-| `device-connection` | The phone, cable, tunnel or runner | [Fix: phone and runner](/agents/fix#the-phone-is-not-ready) |
+| `device-connection` | The phone, cable, tunnel or iPhone helper | [Fix: phone and iPhone helper](/agents/fix#the-phone-is-not-ready) |
 | `content` | The video or photo, for example a missing file | Add the content again |
 | `account-switch` | Warmr could not switch to the account | Check the account is signed in on that phone first |
 | `tap-or-screen` | A tap missed or a screen looked different | [Fix: a tap misses](/agents/fix#a-tap-misses-a-button) |
 | `post-or-screen` | A post failed or the screen changed | Read the `advice` line |
 | `classification-miss` | Warmr did not know the screen | Send the report to the Warmr team. Leave the tap point alone. |
-| `build-or-runner` | The build or the runner failed | Follow the fix in the `advice` line |
+| `build-or-runner` | The build or the iPhone helper failed | Follow the fix in the `advice` line |
 | `other` | The failure does not fit these groups | Read the `advice` line |
 
 **CLI:** none.
@@ -67,7 +67,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 
 **Ask:** "Show me the recent Warmr logs for @myaccount."
 
-**It calls:** `warmr.logs`, optionally with `accountUsername` or `configurationId`, and `warmr.events.tail` for recent Autopilot events (filter with a `type` prefix such as `post.`).
+**It calls:** `warmr.logs`, optionally with `accountUsername` or `configurationId`, and `warmr.events.tail` for recent events (filter with a `type` prefix such as `post.`).
 
 **Good result:** the log lines around the failure, in order, with the step and the error.
 
@@ -86,7 +86,7 @@ Debugging is read-only. Your agent can do every step on this page without your y
 The phone tools only read, tap safe buttons, scroll, press Home and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 
 <Warning>
-  A lease only borrows an idle phone. A run, routine, post or runner install always takes it back, and the agent never takes a phone another agent holds.
+  A lease only borrows an idle phone. A run, routine, post or iPhone helper install always takes it back, and the agent never takes a phone another agent holds.
 </Warning>
 
 ## 7. Send a report to the Warmr team

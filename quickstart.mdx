@@ -1,10 +1,10 @@
 ---
 title: "Quickstart"
 sidebarTitle: "Quickstart"
-description: "Sign up, install the Mac app, prepare an iPhone, install the runner, and start your first account warm-up. The full path from zero to a live warm-up."
+description: "Go from nothing to your first warm-up. Activate Warmr, let your agent do the setup, do three Apple steps, then watch the feed scroll."
 ---
 
-This is the complete path from nothing to a live warm-up: sign up, install the Mac app, get one iPhone fully set up, and start warming up your first account. Most of the time goes into a **one-time** iPhone setup: connecting it, configuring a few iOS settings, and installing the Warmr runner. Budget around **20 to 30 minutes** for your first device; every device after that is faster.
+By the end of this page, one of your iPhones is warming up an account in the real app. Plan on **20 to 30 minutes** for your first iPhone. The next ones are faster.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -15,104 +15,113 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
   allowFullScreen
 />
 
-<Note>
-  The iPhone setup steps below (3 to 5) are the part people skip and then wonder why nothing runs. Don't skip them. An iPhone can't run activity or post until the runner is installed on it.
-</Note>
+This video was made on an earlier version. Follow the written steps when they differ.
 
-<Tip>
-  Don't want to do the technical steps by hand? Hand them to an AI agent: copy one prompt into Claude Code, Codex or Cursor and it connects the Warmr MCP, installs the runner and drives setup for you. See [Set up with Claude](/set-up-with-claude).
-</Tip>
+## The short version
+
+1. **Activate Warmr.** Sign in, or paste your license key into the app.
+2. **Set up with your agent.** Paste [one prompt](/set-up-with-claude#copy-this-prompt-into-your-agent). Your agent runs `warmrctl bootstrap`, then `warmr.setup.status` to see what's left.
+3. **Do the three Apple steps.** Add your Apple ID to Xcode once, plug in and unlock the iPhone, and tap **Trust**.
+4. **Change the iPhone settings and sign in to your social app.** Do them in one go.
+5. **Say yes to the iPhone helper.** Your agent installs it. Then trust the developer on the iPhone and tap the **Warmr** icon once.
+6. **Start your first warm-up.** You're done when the feed scrolls on its own.
+
+No agent? Do the same steps by hand below.
+
+## Step by step
 
 <Steps>
-  <Step title="Sign up and grab your license key">
-    Pick a plan on [Plans](/billing/plans). Solo and Pro include a 7-day trial, and a card is required. Cancel before day 7. Ultimate has no trial. Checkout runs through Whop. Your license key arrives in your email and in the dashboard at [app.warmr.so](https://app.warmr.so).
+  <Step title="Pick a plan">
+    Choose one on [Plans](/billing/plans). Solo and Pro include a 7-day trial, and a card is required. Cancel before day 7. Studio is $300/mo, a limited-time deal. Checkout runs through Whop. Your license key arrives in your email and in the dashboard at [app.warmr.so](https://app.warmr.so).
   </Step>
   <Step title="Install and activate the Mac app">
-    Download the Warmr Mac app from your dashboard, drag it into **Applications**, and open it. Warmr opens on **Set up** the first time. Click **Sign in with Whop**. You don't need a key.
+    Download Warmr from your dashboard, drag it into **Applications** and open it. Warmr opens on **Set up** the first time. Click **Sign in with Whop**. You don't need a key.
 
-    If you have a key, click **Use a license key** instead. Paste your key into **License key**. Click **Activate**. Full walkthrough, including the macOS security prompt: [Installation](/installation).
+    If you have a key, click **Use a license key** instead. Paste it into **License key** and click **Activate**. For the macOS security prompt, see [Installation](/installation).
   </Step>
-  <Step title="Connect your first iPhone">
-    Install the full Xcode app from the Mac App Store in **Applications**. Open Xcode once. You need it with both a free Apple ID and a paid Apple Developer account.
+  <Step title="Do the three Apple steps">
+    Only you can do these. Install the full Xcode app from the Mac App Store first, and open it once.
 
-    Plug the iPhone into your Mac with a USB data cable. Unlock the iPhone. Tap **Trust** when asked.
+    1. **Apple ID in Xcode, once.** Open **Xcode > Settings > Accounts**, click **+** and sign in. A free Apple ID works.
+    2. **Plug in and unlock the iPhone.** Use a USB data cable.
+    3. **Tap Trust.** The iPhone asks **Trust This Computer?**
 
-    Warmr opens in **Lite** mode. Here's where to find your iPhone:
-
-    - **Lite**: Open **Settings > Set up**. Click **Set up by hand** at the bottom. Click **Open Devices**. This button shows while the phone or runner step is open.
-    - **Advanced**: Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**.
-
-    See [Connect iPhones](/setup/iphones).
+    To check, open **Phones** in the Warmr sidebar ([can't see it?](/installation#find-a-page-in-the-sidebar)). If your iPhone isn't on the list, see [iPhone not listed](/stuck/iphone-not-listed).
   </Step>
-  <Step title="Prepare the iPhone's settings">
-    On the iPhone, turn on **Settings > Privacy & Security > Developer Mode**. After the restart, confirm **Developer Mode**.
+  <Step title="Change the iPhone settings">
+    Do these together on the iPhone:
 
-    Turn on **Settings > Developer > Enable UI Automation**. Set **Appearance** to **Light**. Turn **StandBy** off. Set **Auto-Lock** to **Never**.
+    - **Settings > Privacy & Security > Developer Mode**: on. The iPhone restarts. Confirm **Developer Mode** after.
+    - **Settings > Developer > Enable UI Automation**: on.
+    - **Settings > Display & Brightness**: **Appearance** on **Light**, **Auto-Lock** on **Never**.
+    - **Settings > StandBy**: off.
+    - **Settings > Photos > iCloud Photos**: off. Otherwise a photo from your own library could end up in a post.
 
-    Before you post, open **Settings > Photos** and turn off **iCloud Photos**. A photo from your own library could end up in a post.
-
-    See [Prepare each iPhone](/setup/iphone-settings).
+    See [Prepare each iPhone](/setup/iphone-settings) for why each one matters.
   </Step>
-  <Step title="Install the Warmr runner">
-    The runner is the small helper app that Warmr puts on the iPhone. Install it on each iPhone. Leave **Input method** set to **XCTest**.
+  <Step title="Install the iPhone helper">
+    The iPhone helper is the small app that lets your Mac tap and scroll on the iPhone. Your agent can install it for you.
 
-    Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**. Under **XCTest setup**, choose how to install the runner:
+    New Macs use **XCTest**, the default. On the **Phones** page, leave **XCTest** selected under **Input method**. Don't pick **Phone HID** on a new Mac: [its setup can't finish there yet](/stuck/phone-hid).
 
-    - **Free Apple ID**. Open **Sign via Xcode Manually (Free Apple ID)**. Follow [the free install steps](/stuck/blocked-add-your-api-key#you-have-a-free-apple-id) to get the project and pick your team. Use **Product > Test** in Xcode. Repeat the test every 7 days.
-    - **Paid Apple Developer account**. Open **App Store Connect API (Paid Apple Developer Account)**. Follow [the paid install steps](/stuck/blocked-add-your-api-key#you-have-a-paid-apple-developer-account) to make and save your key. Click **Sign & Install** beside your iPhone. Repeat once a year.
+    To install it by hand, find **XCTest setup** on the **Phones** page:
 
-    A Warmr update may ask you to install the runner again sooner.
+    - **Free Apple ID.** Open **Sign via Xcode Manually (Free Apple ID)** and follow [the free install steps](/stuck/blocked-add-your-api-key#you-have-a-free-apple-id). Install again every 7 days.
+    - **Paid Apple Developer account.** Open **App Store Connect API (Paid Apple Developer Account)** and follow [the paid install steps](/stuck/blocked-add-your-api-key#you-have-a-paid-apple-developer-account). Install again once a year.
 
-    On the iPhone, open **Settings > General > VPN & Device Management**. [Trust the developer](/stuck/untrusted-developer).
+    Then open **Settings > General > VPN & Device Management** on the iPhone, trust the developer and tap the **Warmr** icon once. See [Trust the developer](/stuck/untrusted-developer).
+
+    A Warmr update may ask you to install the iPhone helper again sooner.
   </Step>
   <Step title="Add a social account">
-    Log in to the account in its app on the iPhone.
+    Sign in to the account in its app on the iPhone.
 
     For TikTok or Instagram, open **Accounts** in Warmr. Click **Add by hand > One account**.
 
     1. Pick the app under **Platform**. Type your username in **Handle**. Pick your iPhone under **Phone**.
     2. Under **Account age**, pick the card that fits.
-    3. For **Brand new**, pick the number of days and click **Add and start warming**.
-    4. For **Aged, but dormant**, say how long you were away. Click **Add and start re-warming**.
-    5. For **Aged, active**, click **Add to Autopilot**. This skips the first warm-up.
+    3. For **Brand new**, pick the number of days. We suggest 3.
+    4. For **Aged, but dormant**, say how long you were away.
+    5. Click the button at the bottom. Its name depends on the card. **Aged, active** skips the first warm-up.
 
     For Facebook, choose **Add by hand > A list of accounts**. Use one personal profile name per iPhone.
 
     See [Adding accounts](/setup/adding-accounts).
   </Step>
   <Step title="Start your first warm-up">
-    Click **Lite** at the bottom of the sidebar. Open **Home**. Click **Warm up** to start on every ready iPhone.
+    Open **Home** and click **Warm up**. It starts on every ready iPhone.
 
-    If **Warm up** is grey, check the line for your iPhone:
-
-    - **Ready**: Click **Advanced** at the bottom of the sidebar. Open **Accounts > Warm-up**. Click the tab with your iPhone's name once. This makes its warm-up plan. Switch back to **Lite** and click **Home > Warm up**.
-    - **New iPhone**: If you haven't added your TikTok or Instagram account yet, use **Accounts > Add by hand > One account**. This makes the plan too.
-
-    For other cases, see [No phones are ready to warm up](/stuck/no-phones-are-ready).
+    If **Warm up** is grey, see [No phones are ready to warm up](/stuck/no-phones-are-ready).
   </Step>
 </Steps>
 
 <Check>
-  When the feed scrolls on its own, the warm-up is running. To [queue posts](/setup/posting-schedule), click **Advanced** at the bottom of the sidebar, then **Clips**.
-
-  Before you send, check the switch for each account you ticked. Choose **Draft** to keep the clip private. Choose **Post** to make it public.
-
-  Each account starts on **Draft** until you first change the switch. Warmr remembers your last choice for each account, even after you restart Warmr.
-
-  Check the time before you click **Queue all · N**. A new post starts on **Pinned**. It may go out in a few minutes. Change the time or choose **Autopilot** to let Warmr pick one.
+  The feed scrolls on its own. Your first warm-up is running.
 </Check>
 
+## When the account can post
+
+It depends on how you added it.
+
+| How you added it | When it can post |
+|---|---|
+| **Brand new** or **Aged, but dormant** | When its warm-up ends. For **Brand new** you pick 3, 5 or 7 days. Warmr starts with 5 selected. |
+| **Aged, active** | Right away |
+| **A list of accounts**, or through your agent | Right away. For a new account, [warm it up](/setup/adding-accounts#you-saved-a-list) for a few days before you post. |
+
+See [Account lifecycle](/concepts/account-lifecycle).
+
+## Queue your first post
+
+Open **Clips** in the sidebar. Before you send, check two things for each account you ticked:
+
+- **Draft or Post.** Each account starts on **Draft**, which keeps the clip private. Choose **Post** to make it public. Warmr remembers your last choice for each account.
+- **The time.** A new post starts on **Pinned**, a few minutes from now. Change the time, or click the option beside **Pinned** to let Warmr pick one.
+
+Then click **Queue all · N**. See [Posting schedule](/setup/posting-schedule).
+
 <Tip>
-  Connect more iPhones at any time. Repeat steps 3 to 5 for each one. An iPhone can hold up to 8 accounts per platform, but **3 to 4 TikTok or Instagram accounts per iPhone is the best-practice sweet spot** for keeping them healthy.
+  Add more iPhones at any time. For each one, plug it in, tap **Trust**, change the settings and install the iPhone helper. An iPhone can hold up to 8 accounts per platform. We suggest **3 to 4 TikTok or Instagram accounts per iPhone**.
 </Tip>
-
-<Note>
-  How you add an account sets when it can post. For TikTok and Instagram, **One account** lets you pick the account's age.
-
-  - **Brand new** or **Aged, but dormant**: Pick 3, 5 or 7 days of warm-up. Warmr starts with 5 days selected. The account can't post until the warm-up ends.
-  - **Aged, active**: The account can post right away.
-
-  Accounts you add with **A list of accounts** or through the agent can also post right away. See [Account lifecycle](/concepts/account-lifecycle).
-</Note>
 
 If you see an error, go to [I'm stuck](/stuck).
