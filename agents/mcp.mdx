@@ -59,7 +59,7 @@ To see the settings without making changes, run `/Applications/Warmr.app/Content
 | Level | What it allows |
 |---|---|
 | `readonly` | **Settings > Set up > Copy setup prompt** gives read-only access to status, runs, events and guides. No phone tools. |
-| `repair` | **Agent > Copy install config** allows reads and writes. You can fix taps, change settings and start or stop runs. No phone, Facebook or comment tools. |
+| `repair` | **Agent > Copy install config** copies a command for Claude Code only. For Codex, run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --agent codex --mcp-profile repair --skip-install` in Terminal. Both commands allow reads and writes. You can fix taps, change settings and start or stop runs. No phone, Facebook or comment tools. |
 | `operate` | `bootstrap --mcp-profile operate` adds phone, Facebook and comment tools. |
 | `full` | `bootstrap` without a profile. |
 
