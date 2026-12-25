@@ -27,24 +27,28 @@ Use /Applications/Warmr.app/Contents/MacOS/warmrctl. Use connected Warmr tools o
 
 1. Read with warmrctl:
 
+status --json --no-launch
 setup status --json --no-launch
 accounts list --json --no-launch
 configs list --json --no-launch
 templates list --json --no-launch
+devices list --json --no-launch
+routines list --json --no-launch
 
+If `app.version` is not 3.3.2, tell me the version. Go by what Warmr reports wherever this prompt says 3.3.2.
 If closed, ask me to open Warmr. If locked, wait for my sign-in. Reread.
 
 Check step 4's lists now. Plan any separate run or list.
 
 Show one short plan covering installation, missing steps, checks, first warm-up, iPhone, account and saved like, favorite, follow, comment and repost rates.
 
-Offer to lower follow or favorite rates above 5% to 5%. Leave rates unless I say "lower". Never raise or enable either. Name all runs and accounts sharing the template.
+Offer to lower follow or favorite rates above 5% to 5%. Leave rates unless I say "lower". Never raise or enable either. When offering a cut, name all runs and accounts sharing the template. Say the cut affects all runs and routines using it. Match each routine's `deviceUDID` to `accounts list`. If those iPhones have other accounts, name them beside the offer and say “Their rates may change too. Warmr shows each account’s routine template under Advanced. warmrctl does not list it.” If I want the cut but not for all, leave the template alone and use my one yes to make a separate warm-up run with a new template at the lower rates. Scheduled warm-ups keep their old rates.
 
 If the plan must change the selected Xcode, note the old path (xcode-select -p) and explain before my yes that xcode-select -s changes it for the whole Mac.
 
 In that message, ask me to plug in and unlock my iPhone, remember my Auto-Lock setting, choose Never during warm-up and give my profile's account name.
 
-Get one yes. Ask again for unplanned changes.
+Get one yes. Only my clear yes to the plan counts. If I answer another question instead, ask again and wait. Ask again for unplanned changes.
 
 2. Install without the tool server:
 
@@ -80,7 +84,7 @@ Page or command unavailable? Tell me and continue with /Applications/Warmr.app/C
 - `templateId` links to a template with `runMode` "warmup". `cyclic` false.
 - Only my iPhone in `deviceUDIDs`. Same `deviceUDID` on the list linked by `accountListId`.
 - Only my named account. Run and list entries match my app (`platform`).
-- Facebook: `commentRate` 0. If higher, offer a separate run with a new watch-only template.
+- `commentRate` 0 on Facebook only. `repostRate` 0 on every app. If either check fails, leave the original alone and offer a separate run with a new watch-only template.
 
 Otherwise stop, say which check failed and offer a separate warm-up run (separate list for list problems). Never change, move, relink or delete originals to fit.
 
