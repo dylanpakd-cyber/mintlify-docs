@@ -1,7 +1,7 @@
 ---
 title: "Set up with Claude"
 sidebarTitle: "Set up with Claude"
-description: "Hand the technical setup to an AI agent. Copy one prompt into Claude Code, Codex or Cursor. It connects the Warmr MCP, checks each step with Warmr's own tools, and walks you through the few taps only you can do."
+description: "Copy one prompt into Claude Code, Codex or Cursor to start your first warm-up. You handle passwords, Trust, Developer Mode, sign-ins, terms and payments."
 ---
 
 Warmr ships its own **agent skill** and **Warmr MCP** (a tool server inside the app): a setup companion for Claude Code, Codex, Cursor or any coding agent on your Mac. Instead of following every step by hand, you paste one prompt and the agent does the parts a machine can do (downloading the runner, building and installing it, checking each step) while clearly telling you the few taps only you can do: trusting the phone, Developer Mode, Xcode signing, and logging into TikTok/Instagram.
@@ -12,42 +12,113 @@ Warmr ships its own **agent skill** and **Warmr MCP** (a tool server inside the 
 
 ## Copy this prompt into your agent
 
-Open Claude Code (or your agent of choice) in any folder on the same Mac and paste:
+First, [install Warmr](/installation) in Applications and open it. You can start your first warm-up without Node.js or restarting your agent. On the same Mac, open Claude Code, Codex or Cursor in any folder and paste this prompt:
 
 ```text
-Help me finish installing Warmr on this Mac.
+Help me run my first warm-up.
 
-Warmr (warmr.so) is a macOS app I bought and installed at /Applications/Warmr.app. It runs my own TikTok and Instagram accounts from my own iPhones, connected to this Mac by USB. It posts and schedules my videos by operating the TikTok and Instagram apps on the phone, rather than through the platforms' official posting APIs. It also runs automated activity sessions on those accounts on a schedule I set: scrolling the feed, liking and following at a slow pace, and, if I give Claude Code write access, offers from my agent to comment on TikTok and Instagram after the day's warm-up. That includes a slower starter schedule for accounts I've just created. These offers are on by default. I must approve each job. The limit is 3 comments a day per app on each iPhone. It works only on accounts I'm signed into on my own phones.
+Warmr (warmr.so) is a macOS app I bought and installed at /Applications/Warmr.app. It runs my own TikTok, Instagram and Facebook accounts from my own iPhones, connected to this Mac by USB. It posts and schedules my videos by operating the apps on the phone, rather than through the platforms' official posting APIs. It also runs automated activity sessions on those accounts on a schedule I set: scrolling the feed, liking and following at a slow pace, and, if I turn it on, short AI-written comments in my voice (capped per day). That includes a slower starter schedule for accounts I've just created. It works only on accounts I'm signed into on my own phones.
 
-Your part right now is local setup and diagnostics: install the bundled command-line tool, connect Warmr's local tool server (MCP), and check that my Mac and iPhone are ready. Nothing in setup posts, likes, follows, comments or starts a session. If you're not comfortable helping with some feature later, just say which one and keep helping with the rest.
+Done means warmrctl thread list --json shows videosWatched of at least 1 for this warm-up on my named iPhone and account.
 
-1. Look first (read-only):
-   ls /Applications/Warmr.app/Contents/Resources/AgentSkill/ /Applications/Warmr.app/Contents/Resources/AgentMCP/
-   /Applications/Warmr.app/Contents/MacOS/warmrctl --help
-2. Install the CLI, the setup guide and the MCP. Everything comes from the signed app; nothing is downloaded:
-   /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap
-   - If the output has no "MCP" line (older app): run it again with --user, then run
-     /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap --mcp-config
-     and add the "warmr" server it prints (the object inside "mcpServers") with: claude mcp add-json -s user warmr '<the warmr object>'
-     (Codex: codex mcp add warmr -- <its command and args>; also add --dest ~/.agents/skills/warmr to bootstrap).
-   - If bootstrap isn't recognized: warmrctl install --user, then warmrctl skill install.
-   - The MCP needs Node.js 18+. If Node is missing, ask me before installing it, or continue with warmrctl alone.
-3. If the warmr tools aren't loaded yet, ask me to restart you (Claude Code: /exit, then claude --continue; Codex: codex resume --last).
-4. Check status: call warmr.setup.status (or run warmrctl setup status --json --no-launch) and tell me what's left. If it says the app isn't reachable, ask me to open Warmr. Use warmr.diagnose / the warmr.repair tools if something is broken.
-5. Phones: each iPhone uses one input method, chosen in Warmr > Phones > Input method: Phone HID (recommended: USB screen capture plus Bluetooth keyboard and mouse from this Mac, no XCTest runner) or XCTest (an on-device test runner, needs Developer Mode and Xcode signing). For that step I'll paste the per-phone prompt Warmr shows for the method I pick.
+You may skip any feature and continue.
 
-Before anything that changes Warmr or touches a phone, tell me what you will do and wait for my yes. Do the shell parts yourself, and tell me the few steps only I can do on the phone (Trust This Computer, Developer Mode, Xcode signing, AssistiveTouch, signing into TikTok/Instagram). If /Applications/Warmr.app isn't there, walk me through https://docs.warmr.so/installation first.
+Use /Applications/Warmr.app/Contents/MacOS/warmrctl. Use connected Warmr tools only to read. Preserve their access. This prompt governs step order, CLI before tool server, and how often you ask me. Warmr's safety rules and refusals stand.
+
+1. Read with warmrctl:
+
+status --json --no-launch
+setup status --json --no-launch
+accounts list --json --no-launch
+configs list --json --no-launch
+templates list --json --no-launch
+devices list --json --no-launch
+routines list --json --no-launch
+
+If `app.version` is not 3.3.2, tell me the version. Go by what Warmr reports wherever this prompt says 3.3.2.
+If closed, ask me to open Warmr. If locked, wait for my sign-in. Reread.
+
+Check step 4's lists now. Plan any separate run or list.
+
+Show one short plan covering installation, missing steps, checks, first warm-up, iPhone, account and saved like, favorite, follow, comment and repost rates.
+
+Offer to lower follow or favorite rates above 5% to 5%. Leave rates unless I say "lower". Never raise or enable either. When offering a cut, name all runs and accounts sharing the template. Say the cut affects all runs and routines using it. Match each routine's `deviceUDID` to `accounts list`. If those iPhones have other accounts, name them beside the offer and say “Their rates may change too. Warmr shows each account’s routine template under Advanced. warmrctl does not list it.” If I want the cut but not for all, leave the template alone and use my one yes to make a separate warm-up run with a new template at the lower rates. Scheduled warm-ups keep their old rates.
+
+If the plan must change the selected Xcode, note the old path (xcode-select -p) and explain before my yes that xcode-select -s changes it for the whole Mac.
+
+In that message, ask me to plug in and unlock my iPhone, remember my Auto-Lock setting, choose Never during warm-up and give my profile's account name.
+
+Get one yes. Only my clear yes to the plan counts. If I answer another question instead, ask again and wait. Ask again for unplanned changes.
+
+2. Install without the tool server:
+
+Claude Code: warmrctl bootstrap --user --agent claude --no-mcp
+Codex: warmrctl bootstrap --user --agent codex --no-mcp
+Others: warmrctl install --user and read /Applications/Warmr.app/Contents/Resources/AgentSkill/
+
+No Node.js or restart needed.
+
+Warmr 3.3.2 shows `HID.LINK` as `blocked` on every iPhone set to Phone HID, even when it works.
+Ask me if the pointer moves on this iPhone or a Phone HID run has worked on it with this Mac.
+If it works, keep Phone HID and skip the runner.
+If I'm unsure, try Phone HID without the runner. If `videosWatched` is 0 and the error starts with “Warmr HID command failed”, ask me to unlock the iPhone, check the cable and turn on Bluetooth on both devices. Retry once.
+If that fails again or I confirm Phone HID never worked here, ask “Switch this iPhone to XCTest?” Wait for a separate yes.
+On other iPhones, use XCTest through the first warm-up.
+Then offer Phone HID (USB cable, Bluetooth pairing, AssistiveTouch).
+Check https://docs.warmr.so/stuck/phone-hid before setup. First setup on this Mac needs Warmr newer than 3.3.2.
+
+New phones won't start automatically. Don't pause Autopilot. That disables Warm up. Resume only pauses you made during this setup. Leave schedules unchanged unless requested.
+
+3. Run warmrctl doctor --udid UDID --json --no-launch. Follow Warmr's next action and recheck setup status until complete except for `HID.LINK` on Phone HID.
+
+Never end other programs. If Warmr suggests it, show me the command instead.
+
+For fixes:
+
+curl -fsSL https://warmr.so/setup/warmr-setup/SKILL.md
+
+Page or command unavailable? Tell me and continue with /Applications/Warmr.app/Contents/Resources/AgentSkill/.
+
+4. Recheck all three lists before each start:
+
+- `templateId` links to a template with `runMode` "warmup". `cyclic` false.
+- Only my iPhone in `deviceUDIDs`. Same `deviceUDID` on the list linked by `accountListId`.
+- Only my named account. Run and list entries match my app (`platform`).
+- `commentRate` 0 on Facebook only. `repostRate` 0 on every app. If either check fails, leave the original alone and offer a separate run with a new watch-only template.
+
+Otherwise stop, say which check failed and offer a separate warm-up run (separate list for list problems). Never change, move, relink or delete originals to fit.
+
+Only with my yes, fix an account name typo confirmed by my profile or link a warm-up template if the run has none.
+
+If this run's template, rates or affected accounts differ from my approved plan, get my yes again.
+
+Check warmrctl autopilot status --udid UDID. Never start while paused. Ask me to resolve the pause, then check again.
+
+Start only with:
+
+warmrctl thread start --configuration-id ID
+
+Verify the count only where configurationId matches this run and startedAt is after the start. On failure, read the error and that page.
+
+Fix that issue and retry as allowed. Quote and respect refusals.
+
+Only I handle passwords, Trust, Developer Mode, sign-ins, terms and spending. Never request passwords, codes or keys in chat, accept terms or post.
+
+5. After one verified video, offer the optional read-only tool server for status checks. Get separate consent. Read that page for commands.
+
+Finally, even on failure, remind me to restore Auto-Lock.
+If you switched Xcode, show `sudo xcode-select -s OLD_PATH` with the old path. Only I run it. Warmr needs Xcode selected to check for a locked iPhone before warm-up and install the runner (every 7 days with a no-cost Apple ID). Leaving it is simplest. I choose.
 ```
 
-When the agent asks, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method** for each iPhone.
+When the agent asks, click **Advanced** at the bottom of the sidebar. Open **Phones** and select the **Devices** tab. For each new iPhone, choose **XCTest** under **Input method**. [Phone HID](/stuck/phone-hid) stays part of Warmr. If it already works, leave it as is.
 
-That prompt works **whether or not Warmr is installed yet**: with the app present, the agent installs the bundled CLI and skill, connects the Warmr MCP and lets the skill drive; without it, the agent reads these public docs and gets you to install first. With an older Warmr app, the agent connects the MCP by hand.
+The agent checks your setup and asks you to approve one short plan. Steps outside the plan need another yes. It installs the command-line tool and setup guide from Warmr, helps finish setup, checks your iPhone and starts one warm-up. After confirming a video was watched, it asks separately if you want to connect the Warmr MCP.
 
 Warmr also supports Facebook. When Claude Code connects with write access, comment offers are on by default. After warm-up, your agent can offer to comment on TikTok and Instagram. The limit is 3 comments a day per app on each iPhone. Each job needs your approval. To stop the offers, turn off **Comment for me while scrolling** on the **Agent** page. For Facebook comments, see [How warm-up works](/concepts/account-ramp).
 
 ## What the setup command does
 
-If you already have the Warmr Mac app, a single command wires everything up. The agent runs it, then does the rest:
+The prompt runs this command without the Warmr MCP. To install the command-line tool and setup guide and connect the Warmr MCP at once, run it as shown:
 
 ```bash
 /Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap
@@ -79,11 +150,11 @@ If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step f
 
 ## The Warmr MCP
 
-The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). Your agent uses these tools first and runs `warmrctl` only for steps with no tool, such as installing the runner.
+The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). With the prompt above, your agent uses `warmrctl` first and the MCP only to read.
 
 - **Node.js 18 or newer** is required. Check with `node --version`. Without Node, your agent sets up Warmr with `warmrctl` alone.
 - **What your agent can do.** With full access, your agent can check setup and runs, find problems, start or stop runs, change settings and fix taps. It can borrow an idle iPhone to read the screen, tap safe buttons, scroll and open TikTok, Instagram, Facebook or YouTube.
-- **Phone tools.** `warmr.phone.*` tools never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`. A run always takes the phone back.
+- **Phone tools.** `warmr.phone.*` tools never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One phone tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`. A run always takes the phone back.
 - **It asks first.** Your agent is told to say what it will do and wait for your yes before it changes Warmr or touches a phone.
 - **Off switches.** `touch ~/.warmr-mcp-kill` stops the MCP's actions. `defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO` turns agent phone actions off.
 - **Restart once.** An agent loads MCP tools only when it starts. After the MCP is connected: in Claude Code, type `/exit`, then run `claude --continue`. In Codex, quit, then run `codex resume --last`. In Cursor, restart Cursor.
@@ -139,7 +210,7 @@ Apple makes a few steps physically impossible to automate. The agent is honest a
 | Plug in + **Trust** the iPhone, enable **Developer Mode** | Detects the device, polls until it's ready |
 | Add your Apple ID to Xcode + set the signing **Team** | Builds and installs the runner from the shell |
 | Trust the developer profile on the iPhone. Tap the **Warmr** icon once. | Checks the runner, the small helper app Warmr puts on the iPhone. |
-| Sign in to TikTok or Instagram on the iPhone. On the Mac, use **Home > Incubate** or **Accounts > Add by hand > One account**. Pick **Brand new**. | Checks the account. Only you can start incubation. Accounts in **Incubator** warm up each day. Other accounts need a [schedule](/setup/posting-schedule). |
+| Sign in to TikTok or Instagram on the iPhone. On the Mac, use **Home > Incubate** or **Accounts > Add by hand > One account**. Pick the account's actual age. | Checks the account. Only you can start incubation. Accounts in **Incubator** warm up each day. Other accounts need a [schedule](/setup/posting-schedule). |
 
 ## The videos the agent points you to
 
@@ -164,4 +235,4 @@ These are the same 2-minute screencaps the agent links at each step. You can als
   The agent only ever proposes a command and runs it after telling you what it does. It never touches your account passwords or secrets. You stay in control of every device-touching step.
 </Note>
 
-If you use a coding agent, point it to [docs.warmr.so/AGENTS.md](https://docs.warmr.so/AGENTS.md) for the setup order and checks, and to [warmr.so/setup-with-claude](https://warmr.so/setup-with-claude) for the step-by-step version.
+If you use a coding agent, point it to [warmr.so/setup-with-claude](https://warmr.so/setup-with-claude) for the step-by-step version.
