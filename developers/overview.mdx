@@ -1,15 +1,15 @@
 ---
 title: Developer overview
-description: "The Warmr Cloud API: bring-your-own-device enqueueing over a REST surface, with a server-side airlock that keeps API sessions off your devices. Included on Pro and Ultimate."
+description: "The Warmr Cloud API: bring-your-own-device enqueueing over a REST surface, with a server-side airlock that keeps API sessions off your devices. Included on Pro and Studio."
 ---
 
 # Developer overview
 
-Status: Current (Pro and Ultimate).
+Status: Current (Pro and Studio).
 
 The **Warmr Cloud API** (`/v1`) is the developer surface for Warmr. It lets you **enqueue** automation work and **read** org-scoped state programmatically. It comes with a machine-readable OpenAPI spec. A TypeScript SDK ([`@warmr/sdk`](/developers/sdk-quickstart)) is planned but not on npm yet.
 
-The API key for whitelisting is included on **Pro** and **Ultimate**. Ultimate includes everything in Pro, so Ultimate includes the key. Solo includes MCP, so an agent can talk to Warmr, and Solo has no API key.
+The API key for whitelisting is included on **Pro** and **Studio**. Studio includes everything in Pro, so Studio includes the key. Solo includes MCP, so an agent can talk to Warmr, and Solo has no API key.
 
 <Note>
 The public base URL is **deployment-specific**. Everywhere you see `https://app.warmr.so`, substitute your Warmr deployment's own origin. It is used here only as a placeholder.
