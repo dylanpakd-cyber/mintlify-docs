@@ -5,7 +5,7 @@ description: "Find out why a setup row still has an empty circle. Check your acc
 keywords: ["Your turn", "Autopilot setup", "Finish setup", "Setup checklist", "Check phone input", "Install the runner on your iPhone", "Connect an iPhone", "Activate your license", "Connect to Warmr cloud", "Skip setup", "accounts saved but setup stuck", "missing green tick", "Phone HID setup stuck", "setup opens every time"]
 ---
 
-Warmr counts plain usernames on a plugged-in iPhone with a ready runner. The runner is the small helper app Warmr puts on your iPhone.
+Warmr counts plain usernames on a plugged-in iPhone. With **XCTest**, your iPhone needs a ready runner. The runner is the small helper app Warmr puts on your iPhone. With **Phone HID** in Warmr 3.3.3 or later, finish setup first. You need no runner.
 
 ## **Add your accounts** and **Autopilot setup** are the only open rows
 
@@ -26,11 +26,11 @@ Plug the iPhone into your Mac and unlock it. Tap **Trust** on the iPhone if aske
 
 ## You see **Check phone input**
 
-**Check phone input** gets its tick when all six rows on the **Phone HID** card show **Done**. That needs Warmr 3.3.3 or later. In 3.3.2, **Check phone input**, **Add your accounts** and **Autopilot setup** stay open.
+**Check phone input** gets its tick when all six rows under your iPhone in the **Input method** card show **Done**. That needs Warmr 3.3.3 or later. In 3.3.2, **Check phone input**, **Add your accounts** and **Autopilot setup** stay open.
 
-1. Open **Advanced > Phones > Devices**. Under **Input method**, finish each row marked **Needs attention**. See [Phone HID](/stuck/phone-hid).
+1. Open **Advanced > Phones > Devices**. Under **Input method**, finish each row that does not say **Done**. A row may say **Needs attention**, **Waiting** or **Unknown**. See [Phone HID](/stuck/phone-hid).
 2. In **Accounts**, check that each account shows the right iPhone.
-3. In 3.3.2 only, you can safely leave the checklist. Click **Home**.
+3. In 3.3.2, the three rows stay open. You can leave the checklist. Click **Home**.
 
 ## **Activate your license** or **Connect to Warmr cloud** is open
 
@@ -46,7 +46,7 @@ Warmr opens here until you finish or skip setup.
 
 ## It worked when
 
-**Autopilot setup** gets its tick by itself once every row above it has one. Then **Finish setup** appears. Only in 3.3.2 can you leave the three **Phone HID** rows open.
+**Autopilot setup** gets its tick by itself once every row above it has one. Then **Finish setup** appears. In 3.3.2, these three rows stay open with **Phone HID**. In 3.3.3 or later, an open row means **Phone HID** still needs something.
 
 ## Still stuck
 

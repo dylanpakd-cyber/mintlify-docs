@@ -5,24 +5,24 @@ description: "Set up Phone HID in Warmr 3.3.3 or later. Fix Bluetooth pairing, a
 keywords: ["Phone HID (Recommended)", "Needs attention", "Pairing not working?", "Show this Mac", "Allow for runs", "Allow Camera", "Allow Bluetooth", "Start helper", "Restart helper", "AssistiveTouch is off", "unsupported in Warmr HID", "Check phone input", "~/.local/bin/warmr-hid setup", "Your turn", "Warmr HID command failed", "phone input stuck", "HID setup window missing", "switch to XCTest", "Phone HID on Intel Mac", "pair iPhone with Mac"]
 ---
 
-**Phone HID** lets your Mac control your iPhone over USB and Bluetooth. Check **Warmr > About Warmr** for version 3.3.3 or later.
+**Phone HID** lets your Mac control your iPhone over USB and Bluetooth. Check for 3.3.3 or later at the bottom of Warmr’s sidebar.
 
 ## Use **XCTest** on Intel Macs or macOS 13
 
-On an Intel Mac, pick **XCTest**. On macOS 13, update to macOS 14 or later first, or pick **XCTest**. **Phone HID** needs Apple silicon (M1 or later) and macOS 14 or later.
+**Phone HID** needs Apple silicon (M1 or later). On macOS 13, update to macOS 14 or later first. **XCTest** works on 13 only with the runner already on your iPhone. Intel Mac? Pick **XCTest**. See [the end of this page](#use-xctest-instead) for **XCTest** steps.
 
 ## Set up **Phone HID**
 
 Connect your iPhone to your Mac with a USB data cable, unlock it and tap **Trust**. Skip the steps whose row already says **Done**.
 
-1. On your Mac, open **Advanced > Phones > Devices** from the bottom left.
-2. Under **Input method**, pick **Phone HID (Recommended)** beside your iPhone. Follow the buttons from top to bottom.
+1. Click **Advanced** (bottom left), then **Phones**, then the **Devices** tab.
+2. Pick **Phone HID (Recommended)** beside your iPhone. Six rows open below it in **Input method**. Follow each row. Some show only text. **Pairing** may say **Unknown** until you finish the rows above it.
 3. Click **Start helper** or **Restart helper** if shown.
 4. Click **Allow Camera** and allow access for **Warmr HID**. Warmr reads your iPhone screen over USB without using your Mac’s camera.
 5. Click **Allow Bluetooth** and allow access for **Warmr HID**.
 6. Click **Show this Mac**. Keep the card open.
 7. On your iPhone, open **Settings > Bluetooth**. Keep it open.
-8. Tap your Mac under **Other Devices** within 5 minutes.
+8. Tap your Mac under **Other Devices**. Missing? Turn Bluetooth off and on again on your iPhone. After 5 minutes, click **Show this Mac** again.
 9. Tap **Pair**.
 10. On your Mac, click **Allow for runs**. Warmr turns **AssistiveTouch** on for each run and off afterward. Or turn on **Settings > Accessibility > Touch > AssistiveTouch** on your iPhone yourself and leave it on.
 
@@ -32,7 +32,7 @@ Connect your iPhone to your Mac with a USB data cable, unlock it and tap **Trust
 
 ## It worked when
 
-The last line of the card shows your iPhone’s name followed by **is ready for a Phone HID run.** **AssistiveTouch** can stay off until the run.
+Six rows say **Done**. The last line is green with your iPhone’s name, then **is ready for a Phone HID run.** Clicked **Allow for runs**? **AssistiveTouch** can stay off until a run starts. In use? Wait for the run to end. **Warmr can’t tell yet** means it’s not ready.
 
 <Frame>
   <img src="/images/stuck/phone-hid-ready.png" alt="All six rows on the Phone HID card show Done." />
@@ -42,34 +42,35 @@ While your Mac is connected, your iPhone hides its on-screen keyboard. Unplug th
 
 ## Pairing not working?
 
-Both devices have to forget each other before you pair again.
+Finish the rows above **Pairing**. Then both devices must forget each other.
 
-1. On the card, click **Pairing not working?** if you see it. The **Open Mac Bluetooth settings** link then appears.
+1. Click **Pairing not working?** if shown.
 2. On your iPhone, check that Bluetooth is on in **Settings > Bluetooth**.
 3. If your Mac is listed under **My Devices**, tap **(i)** beside it, then **Forget This Device**.
 4. On your Mac, click **Open Mac Bluetooth settings**. If your iPhone is listed, click **(i)** beside it, then **Forget This Device**.
-5. Click **Show this Mac** on the card and pair again.
+5. Seconds after your Mac forgets your iPhone, **Show this Mac** returns. Click it and pair again.
 6. If your Mac does not show up on your iPhone, turn Bluetooth off and back on on your iPhone. Keep that page open.
 
 ## If you denied access
 
-On your Mac, click **Open Camera settings** or **Open Bluetooth settings**. Turn on **Warmr HID**.
+On your Mac, click **Open Camera settings** or **Open Bluetooth settings**. Turn on **Warmr HID**. If it’s missing, install the latest Warmr version.
 
 ## Before your first run
 
 1. On your iPhone, turn off **Auto-Correction** in **Settings > General > Keyboard > Hardware Keyboard** after pairing.
 2. Turn off **Settings > StandBy**.
 3. Turn off **Bringing Devices Together** in **Settings > General > AirDrop**.
+4. Set **Settings > Display & Brightness > Appearance** to **Light**. See [Prepare each iPhone](/setup/iphone-settings).
 
-With **Phone HID**, warm-ups need no more than this. Posting also needs **Developer Mode** on your iPhone and the [current posting helper](/setup/install-runner).
+With **Phone HID**, warm-ups need no runner or **Developer Mode**. Posting needs **Developer Mode** and the [current posting helper](/setup/install-runner).
 
 ## Still stuck
 
-If your iPhone is missing, install Xcode from the App Store and open it once. If two connected iPhones have the same name, Warmr can't tell them apart. Give them different names in **Settings > General > About > Name**. For help, email a picture of the card to support@warmr.so.
+If your iPhone is missing, install Xcode from the App Store and open it once. If two iPhones share a name, unplug both. A connected iPhone hides its keyboard. Rename one in **Settings > General > About > Name**. Reconnect both. For help, email a picture of the card to hi@warmr.so.
 
-## Use **XCTest** in Warmr 3.3.2
+## Use XCTest instead
 
-Warmr 3.3.2 cannot finish **Phone HID** setup on a new Mac, so update to 3.3.3 or later or use **XCTest**.
+Use **XCTest** on Intel Macs or in Warmr 3.3.2, which can’t finish **Phone HID** setup on a new Mac.
 
 XCTest uses the runner, the small helper app Warmr puts on your iPhone.
 
@@ -80,7 +81,7 @@ XCTest uses the runner, the small helper app Warmr puts on your iPhone.
 5. If you see **No Warmr App (iOS)**, scroll down to **XCTest setup**.
 6. Open **Sign via Xcode Manually (Free Apple ID)** or **App Store Connect API (Paid Apple Developer Account)** to install the runner.
 
-### Check phone input never gets a tick
+### **Check phone input** never gets a tick in Warmr 3.3.2
 
 With Phone HID selected, **Check phone input** stays open. The checklist itself does not stop warm-ups.
 
