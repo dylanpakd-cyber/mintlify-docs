@@ -20,7 +20,7 @@ The public base URL is **deployment-specific**. Everywhere you see `https://app.
 Warmr is **bring-your-own-device**. The cloud enqueues; your own hardware executes.
 
 - **An API key enqueues and reads.** A `/v1` call adds a row to the work queue and reads org-scoped data: runs, schedules, accounts, uploads, usage, devices, and (with opt-in scopes) webhooks and keys. That is the whole surface.
-- **Your own connected iPhones execute the work.** The Warmr macOS app and its on-device runner drain the queue and perform the taps. Devices are never provisioned from the cloud.
+- **Your own connected iPhones execute the work.** The Warmr Mac app and the iPhone helper on each phone run the queue and perform the taps. Devices are never provisioned from the cloud.
 - **A server-side airlock keeps an API session off the devices.** The session minted from your API key is marked as an API client. A server-side rail (the "airlock") rejects that marker from the device-claim path. So an API session can create, list, cancel, and retry runs and read state, but it can **never** claim a device or release a run a device is already executing. Acting on a run a device already owns returns `403 forbidden` or `409 conflict`.
 
 ## Org isolation

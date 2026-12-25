@@ -8,9 +8,9 @@ These are the questions people ask while deciding whether Warmr is right for the
 
 <AccordionGroup>
   <Accordion title="How does Warmr keep my own accounts healthy?">
-    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no API calls, no emulators, and no headless browsers. It reads the screen from real screenshots (computer vision) rather than injecting into the app, and it wraps every post in genuine warm-up activity so posting happens inside a real, active session rather than cold.
+    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no API calls, no emulators, and no headless browsers. It reads the screen from real screenshots (computer vision) rather than injecting into the app, and it runs a short warm-up around each post, so the account isn't opened only to publish.
 
-    The honest part: no tool can guarantee reach or follower outcomes, and anyone who promises that is not being straight with you. Warmr controls execution on the device: it performs the actions you schedule, at the pace you set, and logs each one. You control your content, your posting cadence, and your network setup. See [How warm-up works](/concepts/account-ramp).
+    Warm-up is the floor, not a promise. No tool can guarantee views, reach or followers, and anyone who promises that is not being straight with you. Warmr controls execution on the device: it performs the actions you schedule, at the pace you set, and logs each one. You control your content, your posting cadence, and your network setup. See [How warm-up works](/concepts/account-ramp).
   </Accordion>
 
   <Accordion title="How is Warmr different from rented phones, GeeLark, or Android cloud phones?">
@@ -26,7 +26,7 @@ These are the questions people ask while deciding whether Warmr is right for the
     Warmr is software for iPhones you already own. You keep the phones and the accounts. Plans:
 
     - **Solo**: $50/mo, 7-day trial. 1 iPhone, 300 posts a month, up to 8 accounts per platform, MCP. No API key.
-    - **Pro**: $150/mo, 7-day trial. Unlimited iPhones, accounts and posts, MCP, Phone HID (Bluetooth HID), and an API key for whitelisting. The usual starting plan.
+    - **Pro**: $150/mo, 7-day trial. Unlimited iPhones, accounts and posts, MCP, Phone HID (Bluetooth HID), and an API key for whitelisting. The usual starting plan. New Macs use XCTest for now, not Phone HID.
     - **Ultimate**: $999/mo, no trial, 2 spots left. Everything in Pro, including Phone HID (Bluetooth HID). You also get the Ultimate community (AI UGC and AI workflow skill files) and coaching.
 
     Compare that to rented phone services at $2,000+/mo. See [Plans](/billing/plans).
@@ -53,7 +53,7 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="What does warm-up actually do? Does it comment?">
-    Warm-up performs the actions you schedule: scrolling and watching, liking some of what it sees, following a few relevant accounts, and running niche keyword searches. It does **not** comment, because commenting reliably would require an unofficial API, which we do not use. New accounts watch videos through rather than skipping, and activity can run daily and around each post, so an account that posts every day also has activity every day rather than being dormant in between. See [How warm-up works](/concepts/account-ramp).
+    Warm-up performs the actions you schedule: scrolling and watching, liking some of what it sees, following a few relevant accounts, and running niche keyword searches. The warm-up itself does **not** comment. If you connect Claude Code, your agent can write up to 3 short comments a day per app on TikTok and Instagram, after a warm-up. This switch starts on. To stop it, open **Agent** in Warmr and turn off **Comment for me while scrolling**. New accounts watch videos through rather than skipping, and activity can run daily and around each post, so an account that posts every day also has activity every day rather than being dormant in between. See [How warm-up works](/concepts/account-ramp).
   </Accordion>
 
   <Accordion title="Does Warmr create or choose my content?">
@@ -65,10 +65,10 @@ These are the questions people ask while deciding whether Warmr is right for the
 
     Solo includes MCP, so an AI agent can talk to Warmr. Solo has no API key.
 
-    For setup, Warmr.app ships the Warmr MCP (typed tools your agent uses first) and `warmrctl`, the local command-line tool that controls the running Warmr app over a local socket. See [Set up with Claude](/set-up-with-claude). Cloud Drop is still how you queue a clip from a browser. See [Cloud Drop](/concepts/cloud-drop).
+    For setup, Warmr.app ships the Warmr MCP (typed tools your agent uses first) and `warmrctl`, the local command-line tool that controls the running Warmr app over a local socket. See [Set up with your agent](/set-up-with-claude). Cloud Drop is still how you queue a clip from a browser. See [Cloud Drop](/concepts/cloud-drop).
   </Accordion>
 
   <Accordion title="How do I get help and onboarding?">
-    A few options: email [hi@warmr.so](mailto:hi@warmr.so), join the Discord, or book a setup call (proxy setup specifically is walked through live). To self-serve, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or paste one prompt into Claude and let it install the runner and drive setup ([Set up with Claude](/set-up-with-claude)). Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
+    A few options: email [hi@warmr.so](mailto:hi@warmr.so), join the Discord, or book a setup call (proxy setup specifically is walked through live). To self-serve, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or [set up with your agent](/set-up-with-claude): paste one prompt and it installs the iPhone helper and walks you through the rest. Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
   </Accordion>
 </AccordionGroup>

@@ -1,10 +1,10 @@
 ---
 title: "Prepare each iPhone"
 sidebarTitle: "Prepare iPhones"
-description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before installing the runner to avoid failed sessions."
+description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before installing the iPhone helper to avoid failed sessions."
 ---
 
-Install the full Xcode app in **Applications** on your Mac. Open it once. Then follow these steps on each iPhone before you install the runner. The runner is the small helper app that Warmr puts on the iPhone.
+Install the full Xcode app in **Applications** on your Mac. Open it once. Then follow these steps on each iPhone before you install the iPhone helper. The iPhone helper is the small app that Warmr puts on the iPhone.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -28,7 +28,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Turn on Developer Mode">
     On the iPhone, open **Settings > Privacy & Security > Developer Mode**. Turn it on. Confirm the restart. After the restart, unlock the iPhone and confirm **Developer Mode** again.
 
-    The iPhone needs **Developer Mode** to run the helper app.
+    The iPhone needs **Developer Mode** to run the iPhone helper.
 
     <Note>
       **Developer Mode** appears after you connect the iPhone to a Mac with Xcode. If it's still missing, see [Developer Mode](/stuck/developer-mode).
@@ -52,7 +52,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Appearance = Light (required)">
     **Settings > Display & Brightness > Appearance > Light.**
 
-    **Why:** on Dark appearance some app screens render in near-black, and Warmr can't reliably find on-screen targets. Uploads stall. **Automatic** is just as bad because it flips to Dark at night and breaks scheduled sessions. Use **Light**.
+    **Why:** on Dark appearance some app screens render in near-black, and Warmr can't reliably find on-screen targets. Uploads stall. **Automatic** is just as bad because it flips to Dark at night and breaks the warm-ups that run then. Use **Light**.
   </Step>
   <Step title="Disable iCloud Photos">
     **Settings > Photos > iCloud Photos > Off.**
@@ -80,7 +80,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
 
 ## Per-iPhone checklist
 
-Check these in order before you install the runner:
+Check these in order before you install the iPhone helper:
 
 - [ ] Installed Xcode in **Applications** on the Mac and opened it once
 - [ ] Plugged in the iPhone and trusted the Mac
@@ -98,4 +98,4 @@ Check these in order before you install the runner:
   Setting up several iPhones? Run the whole checklist on one device first and confirm a warm-up works end to end before repeating it on your other iPhones. It's faster to catch a missed setting once than ten times.
 </Tip>
 
-Settings done? Next, [install the runner](/setup/install-runner) on each iPhone.
+Settings done? Next, [install the iPhone helper](/setup/install-runner) on each iPhone.

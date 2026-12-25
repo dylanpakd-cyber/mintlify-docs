@@ -1,21 +1,21 @@
 ---
 title: "Use ⌘U, not ▶ Run"
-sidebarTitle: "Finish the runner install"
-description: "Only half the runner is on your iPhone. Open the project from Warmr and use Product > Test in Xcode, or try Sign & Install again."
-keywords: ["Runner not installed", "Use ⌘U to finish installing the runner", "Warmr Runner is half-installed.", "Xcode Run button", "Command U", "runner half installed", "orange box under phone", "older Xcode project", "Xcode testing never stops"]
+sidebarTitle: "Finish iPhone setup"
+description: "Only half the iPhone helper is on your iPhone. Open the project from Warmr and use Product > Test in Xcode, or try Sign & Install again."
+keywords: ["Runner not installed", "Use ⌘U to finish installing the runner", "Warmr Runner is half-installed.", "Xcode Run button", "Command U", "iPhone helper half installed", "Finish iPhone setup", "orange box under phone", "older Xcode project", "Xcode testing never stops"]
 ---
 
-The runner is the small helper app Warmr puts on your iPhone. It has two parts. Only the first part installed.
+The iPhone helper is the small app Warmr puts on your iPhone. It has two parts. Only the first part installed.
 
 ## You used Xcode
 
-1. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones > Sign via Xcode Manually (Free Apple ID) > Open in Xcode**.
-2. If Warmr says the project is an older version, delete the old **WarmrRunner-Xcode** folder in **Downloads**. Click **Download Fresh Xcode Project**. Unzip it and click **Open in Xcode** again.
-3. Under **Signing & Capabilities**, check that **WarmrRunner** and **WarmrRunnerUITests** both have your **Team**. A fresh project has none.
-4. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+1. In Warmr, open **Phones > Sign via Xcode Manually (Free Apple ID) > Open in Xcode** in the sidebar ([can't see it?](/installation#find-a-page-in-the-sidebar)).
+2. If Warmr says the project is an older version, delete the old `WarmrRunner-Xcode` folder in **Downloads**. Click **Download Fresh Xcode Project**. Unzip it and click **Open in Xcode** again.
+3. Under **Signing & Capabilities**, check that `WarmrRunner` and `WarmrRunnerUITests` both have your **Team**. A fresh project has none.
+4. At the top of Xcode, choose `WarmrRunnerTests` and your iPhone.
 5. Unlock your iPhone.
 6. In Xcode, click **Product > Test** (Command + U). **▶ Run** installs only the first part.
-7. When Xcode says **Testing**, the runner is installed. Click **Stop**. The test never ends by itself.
+7. When Xcode says **Testing**, the iPhone helper is installed. Click **Stop**. The test never ends by itself.
 8. On your iPhone, tap your Apple ID under **Settings > General > VPN & Device Management**, then tap **Trust**.
 9. In Warmr on your Mac, check your iPhone under **Phones**.
 
@@ -24,7 +24,7 @@ The runner is the small helper app Warmr puts on your iPhone. It has two parts. 
 The second part can fail even if you never opened Xcode.
 
 1. Unlock your iPhone.
-2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+2. In Warmr, open **Phones** in the sidebar.
 3. Under **XCTest setup**, open **App Store Connect API (Paid Apple Developer Account)**.
 4. Click **Sign & Install** again beside your iPhone.
 5. If it fails again, see [Find the install error](/stuck/build-failed).

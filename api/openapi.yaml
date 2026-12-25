@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Warmr Cloud API
   version: "1.2"
-  summary: Enqueue and read automation work for your own iPhones (ramps + posts).
+  summary: Queue and read warm-ups and posts for your own iPhones.
   description: |
     The business-facing REST surface for Warmr. **Bring-your-own-device**: API keys
     *enqueue* work and read org-scoped state; your own connected iPhones *execute* it.
@@ -48,7 +48,7 @@ tags:
   - name: usage
     description: Org storage and run counts for a billing period.
   - name: devices
-    description: The iPhones your runner(s) have reported to the org.
+    description: The iPhones your Mac has reported to the org.
   - name: webhooks
     description: Subscribe to run.completed / run.failed events and manage deliveries. Opt-in, secret-bearing (webhooks:read / webhooks:write).
   - name: keys
@@ -179,7 +179,7 @@ paths:
         into each run's `scheduled_at` at enqueue (one clip = one run). Each item's `upload_id` is its
         idempotency key, so a replayed batch is a no-op; `enqueued` may be less than `requested` when
         some uploads were already staged. Per-account/day cap returns 413. The airlock is unchanged:
-        this only enqueues; the operator's own runner drains the queue.
+        this only enqueues; the operator's own Mac and iPhones run the queue.
       operationId: createRunBatch
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -279,7 +279,7 @@ paths:
       summary: Create a standing recurring schedule for one account.
       description: >
         Creates a standing cadence over the account's existing content. The */5 materializer turns it into
-        queued runs (video-only) spread across the active window; the operator's own runner drains them.
+        queued runs (video-only) spread across the active window; the operator's own Mac and iPhones run them.
         Requires the `schedules:write` scope. account_username/device_udid must belong to the org; the
         timezone must be a valid IANA name; the active window must be start < end.
       operationId: createSchedule
@@ -424,7 +424,7 @@ paths:
     get:
       tags: [schedules]
       summary: List the runs a schedule materialized.
-      description: Returns the runner_jobs stamped with this schedule_id. Requires the `runs:read` scope.
+      description: Returns the runs created by this schedule. Requires the `runs:read` scope.
       operationId: listScheduleRuns
       parameters:
         - name: status
@@ -539,7 +539,7 @@ paths:
   /v1/devices:
     get:
       tags: [devices]
-      summary: Devices the org's runner(s) reported.
+      summary: List the iPhones your Mac has reported.
       operationId: listDevices
       responses:
         '200':
@@ -712,7 +712,7 @@ paths:
   /v1/health:
     get:
       tags: [health]
-      summary: Single-pane org health (fleet, queue, webhooks, scheduler). Requires health:read.
+      summary: Org health in one call (iPhones, queue, webhooks and recurring schedules). Requires health:read.
       operationId: getOrgHealth
       responses:
         '200':

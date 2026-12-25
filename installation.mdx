@@ -1,12 +1,12 @@
 ---
 title: "Install the Mac app"
 sidebarTitle: "Installation"
-description: "Check the Mac and device requirements, install the Warmr Mac app, activate your license key, and prepare your Mac to control multiple iPhones."
+description: "Check what your Mac and iPhones need, install the Warmr Mac app, activate it, then set up with your agent."
 ---
 
 Warmr runs on your Mac and drives your iPhones over USB. This page covers what you need, how to install the app, and how to handle the macOS security prompt on first launch.
 
-If you see **Use ⌘U to finish installing the runner**, follow [the steps for that pop-up](/stuck/use-command-u).
+If you see a pop-up that starts with **Use ⌘U to finish installing**, follow [these steps](/stuck/use-command-u).
 
 ## Mac requirements
 
@@ -14,8 +14,8 @@ Warmr is a **Mac-only** app. There is no Windows version.
 
 - **Recommended: Apple Silicon** (M1, M2, M3, M4 or newer) on **macOS 14 or later**. This is what Warmr is built and tested on. On-device screen recognition runs on the Apple Silicon Neural Engine, which keeps sessions fast even across many iPhones at once.
 - **Older Macs may work: Intel Macs and macOS 13 (Ventura).** The app installs and runs on them, but they are less tested. Known limits:
-  - Screen recognition is built for the Apple Silicon Neural Engine, so warmups can run slower on an Intel Mac.
-  - Use macOS 14 or later to install the runner, the small helper app that Warmr puts on the iPhone. On macOS 13, **Sign & Install** stops.
+  - Screen recognition is built for the Apple Silicon Neural Engine, so warm-ups can run slower on an Intel Mac.
+  - Use macOS 14 or later to install the iPhone helper, the small app that Warmr puts on the iPhone. On macOS 13, **Sign & Install** stops.
 
 ### How many iPhones a Mac can drive
 
@@ -32,13 +32,9 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
 ### Also needed
 
-- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone and install the runner, even with a paid Apple Developer account.
-- **An Apple ID**: a free one works; a paid Apple Developer account ($99/year) makes runner installs one-button and removes weekly re-signing.
+- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone and install the iPhone helper, even with a paid Apple Developer account.
+- **An Apple ID**: a free one works; a paid Apple Developer account ($99/year) lets you install the iPhone helper with one button and skip the weekly re-signing.
 - **Physical iPhones you own**: Warmr drives real devices; emulators, cloud phones, and virtual machines are not supported. See [Connect iPhones](/setup/iphones) for supported models.
-
-<Tip>
-  Prefer to let an AI agent do the technical parts? Warmr ships an agent skill and the Warmr MCP for Claude Code, Codex and Cursor: copy one prompt and your agent connects them, installs the runner and drives setup for you, telling you the few taps only you can do. See [Set up with Claude](/set-up-with-claude).
-</Tip>
 
 ## Installing the app
 
@@ -60,9 +56,19 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
     To use a key instead, click **Use a license key**. Copy your key from your signup email or [app.warmr.so](https://app.warmr.so). Paste it into **License key**. Click **Activate**.
 
-    You stay on **Set up**. Look for **License activated. Cloud sync connected.** Continue with the checklist below or click **Set up by hand** at the bottom.
+    You stay on **Set up**. Look for **License activated. Cloud sync connected.** That's the app done. Next, set up your iPhone.
   </Step>
 </Steps>
+
+## Set up with your agent
+
+This is the shortest way to finish. Paste one prompt into Claude Code, Codex or Cursor on the same Mac. Your agent connects to Warmr, installs the iPhone helper and tells you the few steps only you can do.
+
+<Card title="Set up with your agent" icon="bot" href="/set-up-with-claude">
+  Copy the prompt and start.
+</Card>
+
+To do it by hand, keep reading.
 
 ## Connecting iPhones
 
@@ -71,22 +77,28 @@ Before you plug in an iPhone, check that Xcode is in **Applications** and you've
 1. Plug the iPhone into your Mac with a USB data cable.
 2. Unlock the iPhone.
 3. When **Trust This Computer?** appears, tap **Trust**.
-4. Find the iPhone in Warmr. The app starts in **Lite** mode.
-
-   - **Lite**: Open **Settings > Set up**. Click **Set up by hand** at the bottom. Click **Open Devices**. This button shows while the phone or runner step is open.
-   - **Advanced**: Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**.
+4. In Warmr, open **Phones** in the sidebar ([can't see it?](#find-a-page-in-the-sidebar)). Your iPhone is on the **Devices** tab.
 
 If the iPhone is missing, see [iPhone not listed](/stuck/iphone-not-listed).
 
 Repeat these steps for each additional iPhone you want to add.
 
 <Warning>
-  Connecting an iPhone is not the last step. Before it can run activity or post, each device needs its iOS settings configured and the **Warmr runner** installed. A freshly connected phone with no runner won't do anything yet.
+  Connecting an iPhone is not the last step. Before it can run activity or post, each device needs its iOS settings configured and the **iPhone helper** installed. Until then, it won't do anything.
 </Warning>
+
+## Find a page in the sidebar
+
+If you can't see **Phones**, **Clips**, **Accounts > Warm-up** or the tabs on **Home**, Warmr is showing the short sidebar. Look for the small two-part switch at the bottom of the sidebar, beside the version number.
+
+- **Click its right side** to show every page. Use this for setup, posting and settings.
+- **Click its left side** for the short sidebar. **Home** then shows the big **Warm up** button.
+
+Your accounts, phones and warm-ups stay the same on both sides.
 
 ## Next: get each iPhone ready
 
-Work through these in order for every iPhone:
+New Macs use **XCTest**, the default input method. Work through these in order for every iPhone:
 
 <Steps>
   <Step title="Connect the iPhone">
@@ -95,8 +107,8 @@ Work through these in order for every iPhone:
   <Step title="Prepare the iOS settings">
     Developer Mode on, Appearance Light, StandBy off, Auto-Lock never, and a few more. [Prepare each iPhone](/setup/iphone-settings).
   </Step>
-  <Step title="Install the Warmr runner">
-    Install it once per device so your Mac can drive it. [Install the runner](/setup/install-runner).
+  <Step title="Install the iPhone helper">
+    It lets your Mac tap and scroll on the phone. [Install the iPhone helper](/setup/install-runner).
   </Step>
 </Steps>
 

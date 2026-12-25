@@ -9,10 +9,34 @@ The step-by-step setup prompt at https://warmr.so/setup/claude-setup.md is the s
 1. Mac prerequisites
 2. iPhone prep
 3. Install the Warmr Mac app and sign in
-4. Install the Warmr runner on each phone and run its checks
-5. Account ramp
+4. Install the iPhone helper on each phone and run its checks
+5. Warm-up
 6. First test post
 7. Troubleshooting reference
+
+The path to the first warm-up:
+
+1. The user signs in, or pastes the license key into the app.
+2. The agent runs `warmrctl bootstrap`, then calls `warmr.setup.status`.
+3. The user does three Apple steps: add an Apple ID in Xcode once, plug in and unlock the iPhone, and tap **Trust**.
+4. The user changes the iPhone settings and signs in to the social app, from one list.
+5. The agent installs the iPhone helper and checks the phone. The user trusts the developer on the iPhone.
+6. The user starts the first warm-up. It works when the feed scrolls.
+
+### Input method
+
+Use **XCTest** on new Macs. It is the default. Do not set up Phone HID on a new Mac: Warmr 3.3.2 cannot finish it there. Leave Phone HID alone on a Mac where it already works.
+
+### Words
+
+| In docs and chat | In code and commands |
+|---|---|
+| iPhone helper | `runner`, `WarmrRunner`, `install-runner` |
+| Warm-up | `incubation` |
+| Keep warming | `autopilot` |
+| Your iPhones | `fleet` |
+
+Keep the names in code as they are. Say when an account is **ready to post**. Never promise views.
 
 ### Checks
 
@@ -36,6 +60,7 @@ Each row names one check and who acts.
 | Plugged in, with **Trust This Computer** tapped | User taps on the phone |
 | Developer Mode on | User, on the phone |
 | Developer Disk Image mounted | Agent |
+| Input method on **XCTest** | Agent checks with `warmr.devices.input_method`. |
 | Signing with the user's own Apple team, free or paid account. The limits of each are in Step 2.0 of the prompt. | User sets the team in Xcode. Agent checks. |
 
 #### Install (step 3)
@@ -54,16 +79,16 @@ Each row names one check and who acts.
 | iPhone visible | Agent |
 | Signing identity | Agent |
 | Developer Disk Image mounted | Agent |
-| Runner reachable | Agent |
+| iPhone helper reachable | Agent |
 | Video stream | User confirms the live screen in the app |
-| Touch | Agent checks UI Automation. The first ramp session proves the taps. |
+| Touch | Agent checks UI Automation. The first warm-up proves the taps. |
 | TikTok or Instagram installed | Agent checks. The user installs the app on the phone. |
 
 #### First post (step 6)
 
 | Check | Who acts |
 |---|---|
-| One clip, one account whose ramp finished, confirmed published exactly once | Agent, after the user names the clip and the account |
+| One clip, one account that is ready to post, confirmed published exactly once | Agent, after the user names the clip and the account |
 
 ### Agent rules
 
@@ -90,6 +115,8 @@ Each row names one check and who acts.
 - Use sentence case for headings
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
+- Use the words in the **Words** table above. Keep page slugs as they are, or add a redirect.
+- Quote an on-screen error exactly. If it holds an old word, quote the part without it and put the full text in `keywords`.
 
 ### MDX safety
 

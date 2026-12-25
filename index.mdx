@@ -1,30 +1,50 @@
 ---
 title: "Warmr docs"
 sidebarTitle: "Home"
-description: "Set up Warmr, warm up your accounts and connect your agent."
+description: "Warm up accounts on iPhones you own, then post in the real TikTok, Instagram and Facebook apps. Set up Warmr with your agent."
 icon: "house"
 ---
 
 <div className="warmr-hero">
   <p className="warmr-eyebrow">The warm-up app for TikTok, Instagram and Facebook</p>
   <p className="warmr-lede">
-    Warmr runs on your Mac and drives iPhones you own. It warms up each new account first, then posts your videos inside the real TikTok, Instagram and Facebook apps. On X and LinkedIn it keeps your accounts active between the posts you make yourself.
+    Warm up accounts on your real iPhones before you post. Warmr runs on your Mac and taps through the real TikTok, Instagram and Facebook apps, first to warm up the account, then to post your videos. On X and LinkedIn it keeps your accounts active between the posts you make yourself.
   </p>
 </div>
 
 ## How Warmr works
 
 <CardGroup cols={3}>
-  <Card title="Incubator" icon="egg" href="/concepts/account-lifecycle">
-    A new account warms up for 3, 5 or 7 days. Nothing posts until it hatches. Pick 3.
+  <Card title="Warm-up" icon="flame" href="/concepts/account-lifecycle">
+    A new TikTok or Instagram account warms up for 3, 5 or 7 days. Warmr posts nothing until that warm-up ends. Pick 3.
   </Card>
-  <Card title="Warm, post, warm" icon="flame" href="/concepts/account-ramp">
-    Warmup-Wrap runs a short warm-up before and after each post.
+  <Card title="Warm, post, warm" icon="repeat" href="/concepts/account-ramp">
+    A short warm-up runs around each post, so the account isn't opened only to publish.
   </Card>
-  <Card title="Autopilot" icon="repeat" href="/concepts/scheduling">
-    To warm up between posts, click **Advanced** at the bottom of the sidebar. Turn on the phone's schedule in **Accounts > Warm-up > Edit schedule**.
+  <Card title="Keep warming" icon="calendar" href="/concepts/scheduling">
+    Set warm-up times for each iPhone. Your accounts stay active on the days you don't post.
   </Card>
 </CardGroup>
+
+<Note>
+  Warm-up is the floor, not a promise of views. It gets an account active and on topic before its first post. Your content does the rest.
+</Note>
+
+## Start here
+
+<Steps>
+  <Step title="Install Warmr and sign in">
+    Pick a plan and download the Mac app. Click **Sign in with Whop** or paste your license key. [Installation](/installation)
+  </Step>
+  <Step title="Set up with your agent">
+    Paste one prompt into Claude Code, Codex or Cursor. Your agent checks the Mac, installs the iPhone helper and tells you the few steps only you can do. [Set up with your agent](/set-up-with-claude)
+  </Step>
+  <Step title="Start your first warm-up">
+    Add an account and click **Home > Warm up**. When the feed scrolls on its own, you're running. [Quickstart](/quickstart)
+  </Step>
+</Steps>
+
+No agent? The [Quickstart](/quickstart) covers the same steps by hand.
 
 ## Run, debug and fix with your agent
 
@@ -38,38 +58,17 @@ Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client on
     "Why did the last run fail? Change nothing yet."
   </Card>
   <Card title="Fix" icon="wrench" href="/agents/fix">
-    "The runner keeps stopping." "The tap misses the Next button."
+    "The iPhone helper keeps stopping." "The tap misses the Next button."
   </Card>
 </CardGroup>
 
-<CardGroup cols={2}>
-  <Card title="Connect your agent" icon="plug" href="/agents/mcp">
-    Follow the [setup steps](/agents/mcp). Your agent asks for your yes before it changes Warmr or touches a phone.
-  </Card>
-  <Card title="Set up with Claude" icon="bot" href="/set-up-with-claude">
-    Paste one prompt and your agent walks you through the whole setup.
-  </Card>
-</CardGroup>
-
-## Start here
-
-<Steps>
-  <Step title="Install the Mac app">
-    Pick a plan and download Warmr. Click **Sign in with Whop** or paste your license key. [Installation](/installation)
-  </Step>
-  <Step title="Set up one iPhone">
-    Plug it in, turn on Developer Mode and install the Warmr runner. [Set up your iPhones](/setup/iphones)
-  </Step>
-  <Step title="Add an account and warm it up">
-    Click **Home > Incubate** to add your account. Warmr starts the warm-up each day. [Quickstart](/quickstart)
-  </Step>
-</Steps>
+Your agent asks for your yes before it changes Warmr or touches a phone. See [Connect your agent](/agents/mcp).
 
 ## What you need
 
 - A Mac. Apple Silicon with macOS 14 or later works best.
 - The iPhones you own, on iOS 17 or later, with data USB cables.
-- Xcode, which is free. A free Apple ID is enough to install the runner.
+- Xcode, which is free. A free Apple ID is enough to install the iPhone helper.
 
 ## More
 

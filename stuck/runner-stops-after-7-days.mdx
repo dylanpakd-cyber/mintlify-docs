@@ -1,34 +1,34 @@
 ---
-title: "The runner worked and stopped after 7 days"
+title: "Warm-ups worked and stopped after 7 days"
 sidebarTitle: "Renew after 7 days"
-description: "With a free Apple ID, the runner expires after 7 days. Use Product > Test in Xcode again, even if Warmr still shows green."
-keywords: ["Warmr device helper did not answer on localhost:", "Is No Longer Available", "Ready", "Warmr App (iOS)", "warm-up worked last week", "runner expired", "renew free Apple ID", "green but warm-up won't start"]
+description: "With a free Apple ID, the iPhone helper expires after 7 days. Use Product > Test in Xcode again, even if Warmr still shows green."
+keywords: ["Warmr device helper did not answer on localhost:", "Is No Longer Available", "Ready", "Warmr App (iOS)", "warm-up worked last week", "iPhone helper expired", "renew free Apple ID", "green but warm-up won't start"]
 ---
 
-With a free Apple ID, Apple lets the runner, the small helper app Warmr puts on your iPhone, run for 7 days per install.
+With a free Apple ID, the iPhone helper runs for 7 days per install. The iPhone helper is the small app Warmr puts on your iPhone. Apple sets this limit.
 
-## Renew the runner in Xcode
+## Renew the iPhone helper in Xcode
 
 In Warmr on your Mac, **Warmr App (iOS)** stays green with no expiry warning.
 
 1. Plug your iPhone into your Mac and unlock it.
-2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
+2. In Warmr, open **Phones** in the sidebar ([can't see it?](/installation#find-a-page-in-the-sidebar)).
 3. Under **XCTest setup**, open **Sign via Xcode Manually (Free Apple ID)**.
 4. Click **Open in Xcode**. If the project opens in Xcode, go to step 10.
-5. If Finder opens or Warmr shows a version error, delete the old **WarmrRunner-Xcode** folder in **Downloads**.
+5. If Finder opens or Warmr shows a version error, delete the old `WarmrRunner-Xcode` folder in **Downloads**.
 6. In Warmr, click **Download Fresh Xcode Project**.
-7. In **Downloads**, double-click **WarmrRunner-Xcode.zip**.
+7. In **Downloads**, double-click `WarmrRunner-Xcode.zip`.
 8. In Warmr, click **Open in Xcode** again.
-9. In Xcode, open **Signing & Capabilities**. Pick the same **Team** for **WarmrRunner** and **WarmrRunnerUITests**.
-10. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
+9. In Xcode, open **Signing & Capabilities**. Pick the same **Team** for `WarmrRunner` and `WarmrRunnerUITests`.
+10. At the top of Xcode, choose `WarmrRunnerTests` and your iPhone.
 11. Click **Product > Test** (Command + U).
 12. Once the test runs, click **Stop** in Xcode.
 13. If you see **Untrusted Developer**, trust your Apple ID again under **Settings > General > VPN & Device Management** on your iPhone.
-14. In Warmr, click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+14. In Warmr, open **Home** and click **Warm up** ([grey?](/stuck/no-phones-are-ready)).
 
 ## It worked when
 
-A warm-up starts from **Home**. Renew the runner each week before day 7.
+A warm-up starts from **Home**. Renew the iPhone helper each week before day 7.
 
 ## Still stuck
 

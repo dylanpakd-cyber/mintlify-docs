@@ -1,14 +1,18 @@
 ---
 title: "Warm-up"
 sidebarTitle: "Warm-up"
-description: "What Warmr does during a new account's warm-up in Incubator, how long it lasts, and why Warmr does not post for the account until it ends."
+description: "What Warmr does in a warm-up, how long it lasts, and why a new account warms up on your real iPhone before it posts."
 ---
 
-When you add an account as **Brand new** (or **Aged, but dormant**) in Incubator, Warmr warms it up before it posts. You pick the length for a brand-new account. **Pick 3 days**: warming up only takes 2 to 3 days, and longer is overkill. 5 and 7 days are still available. Warmr does not post for the account until the warm-up ends. An account you add as **Aged, active** skips the warm-up and goes straight into Autopilot. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
+Warm up an account before you post from it. During a warm-up, Warmr scrolls, watches, likes and follows in the real app on your iPhone, the way you would by hand. The account has real activity on your topic before its first post.
+
+When you add a TikTok or Instagram account as **Brand new** or **Aged, but dormant**, Warmr does not post for it until the warm-up ends. An account you add as **Aged, active** skips the first warm-up.
+
+For a brand-new account, you pick the length. **Pick 3 days**: warming up only takes 2 to 3 days, and longer is overkill. 5 and 7 days are still available. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
 
 ## What a warm-up session does
 
-Each day Warmr runs up to three sessions on your iPhone, through the TikTok, Instagram or Facebook app.
+Each day Warmr runs up to three sessions on your iPhone, in the real app.
 
 <CardGroup cols={2}>
   <Card title="Scroll and watch" icon="scroll">
@@ -25,20 +29,23 @@ Each day Warmr runs up to three sessions on your iPhone, through the TikTok, Ins
   </Card>
 </CardGroup>
 
-Warmr never types a comment during a warm-up.
+The warm-up itself never types a comment. If you connect Claude Code, your agent can write up to 3 short comments a day per app on TikTok and Instagram, after a warm-up. This switch starts on. To stop it, open **Agent** in the sidebar and turn off **Comment for me while scrolling**.
 
-## Warm, post, warm (Warmup-Wrap)
+## Warm, post, warm
 
-After an account graduates, a posting slot can run a short warm-up session before the post and another one after it. In the app this is the **Warmup-Wrap** workflow. It works on TikTok, Instagram and Facebook.
+Once an account is ready to post, Warmr can run a short warm-up around each post. It works on TikTok, Instagram and Facebook. What runs depends on how you send the post. See [When the warm-up runs](/concepts/scheduling#when-the-warm-up-runs).
 
-## Why physical iPhones
+## Why real iPhones
 
-Warmr runs entirely on physical iPhones you own, via on-screen taps. There are no API calls, no browser automation, and no emulators. Two practical consequences: you never hand your logins to a third party or paste an API key anywhere, and the app works through the same interface you do, so it keeps working when a platform changes something an unofficial API would have depended on.
+Warmr works only on iPhones you own, with on-screen taps in the real TikTok, Instagram and Facebook apps. There are no API calls, no browser automation and no emulators.
+
+- **You keep your logins.** You sign in on your own iPhone. You never hand a password to Warmr.
+- **It uses the screens you use.** Warmr does not depend on an unofficial API that a platform can shut off.
 
 <Tip>
   Keep your iPhones plugged in and your Mac awake, so Warmr can run each day's sessions.
 </Tip>
 
 <Note>
-  Warmr cannot guarantee reach or follower outcomes, and no tool can. What it controls is execution: it performs the actions you schedule, at the pace you set, and logs each one.
+  Warm-up is the floor. It does not guarantee views, reach or followers, and no tool can. Warmr does the actions you set, at the pace you set, and logs each one. Your content does the rest.
 </Note>

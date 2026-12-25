@@ -50,7 +50,7 @@ const run = await warmr.runs.create({
 
 ### Target app resolution
 
-The platform a run executes against is derived from your **org's account roster at dispatch**: the runner looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`**; the platform comes from the roster, never from the API caller.
+The platform a run executes against is derived from your **org's account roster at dispatch**: your Mac looks up `account_username` and resolves the target app from that account's platform. TikTok and Instagram accounts always resolve; **X accounts** additionally need the operator to set the target app in Warmr's Settings on the Mac before runs execute. The target app is deliberately **not settable over `/v1`**; the platform comes from the roster, never from the API caller.
 
 ## Bulk-enqueue: `POST /v1/runs/batch`
 

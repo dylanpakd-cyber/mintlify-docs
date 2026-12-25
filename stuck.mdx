@@ -1,8 +1,8 @@
 ---
 title: "I'm stuck"
 sidebarTitle: "I'm stuck"
-description: "Find the words on your screen and get the steps to fix sign-in, iPhone setup, runner installs, missing accounts and warm-ups in Warmr 3.3.2."
-keywords: ["Warmr won't let me sign in", "where do I paste my license key", "Warmr can't find my iPhone", "enable Developer Mode", "runner won't install", "Xcode build failed", "Phone HID setup stuck", "accounts missing after save", "phone offline", "Warm up is grey", "warm up stops right away", "already logged in to TikTok"]
+description: "Find the words on your screen and get the steps to fix sign-in, iPhone setup, the iPhone helper, missing accounts and warm-ups in Warmr 3.3.2."
+keywords: ["Warmr won't let me sign in", "where do I paste my license key", "Warmr can't find my iPhone", "enable Developer Mode", "iPhone helper won't install", "Finish iPhone setup", "Xcode build failed", "Phone HID setup stuck", "accounts missing after save", "phone offline", "Warm up is grey", "warm up stops right away", "already logged in to TikTok"]
 icon: "life-buoy"
 ---
 
@@ -23,25 +23,25 @@ You can also press Command + K and paste the words into the search box.
 | On your screen | What to do |
 |---|---|
 | [Plug an iPhone into this Mac over USB, unlock it, and tap Trust.](/stuck/iphone-not-listed) | Check the cable, trust settings and whether Xcode can see your iPhone. |
-| [No developer tools are selected on this Mac.](/stuck/no-developer-tools) | Warmr needs Xcode to install the helper app on your iPhone. |
+| [No developer tools are selected on this Mac.](/stuck/no-developer-tools) | Warmr needs Xcode to install the iPhone helper. |
 | [Enable Developer Mode when iOS prompts you](/stuck/developer-mode) | Turn it on in your iPhone settings without waiting for a prompt. |
 | [Enable UI Automation](/stuck/enable-ui-automation) | Check your iPhone for a question about letting your Mac control it. |
 | [1 device hidden: 1-device limit on your plan. Upgrade to Rack.](/setup/troubleshooting#connect-your-iphone) | Solo shows one iPhone at a time. |
 
-## Get the runner working
+## Get the iPhone helper working
 
 | On your screen | What to do |
 |---|---|
 | [Blocked: Add your App Store Connect API key above, then install.](/stuck/blocked-add-your-api-key) | The checklist shows this message even with a free Apple ID. |
-| [Use ⌘U, not ▶ Run](/stuck/use-command-u) | Only the first part of the iPhone helper app installed. |
+| [Use ⌘U, not ▶ Run](/stuck/use-command-u) | Only the first part of the iPhone helper installed. |
 | [Build failed](/stuck/build-failed) | Open the log to find out why the install failed. |
 | [No Warmr App (iOS)](/stuck/no-warmr-app-ios) | Check which Apple team Warmr is looking under. |
-| [Untrusted Developer](/stuck/untrusted-developer) | Your iPhone still needs your OK to open the installed runner. |
-| [The runner worked and stopped after 7 days](/stuck/runner-stops-after-7-days) | Renew the runner install if you used a free Apple ID. |
-| [unsupported in Warmr HID](/stuck/phone-hid) | Warmr 3.3.2 can't finish Phone HID setup on a new Mac. |
+| [Untrusted Developer](/stuck/untrusted-developer) | Your iPhone still needs your OK to open the installed iPhone helper. |
+| [Warm-ups worked and stopped after 7 days](/stuck/runner-stops-after-7-days) | Install the iPhone helper again if you used a free Apple ID. |
+| [unsupported in Warmr HID](/stuck/phone-hid) | New Macs use XCTest. Switch your iPhone to it. |
 | [Signing for "WarmrRunner" requires a development team.](/setup/troubleshooting#xcode-signing-errors) | Set **Team** on both targets in Xcode. |
 | [codesign wants to access key](/setup/troubleshooting#mac-password-prompts) | For repeated Mac password requests, click **Always Allow** or let Warmr stop them. |
-| [The test runner exited with code 45](/setup/troubleshooting#code-41-and-code-45) | The runner stopped early. Restart it in Xcode with **Product > Test**. |
+| [exited with code 45](/setup/troubleshooting#code-41-and-code-45) | The iPhone helper stopped early. Restart it in Xcode with **Product > Test**. |
 
 ## Add or fix my accounts
 
