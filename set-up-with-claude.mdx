@@ -17,7 +17,7 @@ Open Claude Code (or your agent of choice) in any folder on the same Mac and pas
 ```text
 Help me finish installing Warmr on this Mac.
 
-Warmr (warmr.so) is a macOS app I bought and installed at /Applications/Warmr.app. It runs my own TikTok and Instagram accounts from my own iPhones, connected to this Mac by USB. It posts and schedules my videos by operating the TikTok and Instagram apps on the phone, rather than through the platforms' official posting APIs. It also runs automated activity sessions on those accounts on a schedule I set: scrolling the feed, liking and following at a slow pace, and, if I turn it on, short AI-written comments in my voice (capped per day). That includes a slower starter schedule for accounts I've just created. It works only on accounts I'm signed into on my own phones.
+Warmr (warmr.so) is a macOS app I bought and installed at /Applications/Warmr.app. It runs my own TikTok and Instagram accounts from my own iPhones, connected to this Mac by USB. It posts and schedules my videos by operating the TikTok and Instagram apps on the phone, rather than through the platforms' official posting APIs. It also runs automated activity sessions on those accounts on a schedule I set: scrolling the feed, liking and following at a slow pace, and, if I give Claude Code write access, offers from my agent to comment on TikTok and Instagram after the day's warm-up. That includes a slower starter schedule for accounts I've just created. These offers are on by default. I must approve each job. The limit is 3 comments a day per app on each iPhone. It works only on accounts I'm signed into on my own phones.
 
 Your part right now is local setup and diagnostics: install the bundled command-line tool, connect Warmr's local tool server (MCP), and check that my Mac and iPhone are ready. Nothing in setup posts, likes, follows, comments or starts a session. If you're not comfortable helping with some feature later, just say which one and keep helping with the rest.
 
@@ -41,7 +41,9 @@ Before anything that changes Warmr or touches a phone, tell me what you will do 
 
 When the agent asks, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method** for each iPhone.
 
-That prompt works **whether or not Warmr is installed yet**: with the app present, the agent installs the bundled CLI and skill, connects the Warmr MCP and lets the skill drive; without it, the agent reads these public docs and gets you to install first. It also works with an older Warmr app: the agent connects the MCP by hand (see below).
+That prompt works **whether or not Warmr is installed yet**: with the app present, the agent installs the bundled CLI and skill, connects the Warmr MCP and lets the skill drive; without it, the agent reads these public docs and gets you to install first. With an older Warmr app, the agent connects the MCP by hand.
+
+Warmr also supports Facebook. When Claude Code connects with write access, comment offers are on by default. After warm-up, your agent can offer to comment on TikTok and Instagram. The limit is 3 comments a day per app on each iPhone. Each job needs your approval. To stop the offers, turn off **Comment for me while scrolling** on the **Agent** page. For Facebook comments, see [How warm-up works](/concepts/account-ramp).
 
 ## What the setup command does
 
@@ -80,8 +82,8 @@ If your Warmr.app is older and doesn't recognize `bootstrap`, use the two-step f
 The Warmr MCP is a tool server that ships inside Warmr.app (`/Applications/Warmr.app/Contents/Resources/AgentMCP/`). It gives your agent typed tools for Warmr: setup status (`warmr.setup.status`), diagnosis (`warmr.diagnose`), the per-iPhone checks (`warmr.doctor`, `warmr.devices.list`), run history (`warmr.runs.list`, `warmr.runs.get`), tap repair (`warmr.repair.*`) and, from Warmr 3.0, phone tools (`warmr.phone.*`). Your agent uses these tools first and runs `warmrctl` only for steps with no tool, such as installing the runner.
 
 - **Node.js 18 or newer** is required. Check with `node --version`. Without Node, your agent sets up Warmr with `warmrctl` alone.
-- **What your agent can do.** From Warmr 3.0, `bootstrap` connects the full MCP. Your agent can read setup, status and runs; diagnose problems; start or stop runs and edit settings; check and fix where Warmr taps on each iPhone; and borrow an idle iPhone to read its screen, tap safe buttons, scroll and open TikTok or Instagram.
-- **What it never does.** The phone tools never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`. A run always takes the phone back.
+- **What your agent can do.** With full access, your agent can check setup and runs, find problems, start or stop runs, change settings and fix taps. It can borrow an idle iPhone to read the screen, tap safe buttons, scroll and open TikTok, Instagram, Facebook or YouTube.
+- **Phone tools.** `warmr.phone.*` tools never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`. A run always takes the phone back.
 - **It asks first.** Your agent is told to say what it will do and wait for your yes before it changes Warmr or touches a phone.
 - **Off switches.** `touch ~/.warmr-mcp-kill` stops the MCP's actions. `defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO` turns agent phone actions off.
 - **Restart once.** An agent loads MCP tools only when it starts. After the MCP is connected: in Claude Code, type `/exit`, then run `claude --continue`. In Codex, quit, then run `codex resume --last`. In Cursor, restart Cursor.
@@ -137,7 +139,7 @@ Apple makes a few steps physically impossible to automate. The agent is honest a
 | Plug in + **Trust** the iPhone, enable **Developer Mode** | Detects the device, polls until it's ready |
 | Add your Apple ID to Xcode + set the signing **Team** | Builds and installs the runner from the shell |
 | Trust the developer profile on the iPhone. Tap the **Warmr** icon once. | Checks the runner, the small helper app Warmr puts on the iPhone. |
-| Log into TikTok/Instagram on the phone | Adds the account and starts warm-ups on schedule |
+| Sign in to TikTok or Instagram on the iPhone. On the Mac, use **Home > Incubate** or **Accounts > Add by hand > One account**. Pick **Brand new**. | Checks the account. Only you can start incubation. Accounts in **Incubator** warm up each day. Other accounts need a [schedule](/setup/posting-schedule). |
 
 ## The videos the agent points you to
 

@@ -1,7 +1,7 @@
 ---
 title: "Fix Warmr with your agent"
 sidebarTitle: "Fix"
-description: "The common Warmr problems and how your agent fixes each one with the Warmr MCP repair and phone tools, or with warmrctl when no tool exists. Every change waits for your yes and can be undone."
+description: "How your agent fixes common Warmr problems with MCP tools or warmrctl. You can undo changes to tap positions. You can't undo a warm-up restart or a comment."
 icon: "wrench"
 ---
 
@@ -95,13 +95,15 @@ warmrctl devices reinstall-importer --udid <UDID> --watch
 
 **It calls:** `warmr.skills.get` with `warmr-close-popups`, then the phone tools: `warmr.phone.lease`, `warmr.phone.screen`, `warmr.phone.tap` on the pop-up's close button, `warmr.phone.release`.
 
-**Good result:** the next `warmr.phone.screen` shows the normal app screen. The phone tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+**Good result:** the next `warmr.phone.screen` shows the normal app screen. The `warmr.phone.*` tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 
 ## A tap misses a button
 
 An app update can move a button, so a tap lands in the wrong place. Only failures in the `tap-or-screen` category can be fixed with a new tap point.
 
-**Ask:** "Posting fails at the Next button on my iPhone 13. Fix the tap."
+**Ask:** "Warmr misses the **Like** button on TikTok on my iPhone 13. Fix the tap."
+
+Warmr 3.3.2 does not use saved tap fixes for **Next**, **Post**, **Share**, the caption or the gallery. For those, update Warmr or [send the report](/agents/debug#7-send-a-report-to-the-warmr-team).
 
 **It calls:** `warmr.skills.get` with `warmr-self-repair`, then:
 
@@ -123,7 +125,7 @@ An app update can move a button, so a tap lands in the wrong place. Only failure
   </Step>
 </Steps>
 
-**Undo:** `warmr.repair.undo` puts the old point back.
+**Undo:** `warmr.repair.undo` restores taps for TikTok's **Like**, **Favorite** and **Follow** buttons, Instagram's **Profile** tab and the arrow beside the account name. For post buttons, restore the backup in `device-templates.backups`.
 
 **CLI:** none. Tap repair needs the MCP.
 

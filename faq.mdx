@@ -8,7 +8,7 @@ These are the questions people ask while deciding whether Warmr is right for the
 
 <AccordionGroup>
   <Accordion title="How does Warmr keep my own accounts healthy?">
-    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no API calls, no emulators, and no headless browsers. It reads the screen from real screenshots (computer vision) rather than injecting into the app, and it wraps every post in genuine warm-up activity so posting happens inside a real, active session rather than cold.
+    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no social platform API calls for posting or scrolling, no emulators, and no headless browsers. Warmr reads the screen from screenshots. [Reopen Warmr once](/setup/posting-schedule#what-happens-after-a-post) after adding your first account. By default, Warmr warms up the account for about 10 minutes after **Home > Post now**, scheduled posts and web posts.
 
     The honest part: no tool can guarantee reach or follower outcomes, and anyone who promises that is not being straight with you. Warmr controls execution on the device: it performs the actions you schedule, at the pace you set, and logs each one. You control your content, your posting cadence, and your network setup. See [How warm-up works](/concepts/account-ramp).
   </Accordion>
@@ -25,7 +25,7 @@ These are the questions people ask while deciding whether Warmr is right for the
   <Accordion title="Why is Warmr so much cheaper than the alternatives?">
     Warmr is software for iPhones you already own. You keep the phones and the accounts. Plans:
 
-    - **Solo**: $50/mo, 7-day trial. 1 iPhone, 300 posts a month, up to 8 accounts per platform, MCP. No API key.
+    - **Solo**: $50/mo, 7-day trial. 1 iPhone, 300 posts a month, up to 8 accounts each on TikTok, Instagram and X, 1 each on Facebook and LinkedIn, MCP. No API key.
     - **Pro**: $150/mo, 7-day trial. Unlimited iPhones, accounts and posts, MCP, Phone HID (Bluetooth HID), and an API key for whitelisting. The usual starting plan.
     - **Ultimate**: $999/mo, no trial, 2 spots left. Everything in Pro, including Phone HID (Bluetooth HID). You also get the Ultimate community (AI UGC and AI workflow skill files) and coaching.
 
@@ -39,25 +39,27 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="How many accounts can I run per iPhone?">
-    Up to 8 accounts per platform, though **3 to 4 accounts per iPhone** is the practical sweet spot. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
+    Each iPhone can run up to 8 accounts each on TikTok, Instagram and X. Facebook and LinkedIn each allow 1 signed-in account per iPhone. Warmr cannot switch accounts in those two apps. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
   </Accordion>
 
   <Accordion title="Do I need proxies? Can I share one IP across phones?">
     The unit of IP is the **iPhone, not the account**: one dedicated IP per phone, and the accounts on that phone share it. Never assign the same IP to two phones, that is the exact pattern proxies exist to avoid and a leading cause of flags at scale.
 
-    You bring your own proxies (Warmr does not sell them, but walks you through setup on a call). A single iPhone running 1 or 2 accounts on your home IP needs no proxy. As soon as you run two or more phones, each needs its own IP. Warmr is built around **SOCKS5**; recommended types in order are ISP proxies (the all-rounder, often a few dollars a month), 4G mobile (the gold standard), residential, and a dedicated SIM per phone (best when you run several iPhones). On-device you use Stash or Shadowrocket, configured from the QR code on Warmr's Proxy page. Traffic goes from the iPhone straight to your proxy provider, so your Mac is never on the account-traffic path. See [Proxies](/setup/proxies).
+    You bring your own proxies (Warmr does not sell them, but walks you through setup on a call). A single iPhone running 1 or 2 accounts on your home IP needs no proxy. As soon as you run two or more phones, each needs its own IP. Warmr is built around **SOCKS5**; recommended types in order are ISP proxies (the all-rounder, often a few dollars a month), 4G mobile (the gold standard), residential, and a dedicated SIM per phone (best when you run several iPhones). Click **Advanced** at the bottom of the sidebar. Open **Proxies**. The first option, **Gateway**, routes iPhone traffic through your Mac. Keep your Mac awake and Warmr open. The other option is Stash or Shadowrocket on the iPhone. These apps send traffic straight to your proxy provider. See [Proxies](/setup/proxies).
   </Accordion>
 
   <Accordion title="Which platforms does Warmr support, and can it post to all of them?">
-    Warmr posts to **TikTok** (videos, carousels and music), **Instagram** (Reels, carousels and photos) and **Facebook** (Reels). On **X and LinkedIn**, Warmr keeps your accounts active between the posts you make yourself; it does not post there. See [Facebook](/platforms/facebook) and [X and LinkedIn](/platforms/x-linkedin).
+    On **TikTok**, Warmr posts videos and carousels. TikTok carousels can go out without a sound link. Then they have no chosen sound. On **Instagram** and **Facebook**, Warmr posts one video as a Reel. On **X and LinkedIn**, Warmr keeps your accounts active between the posts you make yourself; it does not post there. See [Facebook](/platforms/facebook) and [X and LinkedIn](/platforms/x-linkedin).
   </Accordion>
 
   <Accordion title="What does warm-up actually do? Does it comment?">
-    Warm-up performs the actions you schedule: scrolling and watching, liking some of what it sees, following a few relevant accounts, and running niche keyword searches. It does **not** comment, because commenting reliably would require an unofficial API, which we do not use. New accounts watch videos through rather than skipping, and activity can run daily and around each post, so an account that posts every day also has activity every day rather than being dormant in between. See [How warm-up works](/concepts/account-ramp).
+    Warmr scrolls and watches. It can like a few videos on TikTok, Instagram and Facebook. On TikTok and Instagram, it can also follow and search. On TikTok and Instagram, the warm-up never comments. When Claude Code connects with write access, comment offers are on by default. After the day's warm-up, your agent can offer to comment. The limit is 3 comments a day per app on each iPhone. Keep the Warmr window open and in front. Warmr asks "Allow this phone job?" each time. You must click **Allow this job** within 45 seconds. To stop the offers, turn off **Comment for me while scrolling** on **Agent**.
+
+    Facebook warm-ups can leave up to 3 short comments per run without asking. To choose the AI, press **Command-comma** in Warmr. Under **Tap Recovery > Agent Questions**, find **Ask through**. It defaults to your Claude plan through Claude Code on your Mac. You can also use your connected agent or your own Anthropic API key. Choose **Off** to stop these comments. See [How warm-up works](/concepts/account-ramp).
   </Accordion>
 
   <Accordion title="Does Warmr create or choose my content?">
-    No. Warmr does not generate your content or decide what to post. You supply the clips and assign target accounts through [Cloud Drop](/concepts/cloud-drop), and Warmr distributes each post into the next open slot for those accounts. The "what to post" judgment stays with you; Warmr automates the paced posting and warm-up behavior around it. During warm-up, it does bias the algorithm toward your niche by searching relevant keywords and engaging with the results, but that is signaling intent, not understanding your content.
+    No. Warmr does not generate your content or decide what to post. You supply the clips and pick the accounts in [Cloud Drop](/concepts/cloud-drop). Choose **Post** to publish now or at a time you pick. You can also spread posts across the day. Warmr can warm up for about 10 minutes after **Post now**, scheduled posts or web posts. During warm-up, it does bias the algorithm toward your niche by searching relevant keywords and engaging with the results.
   </Accordion>
 
   <Accordion title="Is there an API I can post through?">
