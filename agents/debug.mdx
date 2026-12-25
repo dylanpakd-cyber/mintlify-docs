@@ -83,7 +83,7 @@ Steps 1 to 5 only read. Your agent needs your yes to borrow a phone in step 6 or
 
 **CLI:** `warmrctl phone lease` handles leases only. Reading the screen needs the MCP.
 
-The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. Posting and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
 
 <Warning>
   A lease only borrows an idle phone. A run, routine, post or runner install always takes it back, and the agent never takes a phone another agent holds.
