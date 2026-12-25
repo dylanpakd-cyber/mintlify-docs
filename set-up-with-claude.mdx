@@ -106,7 +106,7 @@ Finally, even on failure, remind me to restore Auto-Lock.
 If you switched Xcode, show `sudo xcode-select -s OLD_PATH` with the old path. Only I run it. Warmr needs Xcode selected to check for a locked iPhone before warm-up and install the runner (every 7 days with a no-cost Apple ID). Leaving it is simplest. I choose.
 ```
 
-Keep **Phone HID** on any iPhone where it already works. For all other iPhones, including new ones, click **Advanced** at the bottom of the sidebar. In **Phones**, choose **XCTest** under **Input method**.
+When the agent asks, click **Advanced** at the bottom of the sidebar. Open **Phones** and select the **Devices** tab. For each new iPhone, choose **XCTest** under **Input method**. [Phone HID](/stuck/phone-hid) stays part of Warmr. If it already works, leave it as is.
 
 The agent checks your setup and asks you to approve one short plan. Steps outside the plan need another yes. It installs the command-line tool and setup guide from Warmr, helps finish setup, checks your iPhone and starts one warm-up. After confirming a video was watched, it asks separately if you want to connect the Warmr MCP.
 
@@ -204,7 +204,7 @@ Apple makes a few steps physically impossible to automate. The agent is honest a
 | Plug in + **Trust** the iPhone, enable **Developer Mode** | Detects the device, polls until it's ready |
 | Add your Apple ID to Xcode + set the signing **Team** | Builds and installs the runner from the shell |
 | Trust the developer profile on the iPhone. Tap the **Warmr** icon once. | Checks the runner, the small helper app Warmr puts on the iPhone. |
-| Log into TikTok/Instagram on the phone | Adds the account and starts warm-ups on schedule |
+| Log into TikTok/Instagram on the phone | Adds the account and starts one warm-up |
 
 ## The videos the agent points you to
 
@@ -229,4 +229,4 @@ These are the same 2-minute screencaps the agent links at each step. You can als
   The agent only ever proposes a command and runs it after telling you what it does. It never touches your account passwords or secrets. You stay in control of every device-touching step.
 </Note>
 
-If you use a coding agent, point it to [docs.warmr.so/AGENTS.md](https://docs.warmr.so/AGENTS.md) for the setup order and checks, and to [warmr.so/setup-with-claude](https://warmr.so/setup-with-claude) for the step-by-step version.
+If you use a coding agent, point it to [warmr.so/setup-with-claude](https://warmr.so/setup-with-claude) for the step-by-step version.
