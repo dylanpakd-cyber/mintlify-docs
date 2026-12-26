@@ -8,9 +8,9 @@ icon: "wrench"
 Start from what [Debug](/agents/debug) found. Each problem below says what to ask, what your agent calls, what a good result looks like, and the `warmrctl` command when there is no tool. Some fixes are a step only you can do on the phone or the Mac; the agent tells you exactly which one.
 
 <Note>
-  Fixes need write access. If **Agent** says **Not connected** or a tool is **OFF** or **unknown**, check your [connection](/agents/mcp). Only Claude Code can show **Connected**.
+  Fixes need write access. If **Agent** says **Not connected** or a tool is **OFF** or **unknown**, check your [connection](/agents/mcp). Only Claude Code runs **Agent checks**.
 
-  To replace a read-only entry, run `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap`. Restart your agent. Phone tools need full access. **Copy install config** gives `repair` access.
+  To replace a read-only entry, run `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap`. Restart your agent. For a new `repair` connection without phone tools, open **Agent** and select Claude Code. Click **Use a Terminal command** if shown, then the copy icon beside the command.
 
   Your agent shows each change, tests it first when it can and waits for your yes. It stops if Warmr refuses.
 </Note>
@@ -27,11 +27,7 @@ Ask your agent to call `warmr.setup.status` again.
 - In Terminal, `warmrctl` shows **automation disabled** and exit code 4.
 - In chat, the agent says **Agent changes are off in Warmr Settings. This tool did not run.**
 
-There is no switch in **Settings**. To turn automation back on, run this command in Terminal.
-
-```bash
-defaults delete com.warmr.app automation.enabled
-```
+Click **Settings** in the sidebar, then the **Settings** tab at the top. Under **Your agent**, turn on **Let agents make changes**.
 
 ## The phone is not ready
 

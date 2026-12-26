@@ -15,8 +15,8 @@ Click the red mark at the top of Xcode. Match the words to [Xcode signing errors
 
 1. Unlock your iPhone and plug it straight into your Mac.
 2. On your iPhone, check **Settings > Privacy & Security > Developer Mode** is on.
-3. In Warmr, open **Phones** in the sidebar ([can't see it?](/installation#find-a-page-in-the-sidebar)).
-4. Open **App Store Connect API (Paid Apple Developer Account)**. Click **Sign & Install** beside your iPhone.
+3. In Warmr, click **Show all pages** at the bottom of the sidebar if needed, then **Phones > Devices**.
+4. Under **XCTest setup**, open **App Store Connect API (paid Apple Developer account)**. Click **Sign & Install** beside your iPhone.
 
 ## If it fails again, open the newest install log
 
@@ -39,7 +39,7 @@ Click the red mark at the top of Xcode. Match the words to [Xcode signing errors
 ## **Signing-team mismatch**
 
 1. The log names two teams. Compare the second ID after **the configured team is** with **Membership details** at https://developer.apple.com/account.
-2. Second ID wrong? Correct **Team ID** in Warmr. Click **Save Apple Key**, then **Sign & Install**.
+2. Second ID wrong? Correct **Team ID** in Warmr. Click **Save Apple key**, then **Sign & Install**.
 3. Second ID right? Xcode used an old certificate from the first team.
 4. Only if you no longer use the first team, delete its **Apple Development** certificate in **Keychain Access > My Certificates**. Then click **Sign & Install**.
 
