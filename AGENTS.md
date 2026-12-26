@@ -69,7 +69,7 @@ Each row names one check and who acts.
 |---|---|
 | Sign in at https://app.warmr.so | User |
 | Download and install the Warmr Mac app | User |
-| Activate the license | User pastes the key into the app, never into chat |
+| Sign in with Whop | User clicks **Sign in with Whop** in the app, never pastes a key into chat |
 | Wire up `warmrctl`, the skill and the Warmr MCP with `bootstrap`, restart so the `warmr` tools load, then call `warmr.setup.status` (or run `warmrctl setup status`). The full steps are in Steps 3.4 and 3.5 of the prompt. | Agent |
 
 #### Per phone (step 4)

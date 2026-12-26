@@ -15,7 +15,7 @@ TikTok is Warmr's primary posting platform. Warmr drives the TikTok iOS app dire
     Scrolls the For You feed, likes videos, follows accounts, and runs searches, on the plan you set for each account.
   </Card>
   <Card title="Auto-Posting" icon="circle-play">
-    Uploads videos and carousels, attaches music when specified, and publishes each post at the exact time in your schedule.
+    Choose **Post** to publish a video or carousel. Warmr starts at or after the time you pick, when your Mac is awake and the iPhone is free. **Draft** saves it on the phone.
   </Card>
   <Card title="Stays active" icon="shield-check">
     Continues daily warm-up activity even after an account enters the posting rotation, so the account stays active between posts.
@@ -35,7 +35,7 @@ You can run up to **8 TikTok accounts** per iPhone, with **3 to 4 the best-pract
     Any standard video format TikTok accepts. Warmr uploads and publishes without re-encoding.
   </Card>
   <Card title="Carousels" icon="images">
-    Multi-image carousels are fully supported. Add your images in order and Warmr handles the upload sequence.
+    Add 2 to 10 images in order. Add a TikTok sound link to choose a sound. Without a link, the carousel or video can still go out with no chosen sound.
   </Card>
   <Card title="Music" icon="music">
     Specify a track in your post configuration and Warmr attaches it during the upload flow.
@@ -44,13 +44,13 @@ You can run up to **8 TikTok accounts** per iPhone, with **3 to 4 the best-pract
 
 ## Warm-up plan
 
-A TikTok account you add as **Brand new** warms up before it posts. **Pick 3 days**: warming up only takes 2 to 3 days, and longer is overkill (5 and 7 days are still available). Partway through, Warmr asks you to post one slideshow yourself and report its views: a clear result can end the warm-up sooner, and a low one adds a day. Warmr does not post for the account until that warm-up ends. An account you add as **Aged, active** skips the first warm-up. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
+A TikTok account you add as **Brand new** starts on the **Warm-up** page. **Pick 3 days**: 5 and 7 are options, but both are overkill. Failed days don't count. You may finish after 2. Partway through, Warm-up asks you to post one slideshow yourself and report its views: a clear result can end the warm-up sooner, and a low one adds a day. Warmr does not post for the account until it moves to **Keep warming**. An account you add as **Aged, active** skips the first warm-up. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
 
 ## Capacity and delivery
 
-Each iPhone can run up to **8 TikTok accounts**, though **3 to 4 per iPhone is the best-practice sweet spot** for keeping accounts healthy. You can queue and deliver posts from anywhere using **Cloud Drop**: upload your content remotely and Warmr picks it up on the next posting cycle.
+Each iPhone can run up to **8 TikTok accounts**, though **3 to 4 per iPhone is the best-practice sweet spot** for keeping accounts healthy. You can queue and deliver posts from anywhere using [app.warmr.so](https://app.warmr.so): upload your content remotely and Warmr picks it up on the next posting cycle.
 
-If a device stalls mid-upload, Warmr detects the crash, restarts, and resumes from the last checkpoint. Your post is not lost and does not publish as a duplicate.
+Before Warmr touches the iPhone, it makes a note that it is about to post. If a scheduled post is cut off before that note, it goes back in the queue. After that note, Warmr marks it as failed so you can check your profile. Warmr never posts it again on its own. Check your TikTok profile. If the post is missing, click **Retry** on it at [app.warmr.so](https://app.warmr.so).
 
 ## TikTok layout updates
 
@@ -60,11 +60,11 @@ TikTok occasionally ships app updates that change the on-screen layout Warmr rea
   <Step title="Warmr detects the change">
     Warmr reads each action from real screenshots. If a tap target moves, the action fails and Warmr flags the issue.
   </Step>
-  <Step title="Your agent fixes the tap">
-    Ask your agent to fix it with the Warmr MCP tap repair tools, one phone at a time, with your yes before each save. See [Fix: a tap misses a button](/agents/fix#a-tap-misses-a-button).
+  <Step title="Check which tap missed">
+    During warm-up, your agent can [fix a missed tap](/agents/fix#a-tap-misses-a-button) only on **Like**, **Favorite** or **Follow**.
   </Step>
-  <Step title="Warmr ships the fix in an update">
-    The Warmr team also updates the tap map in a Mac app update, so every phone gets it.
+  <Step title="Posting buttons">
+    One missed tap can happen by chance. If Warmr keeps missing the same posting button, the Mac app needs an update.
   </Step>
 </Steps>
 
@@ -79,6 +79,6 @@ TikTok occasionally ships app updates that change the on-screen layout Warmr rea
     Learn how the warm-up plan works and how long each stage takes.
   </Card>
   <Card title="Scheduling" icon="calendar" href="/concepts/scheduling">
-    Set up your posting schedule and manage time slots across multiple accounts.
+    Choose when each TikTok post goes out or let Warmr spread posts over the day across multiple accounts.
   </Card>
 </CardGroup>

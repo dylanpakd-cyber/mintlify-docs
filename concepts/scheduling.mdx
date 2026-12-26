@@ -1,32 +1,16 @@
 ---
-title: "Keep warming and post times"
-sidebarTitle: "Keep warming and post times"
-description: "Set warm-up times for each iPhone so your accounts stay active between posts. Pick a time for each post and check a post that stopped."
+title: "Keep warming and scheduling"
+sidebarTitle: "Keep warming and scheduling"
+description: "Pick a time for each post, set warm-up times for each iPhone and check a post that stopped."
 ---
 
-Set warm-up times for each iPhone, so your accounts keep warming on days you don't post. Pick a date and time for each post separately.
-
-## Set warm-up times
-
-A new iPhone has no warm-up times. Set them to warm up accounts between posts. An account in its [first warm-up](/concepts/account-lifecycle) runs each day without them.
-
-<Steps>
-  <Step title="Open the iPhone's warm-up plan">
-    Open **Accounts > Warm-up** ([can't see it?](/installation#find-a-page-in-the-sidebar)) and click your iPhone's tab.
-  </Step>
-  <Step title="Open the times">
-    Click **Edit schedule**.
-  </Step>
-  <Step title="Pick the times">
-    In **Manual**, pick the times and days. Or choose **Auto** to let Warmr spread the warm-ups over the day. Click **Done**.
-  </Step>
-</Steps>
+Pick a date and time for each post. Set warm-up times for each iPhone separately.
 
 ## Set a post time
 
 <Steps>
   <Step title="Open the post">
-    Use the post editor at [app.warmr.so](https://app.warmr.so). On the Mac, open **Clips** in the sidebar, then the **Calendar** tab.
+    Use the post editor at [app.warmr.so](https://app.warmr.so). On the Mac, click **Show all pages** at the bottom of the sidebar if needed. Open **Clips**, then the **Calendar** tab.
   </Step>
   <Step title="Choose Post">
     In the web editor, change **Draft** to **Post**. The default saves a draft on the iPhone.
@@ -36,22 +20,38 @@ A new iPhone has no warm-up times. Set them to warm up accounts between posts. A
   </Step>
 </Steps>
 
-See the [Posting schedule guide](/setup/posting-schedule) to spread posts across the day.
+See the [Posting Schedule setup guide](/setup/posting-schedule) to spread posts across the day.
+
+## Set warm-up times
+
+A new iPhone has no warm-up schedule. Turn one on to warm up accounts between posts. Accounts in [Warm-up](/concepts/account-lifecycle) warm up each day even without a schedule.
+
+<Steps>
+  <Step title="Show the warm-up settings">
+    Click **Show all pages** at the bottom of the sidebar if needed.
+  </Step>
+  <Step title="Open the phone's schedule">
+    Go to **Accounts > Warm-up times** and click **Edit schedule** for the iPhone.
+  </Step>
+  <Step title="Turn on the schedule">
+    Set the phone's warm-up times in the schedule editor.
+  </Step>
+</Steps>
 
 ## When the warm-up runs
 
 | How you post | What happens |
 |---|---|
-| [app.warmr.so](https://app.warmr.so) or a post with a set time | Warmr posts first, then warms up for about 10 minutes. |
-| **Home > Post now** on the Mac | Warmr warms up, posts, then warms up again. |
-| The warm, post, warm option on the last tab of **Home** ([can't see it?](/installation#find-a-page-in-the-sidebar)) | Warmr warms up, posts, then warms up again. |
+| [app.warmr.so](https://app.warmr.so), a scheduled post or **Home > Post now** | Warmr posts first, then warms up for about 10 minutes. |
+
+After adding your first account, quit and reopen Warmr once for warm-ups after posts. Wait until no warm-up is running because quitting stops it. **Warm around posts** is on by default but optional.
 
 ## After a restart
 
-Warm-ups with a set time keep their place. A post that stopped does not resume halfway through.
+Scheduled warm-ups keep their place. A post that stopped does not resume halfway through.
 
-- **The post is back in the queue.** Warmr had not tapped **Post**. It starts the upload over.
-- **The post shows as failed.** Warmr may have tapped **Post**. Check the account's profile first. If the post is missing, click **Retry** on the post at [app.warmr.so](https://app.warmr.so).
+- **The post is back in the queue.** Warmr had not yet marked the post as started. It starts the upload over.
+- **The post shows as failed.** Warmr marked the post as started. Check the account's profile first. If the post is missing, click **Retry** on the post at [app.warmr.so](https://app.warmr.so).
 
 <Note>
   For any failed post, check the profile before you retry. Warmr does not retry a failed post on its own.

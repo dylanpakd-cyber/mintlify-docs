@@ -1,7 +1,7 @@
 ---
 title: "How Warmr drives an iPhone"
 sidebarTitle: "How Warmr drives an iPhone"
-description: "The parts between your Mac and your iPhone: the Warmr app, the iPhone helper, its bridge and each phone's connection. Useful when you read a doctor report or debug a failure."
+description: "The parts between your Mac and your iPhone: the Warmr app, the iPhone helper, the bridge and each phone's connection. Useful when you read a doctor report or debug a failure."
 icon: "cpu"
 ---
 
@@ -9,24 +9,26 @@ This page explains the parts your agent's reports name, so the evidence makes se
 
 ## The parts
 
+These steps cover **XCTest**. With [Phone HID](/stuck/phone-hid), Warmr reads the screen over USB and sends taps over Bluetooth.
+
 | Part | Where it runs | What it does |
 |---|---|---|
 | **Warmr app** | Your Mac | Plans each warm-up and post, reads each screenshot and decides the next step. |
-| **iPhone helper** | Each iPhone | A small app, signed with your own Apple ID, that lets the Mac tap and scroll on the phone. Tool reports and commands call it the `runner`. |
-| **Bridge** | Inside the iPhone helper | A small server that takes screenshots and sends gestures: tap, swipe, press Home and open an app. |
-| **Connection** | USB, Mac to iPhone | Each phone gets its own pair of ports: one for the iPhone helper, one for the bridge. `warmr.doctor` reports whether both answer. |
+| **iPhone helper** | Each iPhone | A small app that lets your Mac control the iPhone. Reports may call it the `runner`. With a free Apple ID, sign it in Xcode [about every 7 days](/stuck/runner-stops-after-7-days). With a paid developer key, Warmr installs it in one click. |
+| **Bridge** | Inside the iPhone helper, on the iPhone | A small server that takes screenshots and sends gestures: tap, swipe, press Home and open an app. |
+| **Connection** | USB, Mac to iPhone | Each phone has one bridge connection. It opens only while something runs. |
 
 ## Why the bridge matters
 
-Warmr reads each screen from a screenshot and sends gestures through the bridge. It does not wait for the app to describe its screen element by element. A busy video feed, such as TikTok's For You feed or Reels, can keep that element-by-element view busy for a long time. Because Warmr works from screenshots and bridge gestures, a busy feed does not stall a warm-up.
+Warmr reads each screen from a screenshot and sends gestures through its own bridge. It does not wait for the app to describe its screen element by element. A busy video feed, such as TikTok's For You feed or Reels, can keep that element-by-element view busy for a long time. Because Warmr works from screenshots and bridge gestures, a busy feed does not stall a warm-up.
 
 Warmr finds buttons by reading the text in the screenshot, and by matching icons. Positions are stored as fractions of the screen, so the same plan works across iPhone sizes. When an app update moves a button, that is what the [tap repair tools](/agents/fix#a-tap-misses-a-button) correct.
 
 ## What this means when you debug
 
-- **Check the phone's status.** Read `overall` and `nextAction` in `warmr.doctor`. The iPhone helper port field is always empty. The bridge field can be empty when the phone is idle. An empty field alone means no check ran. See [The iPhone helper keeps stopping](/agents/fix#the-iphone-helper-keeps-stopping-code-45).
+- **Check the phone's status.** Read `overall` and `nextAction` in `warmr.doctor`. The `runner` port field is always empty. The bridge field can be empty when the phone is idle. An empty field alone means no check ran. See [The iPhone helper keeps stopping](/agents/fix#the-iphone-helper-keeps-stopping-code-45).
 - **One owner per phone.** Only one copy of Warmr can drive a phone at a time. Two copies open, or an Xcode test holding the phone, shows up as a `runtime` or connection failure.
-- **Evidence is a screenshot.** Saved failures include the screenshot Warmr read, so your agent can open it with `warmr.repair.ui_tree` and see exactly what Warmr saw.
+- **Check for a screenshot.** If Warmr saved one, your agent can open it with `warmr.repair.ui_tree` to see what Warmr saw. Otherwise, the report may say **none captured**.
 - **The phone stays yours.** Your logins stay in the apps on your iPhone. Warmr never needs your passwords.
 
 Next: [Run](/agents/run), [Debug](/agents/debug), [Fix](/agents/fix).
