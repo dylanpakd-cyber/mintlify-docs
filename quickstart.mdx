@@ -16,7 +16,7 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 />
 
 <Note>
-  The iPhone setup steps below (3 to 5) are the part people skip and then wonder why nothing runs. Don't skip them. With **XCTest**, an iPhone can't run activity or post until the iPhone helper is installed on it.
+  The iPhone setup steps below (3 to 5) are the part people skip and then wonder why nothing runs. With **XCTest**, an iPhone can't run activity or post until the iPhone helper is installed on it.
 </Note>
 
 <Tip>
@@ -47,16 +47,16 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
   <Step title="Prepare the iPhone's settings">
     For **Phone HID** warm-ups, follow [Set up Phone HID](/stuck/phone-hid) instead. For **XCTest** or posting, turn on **Settings > Privacy & Security > Developer Mode** on the iPhone. After the restart, confirm **Developer Mode**.
 
-    Turn on **Settings > Developer > Enable UI Automation**. Set **Appearance** to **Light**. Turn **StandBy** off. Set **Auto-Lock** to **Never**.
+    For **XCTest**, turn on **Settings > Developer > Enable UI Automation**. Set **Appearance** to **Light**. Turn **StandBy** off. Set **Auto-Lock** to **Never**.
 
     Before you post, open **Settings > Photos** and turn off **iCloud Photos**. A photo from your own library could end up in a post.
 
     See [Prepare each iPhone](/setup/iphone-settings).
   </Step>
   <Step title="Install the iPhone helper">
-    The iPhone helper is a small app that Warmr puts on the iPhone. New iPhones start on **XCTest**, which needs the iPhone helper. If you choose **Phone HID**, skip this step for warm-ups. Posting still needs the current posting helper on that iPhone. See [Install the iPhone helper](/setup/install-runner).
+    The iPhone helper is a small app that Warmr puts on the iPhone. New iPhones start on **XCTest**, which needs the iPhone helper. See [Install the iPhone helper](/setup/install-runner). If you choose **Phone HID**, skip this step. To post, you need **Developer Mode** and the [current photo helper](/agents/fix#posts-fail-at-the-save-to-photos-step), a separate app.
 
-    Click **Show all pages** at the bottom of the sidebar if needed. Open **Phones > Devices**. Under **XCTest setup**, choose how to install the iPhone helper:
+    Click **Show all pages** at the bottom of the sidebar if needed. Open **Phones > Devices**. If **XCTest setup** is missing, choose **XCTest (Recommended)** for this iPhone under **Input method**. Under **XCTest setup**, choose how to install the iPhone helper:
 
     - **Free Apple ID**. Open **Sign via Xcode Manually (free Apple ID)**. Follow [the free install steps](/stuck/blocked-add-your-api-key#you-have-a-free-apple-id) to get the project and pick your team. Use **Product > Test** in Xcode. Repeat the test every 7 days.
     - **Paid Apple Developer account**. Open **App Store Connect API (paid Apple Developer account)**. Follow [the paid install steps](/stuck/blocked-add-your-api-key#you-have-a-paid-apple-developer-account) to make and save your key. Click **Sign & Install** beside your iPhone. Repeat once a year.
@@ -83,11 +83,11 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
     After adding your first account, quit and reopen Warmr once for warm-ups after posts. Wait until no warm-up is running because quitting stops it. **Warm around posts** is on by default but optional.
   </Step>
   <Step title="Start your first warm-up">
-    Open **Home**. Click **Warm up** to start on every ready iPhone.
+    Click **Show fewer pages** at the bottom of the sidebar if needed. Open **Home**. Click **Warm up** to start on every ready iPhone.
 
     If **Warm up** is grey, check the line for your iPhone:
 
-    - **Ready**: Click **Show all pages** at the bottom of the sidebar if needed. Open **Accounts > Warm-up times**. Click the tab with your iPhone's name once. This makes its warm-up plan. Click **Home > Warm up**.
+    - **Ready**: Click **Show all pages** at the bottom of the sidebar if needed. Open **Accounts > Warm-up times**. If you have one iPhone, it’s already selected. If you have several, click the tab for yours. Warmr makes a plan for its accounts if needed. Click **Warm up** on this page.
     - **New iPhone**: If you haven't added your TikTok or Instagram account yet, use **Accounts > Add by hand > One account**. This makes the plan too.
 
     For other cases, see [No phones are ready to warm up](/stuck/no-phones-are-ready).

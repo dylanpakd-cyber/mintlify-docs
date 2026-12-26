@@ -16,7 +16,7 @@ Click the red mark at the top of Xcode. Match the words to [Xcode signing errors
 1. Unlock your iPhone and plug it straight into your Mac.
 2. On your iPhone, check **Settings > Privacy & Security > Developer Mode** is on.
 3. In Warmr, click **Show all pages** at the bottom of the sidebar if needed, then **Phones > Devices**.
-4. Under **XCTest setup**, open **App Store Connect API (paid Apple Developer account)**. Click **Sign & Install** beside your iPhone.
+4. If **XCTest setup** is missing, choose **XCTest (Recommended)** for this iPhone under **Input method**. Under **XCTest setup**, open **App Store Connect API (paid Apple Developer account)**. Click **Sign & Install** beside your iPhone.
 
 ## If it fails again, open the newest install log
 
@@ -31,7 +31,7 @@ Click the red mark at the top of Xcode. Match the words to [Xcode signing errors
 - **Developer Mode**. Turn it on as shown above.
 - **license agreement**. Accept the license in Xcode.
 - **Ineligible destinations**. Install your iPhone's iOS version under **Xcode > Settings > Components**.
-- **No profiles for**. Check that your team key has **App Manager** or **Admin** access.
+- **No profiles for**. Apple has no profile for this iPhone. Register it with the Apple Developer team that signs the iPhone helper, then install again. Your team key needs **App Manager** or **Admin** access to register it.
 - **VPN & Device Management**. Trust the developer on your iPhone. See [Untrusted Developer](/stuck/untrusted-developer).
 - **pairing record**. Unplug and reconnect your iPhone. Tap **Trust** and enter its passcode.
 - After the fix, click **Sign & Install** again.

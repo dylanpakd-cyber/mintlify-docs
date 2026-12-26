@@ -16,7 +16,7 @@ Install it first. See [Install without a key](/stuck/blocked-add-your-api-key).
 Keep your iPhone plugged in and unlocked for a minute.
 
 1. In Warmr, click **Show all pages** at the bottom of the sidebar if needed, then **Phones > Devices**.
-2. Under **XCTest setup**, check **App Store Connect API (paid Apple Developer account)** first. If it says **Key saved**, you can't save **Your Apple Team ID**. Follow the next section.
+2. If **XCTest setup** is missing, choose **XCTest (Recommended)** for this iPhone under **Input method**. Under **XCTest setup**, check **App Store Connect API (paid Apple Developer account)** first. If it says **Key saved**, you can't save **Your Apple Team ID**. Follow the next section.
 3. Otherwise, go to **Save your Xcode Team ID** below.
 
 ## The paid account card says **Key saved**
@@ -30,7 +30,7 @@ Warmr uses the team from your saved key.
 
 ## Save your Xcode Team ID
 
-1. In Warmr, click **Show all pages** at the bottom of the sidebar if needed, then **Phones > Devices**. Under **XCTest setup**, open **Sign via Xcode Manually (free Apple ID)**.
+1. In Warmr, click **Show all pages** at the bottom of the sidebar if needed, then **Phones > Devices**. If **XCTest setup** is missing, choose **XCTest (Recommended)** for this iPhone under **Input method**. Under **XCTest setup**, open **Sign via Xcode Manually (free Apple ID)**.
 2. In Xcode, open **WarmrRunner > Signing & Capabilities**.
 3. Find **Bundle Identifier**. Your Team ID is the middle part of `com.YOUR-TEAM-ID.warmrrunner`. It has 10 letters or digits.
 4. If the middle part says `warmr`, choose your **Team** in Xcode first.
@@ -45,7 +45,7 @@ Warmr uses the team from your saved key.
 
 ## It worked when
 
-In Warmr on your Mac, **Warmr App (iOS)** turns green beside your iPhone under **Phones**. If you see **Use ⌘U, not ▶ Run**, Warmr found the right team but only half the iPhone helper. See [Finish the install](/stuck/use-command-u).
+In Warmr on your Mac, **Warmr App (iOS)** turns green beside your iPhone under **Phones**. If you see **The iPhone helper is only half installed**, follow [Finish the install](/stuck/use-command-u).
 
 ## Still stuck
 

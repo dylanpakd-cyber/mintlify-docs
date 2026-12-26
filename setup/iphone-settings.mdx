@@ -16,7 +16,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
 />
 
 <Warning>
-  Turn on **Settings > Developer > Enable UI Automation**. Warmr needs it to tap and type. Set **Appearance** to **Light**. Turn **StandBy** off. These settings help keep sessions from getting stuck.
+  For **XCTest**, turn on **Developer Mode** and **Settings > Developer > Enable UI Automation**. For [Phone HID](/stuck/phone-hid) warm-ups, skip both. Posting still needs **Developer Mode**. Set **Appearance** to **Light**. Turn **StandBy** off. These settings help keep sessions from getting stuck.
 </Warning>
 
 ## The settings, in order
@@ -25,7 +25,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Trust the Mac">
     Plug the iPhone into your Mac with a USB data cable. Unlock the iPhone. When **Trust This Computer?** appears, tap **Trust**. Enter your passcode if asked.
   </Step>
-  <Step title="Turn on Developer Mode">
+  <Step title="Turn on Developer Mode for XCTest or posting">
     On the iPhone, open **Settings > Privacy & Security > Developer Mode**. Turn it on. Confirm the restart. After the restart, unlock the iPhone and confirm **Developer Mode** again.
 
     The iPhone needs **Developer Mode** to run the iPhone helper.
@@ -34,7 +34,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
       **Developer Mode** appears after you connect the iPhone to a Mac with Xcode. If it's still missing, see [Developer Mode](/stuck/developer-mode).
     </Note>
   </Step>
-  <Step title="Enable UI Automation (required)">
+  <Step title="Enable UI Automation for XCTest">
     On the iPhone, open **Settings**. Scroll to the bottom. Open **Developer**. Turn on **Enable UI Automation**.
 
     **Developer** appears after you turn on **Developer Mode**. If Warmr shows **Code 41**, check [Enable UI Automation](/stuck/enable-ui-automation).
@@ -84,8 +84,8 @@ Check these in order before you install the iPhone helper:
 
 - [ ] Installed Xcode in **Applications** on the Mac and opened it once
 - [ ] Plugged in the iPhone and trusted the Mac
-- [ ] Turned on **Settings > Privacy & Security > Developer Mode**
-- [ ] Turned on **Settings > Developer > Enable UI Automation**
+- [ ] For **XCTest** or posting, turned on **Settings > Privacy & Security > Developer Mode**
+- [ ] For **XCTest**, turned on **Settings > Developer > Enable UI Automation**
 - [ ] Auto-Lock = Never (or at least 5 minutes)
 - [ ] Brightness at half or higher
 - [ ] **Appearance = Light** (not Dark, not Automatic)
@@ -98,4 +98,4 @@ Check these in order before you install the iPhone helper:
   Setting up several iPhones? Run the whole checklist on one device first and confirm a warm-up works end to end before repeating it on your other iPhones. It's faster to catch a missed setting once than ten times.
 </Tip>
 
-Settings done? Next, [install the iPhone helper](/setup/install-runner) on each iPhone.
+Settings done? For **XCTest**, [install the iPhone helper](/setup/install-runner) on each iPhone.
