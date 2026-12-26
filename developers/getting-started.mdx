@@ -19,7 +19,7 @@ Keep the org on Pro or Studio for as long as you call the API. A downgrade off t
 
 ## 2. Mint a key and choose its scopes
 
-Mint a `wk_live_…` key in the **Developers** tab of the Warmr app (or the web cockpit at `app.warmr.so`). Minting is a **dashboard-only** action an org **owner or operator** performs. An API session can never mint or revoke keys, so a leaked key can't escalate itself into more keys. You see the raw key **once**; store it in a secret manager.
+Mint a `wk_live_…` key on the **Developers** page of the web app at `app.warmr.so`. Minting is a **dashboard-only** action an org **owner or operator** performs. An API session can never mint or revoke keys, so a leaked key can't escalate itself into more keys. You see the raw key **once**; store it in a secret manager.
 
 Pick the [scopes](/developers/scopes) the key needs **at mint time**; a key never gains a scope it wasn't minted with:
 

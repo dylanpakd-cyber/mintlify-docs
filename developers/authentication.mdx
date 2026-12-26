@@ -13,7 +13,7 @@ The [SDK](/developers/sdk-quickstart) does this exchange, caches the token, and 
 
 ## Getting a key
 
-Mint a `wk_live_…` key in the **Developers** tab of the Warmr app (or the web cockpit at `app.warmr.so`). The API key is included on **Pro** and **Studio**. An org **owner or operator** mints it. You see the raw key **once**. Store it in a secret manager.
+Mint a `wk_live_…` key on the **Developers** page of the web app at `app.warmr.so`. The API key is included on **Pro** and **Studio**. An org **owner or operator** mints it. You see the raw key **once**. Store it in a secret manager.
 
 Key lifecycle (mint, revoke, choose scopes) is a **dashboard-only** action. An API session can call `/v1`, but it can **never mint or revoke keys**, so a leaked key can't escalate itself into more keys. Pick the [scopes](/developers/scopes) the key needs at mint time; a key never gains a scope it wasn't minted with.
 
