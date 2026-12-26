@@ -116,6 +116,14 @@
               "stuck/needs-you-log-in"
             ]
           },
+          {
+            "group": "Posts",
+            "pages": [
+              "stuck/gallery-mismatch",
+              "stuck/clip-on-hold",
+              "stuck/same-username-two-apps"
+            ]
+          },
           "setup/troubleshooting",
           "faq"
         ]
