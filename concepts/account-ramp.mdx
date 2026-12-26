@@ -4,11 +4,11 @@ sidebarTitle: "Warm-up"
 description: "What Warmr does during a new account's warm-up in Incubator, how long it lasts, and why Warmr does not post for the account until it ends."
 ---
 
-When you add an account as **Brand new** (or **Aged, but dormant**) in Incubator, Warmr warms it up before it posts. You pick the length for a brand-new account. **Pick 3 days**: warming up only takes 2 to 3 days, and longer is overkill. 5 and 7 days are still available. Warmr does not post for the account until the warm-up ends. An account you add as **Aged, active** skips the warm-up and goes straight into Autopilot. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
+When you add an account as **Brand new** (or **Aged, but dormant**) in Incubator, Warmr warms it up before it posts. You pick the length for a brand-new account. **Pick 3 days**: you can pick 5 or 7, but that's overkill. Failed days don't count. Instagram needs at least 3. TikTok may need just 2. Warmr does not post for the account until the warm-up ends. An account you add as **Aged, active** skips the warm-up and goes straight into Autopilot. The full rules are in [Account lifecycle](/concepts/account-lifecycle).
 
 ## What a warm-up session does
 
-Each day Warmr runs up to three sessions on your iPhone, through the TikTok, Instagram or Facebook app.
+Incubator works on TikTok and Instagram only. Warmr runs one session a day on your iPhone. If it fails, Warmr tries up to two more times.
 
 <CardGroup cols={2}>
   <Card title="Scroll and watch" icon="scroll">
@@ -18,22 +18,26 @@ Each day Warmr runs up to three sessions on your iPhone, through the TikTok, Ins
     Warmr likes some of the videos it watches. On TikTok it also saves some. On Instagram it reposts a few.
   </Card>
   <Card title="Follow" icon="user-plus">
-    Warmr follows some creators.
+    Warmr follows some creators on TikTok and Instagram. Follows are off by default on Facebook. Warmr does not follow anyone on X or LinkedIn.
   </Card>
   <Card title="Search" icon="search">
-    On training days, Warmr searches the niche terms you gave it and scrolls the results. If you gave no terms, it warms the feed only.
+    Only TikTok and Instagram use search. On training days, Warmr searches your terms and scrolls the results. With no terms, it stays on the feed.
   </Card>
 </CardGroup>
 
-Warmr never types a comment during a warm-up.
+On TikTok and Instagram, the warm-up never comments. When Claude Code connects with write access, comment offers are on by default. After the day's warm-up, your agent can offer to comment. The limit is 3 comments a day per app on each iPhone. Keep the Warmr window open and in front. Warmr asks "Allow this phone job?" each time. You must click **Allow this job** within 45 seconds. To stop the offers, turn off **Comment for me while scrolling** on **Agent**.
 
-## Warm, post, warm (Warmup-Wrap)
+Facebook warm-ups can leave up to 3 short comments per run without asking. To choose the AI, press **Command-comma** in Warmr. Under **Tap Recovery > Agent Questions**, find **Ask through**. It defaults to your Claude plan through Claude Code on your Mac. You can also use your connected agent or your own Anthropic API key. Choose **Off** to stop these comments.
 
-After an account graduates, a posting slot can run a short warm-up session before the post and another one after it. In the app this is the **Warmup-Wrap** workflow. It works on TikTok, Instagram and Facebook.
+## Post, then warm up
+
+On TikTok, Instagram and Facebook, Warmr posts first, then warms up for about 10 minutes. This covers **Home > Post now**, scheduled posts and web posts.
+
+After adding your first account, quit and reopen Warmr once for warm-ups after posts. Wait until no warm-up is running because quitting stops it. **Warm around posts** is on by default but optional.
 
 ## Why physical iPhones
 
-Warmr runs entirely on physical iPhones you own, via on-screen taps. There are no API calls, no browser automation, and no emulators. Two practical consequences: you never hand your logins to a third party or paste an API key anywhere, and the app works through the same interface you do, so it keeps working when a platform changes something an unofficial API would have depended on.
+Warmr runs entirely on physical iPhones you own, via on-screen taps. There are no social platform API calls for posting or scrolling, no browser automation, and no emulators. Two practical consequences: you never hand your logins to a third party, and the app works through the same interface you do, so it keeps working when a platform changes something an unofficial API would have depended on.
 
 <Tip>
   Keep your iPhones plugged in and your Mac awake, so Warmr can run each day's sessions.
