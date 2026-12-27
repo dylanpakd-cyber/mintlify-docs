@@ -27,10 +27,12 @@ Ask your agent to call `warmr.setup.status` again.
 - In Terminal, `warmrctl` shows **automation disabled** and exit code 4.
 - In chat, the agent says **Agent changes are off in Warmr Settings. This tool did not run.**
 
-There is no switch in **Settings**. To turn automation back on, run this command in Terminal.
+In Warmr, click **Settings** in the sidebar. Open the **Settings** tab and choose **Your agent**. Turn on **Let your agent make changes**. If the switch is already on, turn it off and back on.
+
+Or run this command in Terminal:
 
 ```bash
-defaults delete com.warmr.app automation.enabled
+defaults write com.warmr.app automation.enabled -bool YES
 ```
 
 ## The phone is not ready
