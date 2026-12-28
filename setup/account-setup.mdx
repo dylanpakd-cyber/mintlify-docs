@@ -1,0 +1,112 @@
+---
+title: "Account setup"
+sidebarTitle: "Account setup"
+description: "Prepare a fresh iPhone, set up its network, create TikTok and Instagram accounts, and hand them to Warmr for warm-up."
+---
+
+This page covers what to do **before** you add an account to Warmr: preparing the iPhone, setting up its network, creating the account, and setting up the profile. Once the account exists and is signed in on the iPhone, continue with [Add accounts](/setup/adding-accounts).
+
+<Note>
+  Warmr does not create accounts for you. You create and sign in to each account in the TikTok or Instagram app on the iPhone, then add it to Warmr.
+</Note>
+
+## Before you start
+
+- A prepared iPhone. See [Prepare each iPhone](/setup/iphone-settings).
+- A network set up for that iPhone. See [Proxies](/setup/proxies).
+- A fresh Apple ID for this iPhone, if you plan to download the apps or sign up with Apple.
+
+## 1. Prepare the iPhone
+
+<Steps>
+  <Step title="Start clean">
+    Use an iPhone that has been factory reset, with no leftover Apple ID history or restored backup from another setup.
+  </Step>
+  <Step title="Set the region to match your audience">
+    Set the language, region and time zone to match the audience you want to reach. For a US audience, that means English, United States, and a US time zone.
+  </Step>
+  <Step title="Use one Apple ID per iPhone">
+    Create a fresh Apple ID for this iPhone and do not reuse it on another iPhone. Verifying the Apple ID with a non-US phone number does not break location targeting, since platforms read location from the network IP rather than the Apple ID number.
+  </Step>
+  <Step title="Turn off automatic app updates">
+    In **Settings > Apps > App Store**, turn off automatic updates so an app update does not change the layout in the middle of a session.
+  </Step>
+</Steps>
+
+## 2. Set up the network
+
+<CardGroup cols={2}>
+  <Card title="Recommended: dedicated ISP proxy over SOCKS5" icon="star">
+    A dedicated static IP from a real ISP, assigned to one iPhone only. **IPRoyal** is the recommended provider: best value, quick to configure, dedicated ISP proxy over SOCKS5, one IP per iPhone. See [Proxies](/setup/proxies).
+  </Card>
+  <Card title="Alternatives" icon="signal">
+    A 4G mobile proxy, a residential proxy, or a dedicated SIM card used for mobile data on that iPhone.
+  </Card>
+</CardGroup>
+
+- **One IP per iPhone.** Never assign the same proxy IP to more than one iPhone. The accounts on one iPhone share its IP.
+- **Avoid** cheap shared pools, datacenter proxies and free proxies. Specific US carrier names matter far less than having a dedicated IP whose network owner (ASN) and geolocation cleanly show your target country.
+- **Use SOCKS5**, not HTTP.
+- **Check before you open the app.** Confirm the IP's location and network owner match the country you are targeting (for example with `bgp.he.net` or `geo.brdtest.com`), and never open TikTok or Instagram while the proxy is off.
+- **Keep it consistent.** Do not change the IP or country during setup or warm-up.
+
+### Airplane mode and iPhones without a SIM
+
+A SIM is not required. If the iPhone has no SIM, keep **Airplane Mode on with Wi-Fi enabled** through its proxy so all traffic leaves strictly through that one IP with no conflicting cellular or carrier-country signal. If you do use a SIM, make sure its country matches the proxy and the audience you are targeting.
+
+## 3. Create the account
+
+<Steps>
+  <Step title="Connect the proxy first">
+    Turn on the proxy and verify the IP location and ASN before you download or open TikTok or Instagram.
+  </Step>
+  <Step title="Download the app">
+    Install TikTok or Instagram from the App Store only after the proxy is active.
+  </Step>
+  <Step title="Check for a carried-over profile">
+    If the app opens and already shows a profile, that profile was carried over from an earlier setup. Stop and factory reset the iPhone before creating the account.
+  </Step>
+  <Step title="Sign up">
+    **Sign in with Apple** is the cleanest default. A fresh **Outlook** or **Gmail** address created on the phone right before signup also works well. Avoid signing up with a phone number.
+  </Step>
+  <Step title="Pace signups and use unique details">
+    Use a unique email address and password for every account, and a simple username with no repeated pattern across accounts. TikTok vs. Instagram order does not matter, but leave breathing room between platforms and stick to **1 new account per phone per day** (24 hours apart) on the same platform.
+  </Step>
+</Steps>
+
+<Warning>
+  Never reuse signup details, Apple IDs, phone numbers or recovery emails across iPhones or accounts.
+</Warning>
+
+## 4. Set up the profile
+
+- Add a neutral profile photo during warm-up. Avoid logos and reused images.
+- Keep the bio generic at first. No selling and no links early on.
+- Set the profile up once, then leave it alone. Avoid repeated edits to the photo or bio during warm-up.
+- Wait until after your 3-day warm-up (around day 4) to switch an Instagram account to a **Creator / Professional** account, and enable **2FA** once the account is settled.
+- Add a bio link only after the account has real traction.
+
+## 5. Hand the account to Warmr
+
+1. Make sure the account is signed in on the iPhone.
+2. In Warmr, add it as **Brand new**. See [Add accounts](/setup/adding-accounts).
+3. Warmr warms it up in **Incubator** before posting. Start with **3 days minimum**. See [Account lifecycle](/concepts/account-lifecycle).
+
+### If Instagram suspends a new account at birth and restores it
+
+If an account is auto-suspended right after signup and restores cleanly after appeal, you can usually keep using it. Let it sit for a day before running activity, add it to Warmr as **Brand new**, and run the full 3-day Incubator warm-up. If your first 5+ posts after warm-up stay stuck under ~20 views, log out, retire the account, and start fresh.
+
+## Checklist
+
+- iPhone factory reset, region and time zone set for your audience
+- Fresh Apple ID, used on this iPhone only
+- Automatic app updates off
+- Dedicated IP for this iPhone, SOCKS5, proxy on (Airplane Mode on + Wi-Fi only if no SIM)
+- IP location and network owner match the target country
+- App downloaded only after the proxy was on
+- No carried-over profile when the app opened
+- Unique signup details (Sign in with Apple, or fresh Outlook/Gmail), max 1 new account per platform per phone per day
+- Neutral photo + generic bio set once, no links early, Creator switch after 3-day warm-up
+- Account added to Warmr as **Brand new** for 3+ days in Incubator
+
+Questions? Email [hi@warmr.so](mailto:hi@warmr.so) or ask in the Warmr Discord.
