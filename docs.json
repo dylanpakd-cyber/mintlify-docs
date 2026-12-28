@@ -57,6 +57,7 @@
               "setup/iphones",
               "setup/iphone-settings",
               "setup/install-runner",
+              "setup/account-setup",
               "setup/adding-accounts",
               "setup/proxies"
             ]
