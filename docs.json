@@ -96,7 +96,8 @@
               "stuck/no-warmr-app-ios",
               "stuck/untrusted-developer",
               "stuck/runner-stops-after-7-days",
-              "stuck/phone-hid"
+              "stuck/phone-hid",
+              "troubleshooting/bluetooth-hid-drops"
             ]
           },
           {
