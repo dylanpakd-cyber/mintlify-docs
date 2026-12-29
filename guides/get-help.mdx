@@ -6,13 +6,13 @@ keywords: ["book a call", "book a demo", "setup call", "is there any support", "
 icon: "message-circle"
 ---
 
-We don't do calls or demos. We answer in Discord and by email. A report with the details below gets you an answer without a second round of questions.
+We don't do calls or demos. We answer in Discord and by email. The details below help us find the cause.
 
 <Note>
   **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
 
   ```text wrap
-  Read https://docs.warmr.so/guides/get-help.md, run the read-only checks it lists, fill in the report template for me, and remove account names, phone IDs and keys before you show it to me.
+  Read https://docs.warmr.so/guides/get-help.md, run only the read-only checks it lists, fill in the report template for me, and remove account names, phone IDs and keys before you show it to me. I send the report myself.
   ```
 </Note>
 
@@ -25,12 +25,12 @@ We don't do calls or demos. We answer in Discord and by email. A report with the
     **Check:** a page with your message, or no result.
   </Step>
   <Step title="Ask your agent">
-    Ask: "What is wrong with Warmr right now? Find the cause and do not change anything." It runs `warmr.diagnose`. With no agent, run `warmrctl doctor` in Terminal.
+    Ask: "What is wrong with Warmr right now? Find the cause and do not change anything." It runs `warmr.diagnose`. With no agent, open Warmr and run `warmrctl doctor --no-launch` in Terminal. This only looks.
 
     **Check:** you have a list of issues with a fix for each, or a list with none.
   </Step>
   <Step title="Pause the runs that fail">
-    On **Home**, click **Pause** for that iPhone. Running the same failure again does not fix it.
+    On **Home**, click **Pause** for that iPhone. Running the same failure again rarely helps.
 
     **Check:** the iPhone says **Paused**.
   </Step>
@@ -87,4 +87,6 @@ We don't do calls or demos. We answer in Discord and by email. A report with the
 
 ## Billing
 
-For plans, trials and cancelling, see [Plans](/billing/plans) and the [billing FAQ](/billing/faq). For a refund or a charge you do not know, email [hi@warmr.so](mailto:hi@warmr.so) from the address you use on Whop.
+- **Plans and trials:** see [Plans](/billing/plans) and the [billing FAQ](/billing/faq).
+- **Cancel:** message us in the Whop chat or at [hi@warmr.so](mailto:hi@warmr.so). Access stops right away once it is cancelled, so run anything you want to finish first.
+- **A refund or a charge you do not know:** email [hi@warmr.so](mailto:hi@warmr.so) from the address you use on Whop.

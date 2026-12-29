@@ -11,7 +11,7 @@ A day counts when one warm-up ends with **Success**. If a day is missed, the end
   **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
 
   ```text wrap
-  Read https://docs.warmr.so/stuck/incubator-day-did-not-count.md, list my last warm-up runs with read-only checks, and tell me which days counted and why the others did not.
+  Read https://docs.warmr.so/stuck/incubator-day-did-not-count.md, list my last warm-up runs with read-only checks, and tell me which days counted and why the others did not. Do not start, pause, reset or remove anything without my yes.
   ```
 </Note>
 
@@ -22,8 +22,8 @@ A day counts when one warm-up ends with **Success**. If a day is missed, the end
 | Result | Does the day count? | What happened |
 |---|---|---|
 | **Success** | Yes | The warm-up finished. |
-| **Incomplete** | No | It ran, but stopped before it had done enough. |
-| **Interrupted** | No | Something cut it off, such as Warmr closing, an update or the iPhone going offline. |
+| **Incomplete** | No | It ran, but did less than a full warm-up needs. |
+| **Interrupted** | No | The run was cut off, for example because someone stopped it or Warmr closed. |
 | **Failed** | No | It hit an error. Warmr tries up to two more times that day. |
 
 ## Get the day to count
@@ -37,7 +37,7 @@ A day counts when one warm-up ends with **Success**. If a day is missed, the end
   <Step title="Check the Mac and the iPhone">
     Keep the Mac on and awake with Warmr open. Leave the iPhone plugged in and unlocked, with **Auto-Lock** set to **Never**.
 
-    **Check:** on **Home**, the iPhone is there and does not say **Paused**.
+    **Check:** on **Home**, the iPhone is there and does not say **Paused**. The account is not paused in **Incubator**.
   </Step>
   <Step title="Run it now">
     Click **Lite** at the bottom of the sidebar, then **Home > Warm up**. Do not use the iPhone while it runs.
@@ -58,7 +58,7 @@ Click **Advanced > Incubator** and open the account. Click **More actions**.
 - **Pause** stops the daily warm-up and keeps your days.
 - **Resume** carries on from the same day.
 - **Reset** goes back to day 1. You lose the days you earned.
-- **Remove account** takes it out of Incubator.
+- **Remove account** asks how you want to remove it.
 
 You do not need **Reset** after a missed day.
 

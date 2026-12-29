@@ -7,7 +7,7 @@ keywords: ["The verified phone forward closed without a runner response. No rest
 
 The phone forward is the connection Warmr uses to talk to the runner on your iPhone, over the cable. The runner is the small helper app Warmr puts on the iPhone. The connection closed before the runner answered.
 
-**No restart was authorized** means Warmr did not restart anything on its own. You do that in the steps below. There is nothing to approve.
+**No restart was authorized** means Warmr did not restart the connection on its own. The steps below do that. If your agent runs them, it asks you before each change.
 
 You see one of these:
 
@@ -18,7 +18,7 @@ You see one of these:
   **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
 
   ```text wrap
-  Read https://docs.warmr.so/stuck/phone-forward-closed.md, run the read-only checks for this iPhone first, then show me each change and wait for my yes.
+  Read https://docs.warmr.so/stuck/phone-forward-closed.md, run the read-only checks for this iPhone first, then show me the exact command for each change and wait for my yes before each one. Do not retry a post.
   ```
 </Note>
 
@@ -33,9 +33,9 @@ After each step from 2 on, test it: in Warmr, click **Lite**, then **Home > Warm
     **Check:** you know if the post went out. If it did, do not send it again.
   </Step>
   <Step title="Plug the iPhone in again">
-    Unplug the cable, wait 10 seconds and plug it straight into the Mac without a hub. Enter your passcode on the iPhone. Tap **Trust** if it asks.
+    Unplug the cable, wait 10 seconds and plug it straight into the Mac without a hub. Enter your passcode on the iPhone. Tap **Trust** if it asks. Wait for the iPhone to appear on **Home**.
 
-    **Check:** the iPhone shows on **Home** within a minute.
+    **Check:** the iPhone shows on **Home**.
   </Step>
   <Step title="Look for another app on the iPhone's connection">
     Quit other copies of Warmr. Stop any Xcode test on this iPhone.
@@ -43,12 +43,12 @@ After each step from 2 on, test it: in Warmr, click **Lite**, then **Home > Warm
     **Check:** one Warmr is open, and Xcode says no test is running.
   </Step>
   <Step title="Check the iPhone">
-    In Terminal, run:
+    Keep Warmr open. In Terminal, run these. They only look:
 
     ```bash
-    warmrctl devices list
-    warmrctl devices doctor --udid <UDID>
-    warmrctl tunnel status --udid <UDID>
+    warmrctl devices list --no-launch
+    warmrctl devices doctor --udid <UDID> --no-launch
+    warmrctl tunnel status --udid <UDID> --no-launch
     ```
 
     **Check:** you see your iPhone and any problem it has. If doctor names a fix, do that first.
@@ -57,25 +57,25 @@ After each step from 2 on, test it: in Warmr, click **Lite**, then **Home > Warm
     The first command shows what would change. The second one does it.
 
     ```bash
-    warmrctl tunnel restart --udid <UDID> --dry-run
+    warmrctl tunnel restart --udid <UDID> --dry-run --no-launch
     warmrctl tunnel restart --udid <UDID>
     ```
 
     Run the second command only if the first one names this iPhone and no other.
 
-    **Check:** `warmrctl devices doctor --udid <UDID>` says `ready`.
+    **Check:** `warmrctl devices doctor --udid <UDID> --no-launch` says `ready`.
   </Step>
   <Step title="Reset the runner">
-    This restarts the helper app on the iPhone. Use it only if the last step did not work:
+    This clears a stuck helper app so it can start again. Use it only if the last step did not work:
 
     ```bash
     warmrctl devices reset-runner --udid <UDID>
     ```
 
-    **Check:** `warmrctl devices doctor --udid <UDID>` says `ready`, and one warm-up starts.
+    **Check:** `warmrctl devices doctor --udid <UDID> --no-launch` says `ready`, and one warm-up starts.
   </Step>
   <Step title="Restart the iPhone">
-    Turn the iPhone off and on. Enter your passcode and wait a minute.
+    Turn the iPhone off and on. Enter your passcode and wait for it to appear on **Home**.
 
     **Check:** the iPhone shows on **Home**, and one warm-up runs to the end.
   </Step>
@@ -87,4 +87,4 @@ After each step from 2 on, test it: in Warmr, click **Lite**, then **Home > Warm
 - If you use a hub, check that it has its own power supply. See [What to buy](/guides/what-to-buy).
 - With a free Apple ID, the runner stops after 7 days. [Install it again](/stuck/runner-stops-after-7-days).
 
-If it still closes, [send one report](/guides/get-help) with the output of `warmrctl devices doctor`.
+If it still closes, [send one report](/guides/get-help) with the output of `warmrctl devices doctor --no-launch`.

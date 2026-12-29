@@ -2,7 +2,7 @@
 title: "My post failed"
 sidebarTitle: "My post failed"
 description: "Check the phone before you retry, so you never post twice. Then match the message: gallery mismatch, already reached, import sentinel, caption screen or HTTP 400."
-keywords: ["Gallery mismatch before selection", "Not posted: this clip already reached", "could not be confirmed", "import sentinel not confirmed", "PHPhotosErrorDomain error 3302", "expected caption screen before posting, saw unknown", "HTTP 400", "post fails when I retry", "scheduled post did not go out", "carousel failed"]
+keywords: ["Gallery mismatch before selection", "Not posted: this clip already reached", "could not be confirmed", "import sentinel not confirmed", "PHPhotosErrorDomain error 3302", "expected caption screen before posting, saw unknown", "HTTP 400", "Posted 0", "0 posted", "post fails when I retry", "scheduled post did not go out", "carousel failed"]
 ---
 
 A failed post can still be on the account. Look at the phone first, then retry.
@@ -11,7 +11,7 @@ A failed post can still be on the account. Look at the phone first, then retry.
   **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
 
   ```text wrap
-  Read https://docs.warmr.so/stuck/post-failed.md, find my last failed post with read-only checks, tell me which message it matches, and do not post or retry anything until I say yes.
+  Read https://docs.warmr.so/stuck/post-failed.md, find my last failed post with read-only checks, tell me which message it matches, and explain the fix. Do not post, retry, delete or reinstall anything until I say yes.
   ```
 </Note>
 
@@ -37,32 +37,42 @@ A failed post can still be on the account. Look at the phone first, then retry.
   </Step>
 </Steps>
 
+## Posted 0
+
+The line starts with **Posted 0** and then says how many posts were skipped or failed, with the reason in brackets. For example: **Posted 0, 1 skipped (account incubating)**.
+
+1. Read the words in the brackets.
+2. **account incubating** means the account is still in its first warm-up. Warmr holds its posts until that ends. See [Account lifecycle](/concepts/account-lifecycle).
+3. For another reason, look for it on this page or in [I'm stuck](/stuck).
+
+**Check:** you know if the post was skipped or failed, and why.
+
 ## Gallery mismatch before selection
 
-Warmr could not tell which video in the phone's gallery was yours, so it stopped before it picked one. Nothing was posted.
+Warmr could not match your video in the phone's gallery, so it stopped. The end of the message says **The clip is kept; no video was tapped.**
 
-This can happen with sideways videos, and when two videos in the gallery look almost the same. We are working on it. There is no full fix in 3.3.2.
+One possible cause is two videos in the gallery that look almost the same. We do not have a confirmed fix for every case yet.
 
 1. In the iPhone's **Photos** app, delete the extra copy if the same clip is there twice. Keep your original somewhere else first.
-2. Use an upright 9:16 video if you have one.
+2. If you have an upright 9:16 version, use that one. It may help.
 3. Retry once.
 
 **Check:** the post finishes, and it is on the profile or in Drafts. If the same message comes back, [send a report](/guides/get-help).
 
 ## Not posted: this clip already reached @name
 
-Warmr sent this clip to this account in the last 24 hours. It blocks the same clip for the same account, so nothing goes out twice. Your other accounts are not affected.
+This clip reached that account's phone in the last 24 hours. Warmr holds it back because it may already be posted. The check is for one clip on one account.
 
 1. Check the profile and Drafts again.
 2. If the clip is in neither place, go to your Mac. Click **Advanced**, then **Clips**. Find the failed post and click **Retry** on it.
 3. Warmr says **This clip may already be on @name. Check the phone first.** Click **Continue** in that box only if you checked.
-4. If there is no **Retry** on the Mac, wait until 24 hours after the first try. Then send the clip again. Until then, every other way of sending it stops with the same message.
+4. If there is no **Retry** on the Mac, wait until 24 hours after the first try. Then send the clip again. Until then, sending it another way can stop with the same message.
 
 **Check:** the clip is on the profile once.
 
 ## A post to @name could not be confirmed
 
-Warmr pressed the button but did not see the result. It holds the post and does not count it as posted.
+Warmr did not see the post or a saved draft at the end. The clip may or may not be on the account.
 
 1. Check the profile and Drafts.
 2. If the post is there, you are done. If it is not, use the steps under **Not posted: this clip already reached @name** to send it again.
@@ -71,17 +81,17 @@ Warmr pressed the button but did not see the result. It holds the post and does 
 
 ## Import sentinel not confirmed, or PHPhotos error 3302
 
-The photo helper on the iPhone is older than your Warmr app. This often starts after a Warmr update.
+The photo helper on the iPhone is often older than your Warmr app. This can start after a Warmr update.
 
 1. In the menu bar, click **Warmr > Check for Updates…** and install any update.
-2. In Terminal, run `warmrctl devices doctor`. Look at the **Importer** column.
-3. If it says **STALE**, run `warmrctl devices reinstall-importer --udid <UDID> --watch`. The UDID is in `warmrctl devices list`.
+2. Keep Warmr open. In Terminal, run `warmrctl devices doctor --no-launch`. This only looks. Read the **Importer** column.
+3. If it says **STALE**, run `warmrctl devices reinstall-importer --udid <UDID> --watch`. This changes the helper on the iPhone. The UDID is in `warmrctl devices list --no-launch`.
 
-**Check:** `warmrctl devices doctor` no longer says **STALE**, and the next post gets past the gallery.
+**Check:** `warmrctl devices doctor --no-launch` no longer says **STALE**, and the next post gets past the gallery.
 
 ## Expected caption screen before posting, saw unknown
 
-TikTok can change a hashtag while Warmr types it, and that opens a list over the caption.
+Something may be covering the caption screen. It can be a Drafts pop-up, or the list TikTok can open while a hashtag is typed.
 
 1. On the iPhone, close any Drafts pop-up that is still open.
 2. Take the hashtags out of the caption.
