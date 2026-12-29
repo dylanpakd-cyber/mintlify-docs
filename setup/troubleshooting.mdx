@@ -261,8 +261,23 @@ Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with *
 - [A warm-up stops right away](/stuck/warm-up-stops-right-away)
 - [Warmr sees an unknown screen](/stuck/unknown-screen)
 - [**Needs you** or a request to log in](/stuck/needs-you-log-in)
+- [An Incubator day didn't count](/stuck/incubator-day-did-not-count)
+- [Instagram account can't be confirmed](/stuck/instagram-profile-check)
+- [My post failed](/stuck/post-failed)
 
 <AccordionGroup>
+  <Accordion title="Cannot choose an account: multiple configured entries share this handle.">
+    The same username is saved more than once, so Warmr cannot tell which one you mean. It stops before it touches the iPhone.
+
+    1. In Warmr, click **Accounts**.
+    2. Type the username in **Search devices, usernames, or lists**.
+    3. If it is there twice for the same app, click the extra row to open **Edit List**. Remove the extra line and click **Save**.
+    4. Search again. Each app should show the username once.
+    5. Send the post or start the warm-up again.
+
+    **You use the same username on two apps:** for example, on TikTok and on Instagram. That is fine to do, and you do not need to rename anything. In Warmr 3.3.2 it can still show this message. We are working on it. [Send a report](/guides/get-help) with both app names.
+  </Accordion>
+
   <Accordion title="Facebook runs require exactly one personal Profile per phone.">
     On **Home**, you may see **Warming up** and then **Ready** again. Check **Settings > Monitoring** or **Settings > Logs** for the full message.
 
@@ -370,4 +385,4 @@ An agent wants to use your iPhone to comment, run a Facebook job or test a repai
 
 ## Get help
 
-Email [hi@warmr.so](mailto:hi@warmr.so) with the exact error and your Warmr version from the bottom of the sidebar. For an install error, include your iOS version, your Xcode version from **Xcode > About Xcode**, and whether you use a free or paid Apple account. Leave your `.p8` key file out of the email.
+[Get help](/guides/get-help) has a report you can copy and fill in. You can also email [hi@warmr.so](mailto:hi@warmr.so) with the exact error and your Warmr version from the bottom of the sidebar. For an install error, include your iOS version, your Xcode version from **Xcode > About Xcode**, and whether you use a free or paid Apple account. Leave your `.p8` key file out of the email.
