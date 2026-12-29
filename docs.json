@@ -65,6 +65,16 @@
         ]
       },
       {
+        "group": "Guides",
+        "pages": [
+          "guides/what-to-buy",
+          "guides/sim-or-proxy",
+          "guides/app-versions",
+          "guides/ai-label",
+          "guides/get-help"
+        ]
+      },
+      {
         "group": "I'm stuck",
         "pages": [
           "stuck",
@@ -84,7 +94,8 @@
               "stuck/iphone-not-listed",
               "stuck/no-developer-tools",
               "stuck/developer-mode",
-              "stuck/enable-ui-automation"
+              "stuck/enable-ui-automation",
+              "stuck/phone-forward-closed"
             ]
           },
           {
@@ -106,7 +117,10 @@
               "stuck/connect-your-agent",
               "stuck/phone-offline-unassigned",
               "stuck/your-accounts-show-up-here",
-              "stuck/add-your-accounts"
+              "stuck/add-your-accounts",
+              "stuck/instagram-profile-check",
+              "stuck/cannot-create-account",
+              "stuck/account-restricted"
             ]
           },
           {
@@ -115,9 +129,11 @@
               "stuck/no-phones-are-ready",
               "stuck/warm-up-stops-right-away",
               "stuck/unknown-screen",
-              "stuck/needs-you-log-in"
+              "stuck/needs-you-log-in",
+              "stuck/incubator-day-did-not-count"
             ]
           },
+          "stuck/post-failed",
           "setup/troubleshooting",
           "faq"
         ]

@@ -1,0 +1,84 @@
+---
+title: "Instagram account can't be confirmed"
+sidebarTitle: "Instagram profile check"
+description: "Warmr opens Instagram but stops before it picks an account. This is an open problem in 3.3.2. Do these checks, retry once, then send a report."
+keywords: ["Couldn't confirm the account switcher drawer opened", "Instagram's account sheet did not close", "Instagram needs agent review", "Switched toward but couldn't confirm the Profile", "Couldn't find in the account switcher", "Instagram opens but doesn't scroll", "Instagram warm-up fails, TikTok works"]
+---
+
+Before each run, Warmr opens your Instagram profile and reads which account is open. If it cannot read that, it stops. It does this so it never acts on the wrong account.
+
+On some iPhones this check fails even when the account is right. We are working on it, and 3.3.2 has no full fix. The checks below clear the causes you can fix yourself. TikTok on the same iPhone can keep running.
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
+
+  ```text wrap
+  Read https://docs.warmr.so/stuck/instagram-profile-check.md, run warmr.diagnose, take me through the checks one at a time, allow one retry, then help me write the report if it still fails.
+  ```
+</Note>
+
+## Find your message
+
+| On your screen | What it means |
+|---|---|
+| **Couldn't find @name in the account switcher** | That account is not logged in on this iPhone. |
+| **Couldn't confirm the account switcher drawer opened** | Warmr tapped your username and did not see the account list. |
+| **Instagram's account sheet did not close** | The account list stayed open after Warmr picked an account. |
+| **Switched toward @name but couldn't confirm** | Warmr picked the account but could not read the name after. |
+| **Instagram needs agent review for @name** | The name Warmr read is close to yours, but not the same. |
+
+## Clear the common causes
+
+<Steps>
+  <Step title="Pause the iPhone">
+    On **Home**, click **Pause** for that iPhone.
+
+    **Check:** it says **Paused**.
+  </Step>
+  <Step title="Clear the screen">
+    Enter your passcode on the iPhone and open Instagram. Close or answer every pop-up until you see the feed.
+
+    **Check:** nothing covers the feed or the tab bar.
+  </Step>
+  <Step title="Open the account list by hand">
+    Tap **Profile**, then tap your username at the top. The list of accounts opens.
+
+    **Check:** the account you want is in the list. If it is not, log in to it on this iPhone.
+  </Step>
+  <Step title="Compare the name">
+    Read the username on the profile letter by letter. Compare it with the name in **Accounts** in Warmr.
+
+    **Check:** they match, with every dot and underscore.
+  </Step>
+  <Step title="Check the language and the look">
+    Set Instagram to English. On the iPhone, open **Settings > Display & Brightness** and choose **Light**.
+
+    **Check:** the Instagram menus are in English on a white background.
+  </Step>
+  <Step title="Check the version">
+    Compare your Instagram version with the [tested versions](/guides/app-versions).
+
+    **Check:** you know if your version is on the list.
+  </Step>
+  <Step title="Try once">
+    Go back to the Instagram feed. In Warmr, click **Resume**, then **Warm up**.
+
+    **Check:** the feed moves and **videos watched** goes up.
+  </Step>
+</Steps>
+
+## If your agent can fix the tap
+
+Your agent can correct two Instagram taps: the **Profile** tab and the arrow beside your account name. Ask it to follow [A tap misses a button](/agents/fix#a-tap-misses-a-button). It shows you the change and waits for your yes.
+
+**Check:** one warm-up gets past the profile.
+
+## If it fails again
+
+Stop here. More retries do not help.
+
+1. Leave Instagram paused on that iPhone.
+2. [Send one report](/guides/get-help) with the exact message, the iPhone model, the iOS version and the Instagram version.
+3. Add a screen recording that starts before Instagram opens and ends after it stops.
+
+**Check:** you have one thread with all of this in it.

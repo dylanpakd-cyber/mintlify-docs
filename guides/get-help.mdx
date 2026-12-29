@@ -1,0 +1,90 @@
+---
+title: "Get help from the Warmr team"
+sidebarTitle: "Get help"
+description: "We help in writing. Try the docs and your agent first. Then send one report with the app versions, the exact words on your screen and a recording."
+keywords: ["book a call", "book a demo", "setup call", "is there any support", "talk to a human", "contact Warmr", "report a bug", "send logs"]
+icon: "message-circle"
+---
+
+We don't do calls or demos. We answer in Discord and by email. A report with the details below gets you an answer without a second round of questions.
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
+
+  ```text wrap
+  Read https://docs.warmr.so/guides/get-help.md, run the read-only checks it lists, fill in the report template for me, and remove account names, phone IDs and keys before you show it to me.
+  ```
+</Note>
+
+## Try these first
+
+<Steps>
+  <Step title="Search the words on your screen">
+    Open [I'm stuck](/stuck) and look for the message. Or press Command + K and paste it.
+
+    **Check:** a page with your message, or no result.
+  </Step>
+  <Step title="Ask your agent">
+    Ask: "What is wrong with Warmr right now? Find the cause and do not change anything." It runs `warmr.diagnose`. With no agent, run `warmrctl doctor` in Terminal.
+
+    **Check:** you have a list of issues with a fix for each, or a list with none.
+  </Step>
+  <Step title="Pause the runs that fail">
+    On **Home**, click **Pause** for that iPhone. Running the same failure again does not fix it.
+
+    **Check:** the iPhone says **Paused**.
+  </Step>
+</Steps>
+
+## Send one report
+
+<Steps>
+  <Step title="Copy the setup report">
+    In Warmr, click **Advanced**, then **Phones**. Click **Copy setup report**.
+
+    **Check:** paste it into a note. You see text about your Mac and iPhones.
+  </Step>
+  <Step title="Record the problem">
+    On the iPhone, record the screen while it happens. Add **Screen Recording** to Control Center if you do not see it.
+
+    **Check:** the video shows the moment it stops.
+  </Step>
+  <Step title="Fill in the template">
+    ```text
+    What I did:
+    What happened (exact words on the screen):
+    What I expected:
+    When it started:
+    Warmr version (bottom of the sidebar):
+    macOS version:
+    iPhone model and iOS version:
+    App and app version (for example Instagram 459.1.0):
+    XCTest or Phone HID:
+    What I already tried:
+    ```
+
+    **Check:** every line has an answer, or "I don't know".
+  </Step>
+  <Step title="Remove private details">
+    Read the text and the recording. Take out passwords, license keys, API keys and anything you do not want to share.
+
+    **Check:** you would be fine if someone else read it.
+  </Step>
+  <Step title="Send it once">
+    - **Discord:** use `/bug` for a bug, or `/ticket` for a private thread. Join at [discord.gg/t4Dqu5r9zh](https://discord.gg/t4Dqu5r9zh).
+    - **Email:** [hi@warmr.so](mailto:hi@warmr.so).
+
+    **Check:** you have one thread. Add new details there instead of opening another.
+  </Step>
+</Steps>
+
+## Set up without a call
+
+- [Quickstart](/quickstart): the steps in order
+- [Video guide](/video-guide): the same setup on video
+- [Set up with Claude](/set-up-with-claude): your agent does the technical parts
+- [What to buy](/guides/what-to-buy): iPhones, cables, Mac and internet
+
+## Billing
+
+For plans, trials and cancelling, see [Plans](/billing/plans) and the [billing FAQ](/billing/faq). For a refund or a charge you do not know, email [hi@warmr.so](mailto:hi@warmr.so) from the address you use on Whop.

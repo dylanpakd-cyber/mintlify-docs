@@ -1,0 +1,102 @@
+---
+title: "What to buy before you start"
+sidebarTitle: "What to buy"
+description: "A short shopping list for Warmr: how many iPhones, which models, cable, USB hub, Mac, internet and Apple account, with prices and a check for each."
+keywords: ["which iPhone should I buy", "what do I need to run Warmr", "iPhone SE 2020 supported", "does Warmr work on Android", "Windows PC", "USB hub for iPhones", "how much does it cost per iPhone", "Samsung phone box", "Apple Developer account"]
+icon: "shopping-cart"
+---
+
+You need a Mac, one or more iPhones, a cable for each iPhone and an Apple account. Start with one iPhone. Get a full warm-up working, then buy the rest.
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor:
+
+  ```text wrap
+  Read https://docs.warmr.so/guides/what-to-buy.md, ask me how many accounts I want and what I already own, then give me a shopping list with only the things I am missing.
+  ```
+</Note>
+
+<img src="/images/guides/what-to-buy.svg" alt="A Mac connects to a powered USB hub. The hub connects to each iPhone with its own data cable. Each iPhone has its own internet connection." />
+
+## The list
+
+<Steps>
+  <Step title="Count your accounts">
+    Plan 3 to 4 accounts for each app on one iPhone. The most Warmr runs is 8 for each app on TikTok, Instagram and X, and 1 on Facebook and LinkedIn.
+
+    **Check:** accounts for your busiest app, divided by 4 and rounded up, is the number of iPhones you need.
+  </Step>
+  <Step title="Pick the iPhones">
+    Buy an **iPhone 12 or newer**, on iOS 17 or later, with at least 5 GB free. Used is fine. It does not need a SIM.
+
+    - **iPhone XR** is the oldest model we support. **iPhone 11** works too. Both run slower.
+    - **iPhone XS and XS Max** run iOS 17 but are less tested.
+    - **iPhone SE (2nd and 3rd generation)** is not confirmed. Email [hi@warmr.so](mailto:hi@warmr.so) before you pay for one.
+    - **iPhone X, 8, 7, SE (1st generation)** and older do not work.
+
+    **Check:** on the iPhone, **Settings > General > About** shows iOS 17 or later.
+  </Step>
+  <Step title="Get one data cable for each iPhone">
+    Use an Apple cable or one marked **MFi certified**. The cable stays in all day. Wi-Fi does not replace it.
+
+    **Check:** plug the iPhone into your Mac. It appears in **Finder** under **Locations**.
+  </Step>
+  <Step title="Add a powered USB hub from 6 iPhones">
+    Pick a hub with its own power supply and one data port for each iPhone. A port that only charges does not work.
+
+    **Check:** with every iPhone plugged into the hub, all of them show in Finder.
+  </Step>
+  <Step title="Check your Mac">
+    Use a Mac with an M1 chip or newer, on macOS 14 or later, with about 15 GB free for Xcode. The Mac stays on and awake while Warmr works. A Windows PC does not work.
+
+    | iPhones | Memory |
+    |---|---|
+    | 1 to 3 | 16 GB |
+    | 5 | 24 GB |
+    | 10 | 32 GB |
+
+    **Check:** **Apple menu > About This Mac** shows an M chip, the memory and the macOS version.
+  </Step>
+  <Step title="Choose the internet for each iPhone">
+    One iPhone with 1 or 2 accounts can use your home Wi-Fi. From the second iPhone, each one needs its own. See [SIM, proxy or home Wi-Fi](/guides/sim-or-proxy).
+
+    **Check:** you can name the connection each iPhone will use.
+  </Step>
+  <Step title="Choose the Apple account">
+    A free Apple Account works. Apple limits it to [3 devices, and the install stops after 7 days](https://developer.apple.com/help/account/basics/about-your-developer-account), so you [renew it each week](/stuck/runner-stops-after-7-days). The [Apple Developer Program](https://developer.apple.com/programs/whats-included/) costs \$99 a year and one install lasts a year.
+
+    **Check:** if you have more than 3 iPhones, or do not want the weekly renewal, you have the paid one.
+  </Step>
+</Steps>
+
+## Hubs people buy
+
+Prices as of 29 Dec 2026.
+
+| Hub | Data ports | Price |
+|---|---|---|
+| [Plugable USBC-HUB7BC](https://plugable.com/products/usbc-hub7bc), 60 W adapter | 7 | \$54.95 |
+| [Sabrent HB-BU10](https://sabrent.com/products/hb-bu10), 60 W adapter | 10 | \$49.99 |
+
+We have not tested every hub. If iPhones drop off, plug one straight into the Mac to see if the hub is the cause.
+
+## What a month costs
+
+Prices as of 29 Dec 2026. This leaves out the Mac, the iPhones and tax.
+
+| Setup | Warmr | Internet | Total a month |
+|---|---|---|---|
+| 1 iPhone on home Wi-Fi | Solo, \$50 | Nothing extra | \$50 |
+| 5 iPhones, one proxy each | Pro, \$150 | 5 ISP proxies, \$15 | \$165 |
+| 10 iPhones, one proxy each | Ultimate, \$499 | 10 ISP proxies, \$29.40 | \$528.40 |
+
+Proxy prices are [IPRoyal's 30 day price](https://iproyal.com/pricing/isp-proxies). Add \$99 a year if you want the paid Apple account. See [Plans](/billing/plans).
+
+## What does not work
+
+- **Android phones**, including Samsung phones and boxes of Android boards
+- **Cloud phones and emulators**
+- **Jailbroken iPhones**
+- **A Windows PC** in place of the Mac
+
+Next: [Install the Mac app](/installation), then [connect your iPhone](/setup/iphones).
