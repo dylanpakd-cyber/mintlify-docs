@@ -39,17 +39,21 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="How many accounts can I run per iPhone?">
-    Each iPhone can run up to 8 accounts each on TikTok, Instagram and X. Facebook and LinkedIn each allow 1 signed-in account per iPhone. Warmr cannot switch accounts in those two apps. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
+    Work out the iPhones for each app on its own. On TikTok and Instagram, plan 3 to 4 accounts on one iPhone. At 4 accounts on each iPhone, plan 2 iPhones for 8 TikTok accounts. Facebook and LinkedIn each allow 1 signed-in account per iPhone. Warmr cannot switch accounts in those two apps. Then plan for the app with the most iPhones. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
   </Accordion>
 
   <Accordion title="Do I need proxies? Can I share one IP across phones?">
-    The unit of IP is the **iPhone, not the account**: one dedicated IP per phone, and the accounts on that phone share it. Never assign the same IP to two phones, that is the exact pattern proxies exist to avoid and a leading cause of flags at scale.
+    The unit of IP is the **iPhone, not the account**: one dedicated IP per phone, and the accounts on that phone share it. Give each phone its own IP, and do not assign one IP to two phones.
 
-    You bring your own proxies (Warmr does not sell them, but walks you through setup on a call). A single iPhone running 1 or 2 accounts on your home IP needs no proxy. As soon as you run two or more phones, each needs its own IP. Warmr is built around **SOCKS5**; recommended types in order are ISP proxies (the all-rounder, often a few dollars a month), 4G mobile (the gold standard), residential, and a dedicated SIM per phone (best when you run several iPhones). Click **Advanced** at the bottom of the sidebar. Open **Proxies**. The first option, **Gateway**, routes iPhone traffic through your Mac. Keep your Mac awake and Warmr open. The other option is Stash or Shadowrocket on the iPhone. These apps send traffic straight to your proxy provider. See [Proxies](/setup/proxies).
+    You bring your own proxies (Warmr does not sell them). [SIM, proxy or home Wi-Fi](/guides/sim-or-proxy) helps you pick one and set it up. A single iPhone running 1 or 2 accounts on your home IP needs no proxy. As soon as you run two or more phones, each needs its own IP. Warmr is built around **SOCKS5**; recommended types in order are ISP proxies (the all-rounder, often a few dollars a month), 4G mobile (the gold standard), residential, and a dedicated SIM per phone (best when you run several iPhones). Click **Advanced** at the bottom of the sidebar. Open **Proxies**. The first option, **Gateway**, routes iPhone traffic through your Mac. Keep your Mac awake and Warmr open. The other option is Stash or Shadowrocket on the iPhone. These apps send traffic straight to your proxy provider. See [Proxies](/setup/proxies).
+  </Accordion>
+
+  <Accordion title="Can I run several accounts on one iPhone at the same time?">
+    One iPhone runs one account at a time. The accounts on it take turns. On TikTok and Instagram, plan 3 to 4 accounts on one iPhone. On Facebook and LinkedIn, plan 1. To run accounts at the same time, add another iPhone. See [What to buy](/guides/what-to-buy).
   </Accordion>
 
   <Accordion title="Which platforms does Warmr support, and can it post to all of them?">
-    On **TikTok**, Warmr posts videos and carousels. TikTok carousels can go out without a sound link. Then they have no chosen sound. On **Instagram** and **Facebook**, Warmr posts one video as a Reel. On **X and LinkedIn**, Warmr keeps your accounts active between the posts you make yourself; it does not post there. See [Facebook](/platforms/facebook) and [X and LinkedIn](/platforms/x-linkedin).
+    On **TikTok**, Warmr posts videos and carousels. Music works on TikTok only. Add a TikTok sound link to choose a sound. TikTok carousels can go out without a sound link. Then they have no chosen sound. On **Instagram** and **Facebook**, Warmr posts one video as a Reel. On **X and LinkedIn**, Warmr keeps your accounts active between the posts you make yourself; it does not post there. Warmr does not post to YouTube. See [Facebook](/platforms/facebook) and [X and LinkedIn](/platforms/x-linkedin).
   </Accordion>
 
   <Accordion title="What does warm-up actually do? Does it comment?">
@@ -71,6 +75,6 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="How do I get help and onboarding?">
-    A few options: email [hi@warmr.so](mailto:hi@warmr.so), join the Discord, or book a setup call (proxy setup specifically is walked through live). To self-serve, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or paste one prompt into Claude and let it install the runner and drive setup ([Set up with Claude](/set-up-with-claude)). Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
+    We help in writing, in Discord and at [hi@warmr.so](mailto:hi@warmr.so). We don't do setup calls. [Get help](/guides/get-help) shows what to send so you get an answer the first time. To set up on your own, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or paste one prompt into Claude and let it install the runner and drive setup ([Set up with Claude](/set-up-with-claude)). Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
   </Accordion>
 </AccordionGroup>

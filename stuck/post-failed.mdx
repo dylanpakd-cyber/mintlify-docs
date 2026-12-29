@@ -1,0 +1,135 @@
+---
+title: "My post failed"
+sidebarTitle: "My post failed"
+description: "Check the phone before you retry, so you do not post twice. Then match the message: gallery mismatch, already reached, import sentinel, caption screen or HTTP 400."
+keywords: ["Gallery mismatch before selection", "Not posted: this clip already reached", "could not be confirmed", "import sentinel not confirmed", "PHPhotosErrorDomain error 3302", "expected caption screen before posting, saw unknown", "HTTP 400", "Posted 0", "0 posted", "post fails when I retry", "scheduled post did not go out", "carousel failed"]
+---
+
+A failed post can still be on the account. Look at the phone first, then retry.
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
+
+  ```text wrap
+  Read https://docs.warmr.so/stuck/post-failed.md, find my last failed post with read-only checks, tell me which message it matches, and explain the fix. Do not post, retry, delete or reinstall anything until I say yes.
+  ```
+</Note>
+
+<img src="/images/guides/post-failed.svg" alt="When a post fails, open the profile on the iPhone. If the post is there, stop. If it is in Drafts, publish it by hand. If it is in neither place, match the error message and then retry once." />
+
+## Before you retry
+
+<Steps>
+  <Step title="Look at the profile">
+    Enter your passcode on the iPhone. Open the app and go to the account's profile. Look for the new post.
+
+    **Check:** if the post is there, it worked. Do not retry it.
+  </Step>
+  <Step title="Look in Drafts">
+    On the same profile, open **Drafts**.
+
+    **Check:** if the clip is there, open it and post it by hand. Do not retry it in Warmr.
+  </Step>
+  <Step title="Read the message">
+    In Warmr, click **Settings** in the sidebar, then the **Settings** tab at the top and **Monitoring**. Read the red text for that run. Your agent can call `warmr.runs.list`, then `warmr.runs.get`.
+
+    **Check:** you have the exact words. Find them below.
+  </Step>
+</Steps>
+
+## Posted 0
+
+The line starts with **Posted 0** and then says how many posts were skipped or failed, with the reason in brackets. For example: **Posted 0, 1 skipped (account incubating)**.
+
+1. Read the words in the brackets.
+2. **account incubating** means the account is still in its first warm-up. Warmr does not post for it until that ends. See [Account lifecycle](/concepts/account-lifecycle).
+3. For another reason, look for it on this page or in [I'm stuck](/stuck).
+
+**Check:** you know if the post was skipped or failed, and why.
+
+## Gallery mismatch before selection
+
+Warmr could not match your video in the phone's gallery, so it stopped. The end of the message says **The clip is kept; no video was tapped.**
+
+One possible cause is two videos in the gallery that look almost the same. We do not have a confirmed fix for every case yet.
+
+1. In the iPhone's **Photos** app, delete the extra copy if the same clip is there twice. Keep your original somewhere else first.
+2. If you have an upright 9:16 version, use that one. It may help.
+3. Retry once.
+
+**Check:** the post finishes, and it is on the profile or in Drafts. If the same message comes back, [send a report](/guides/get-help).
+
+## Not posted: this clip already reached @name
+
+Warmr recorded an attempt to send this clip to that account in the last 24 hours. It may already be on the phone. The check is for one clip on one account.
+
+1. Check the profile and Drafts again.
+2. If the clip is in neither place, go to your Mac. Click **Advanced**, then **Clips**. Find the failed post and click **Retry** on it.
+3. Warmr says **This clip may already be on @name. Check the phone first.** Click **Continue** in that box only if you checked.
+4. If there is no **Retry** on the Mac, wait until 24 hours after the first try. Then send the clip again. Until then, sending it another way can stop with the same message.
+
+**Check:** the clip is on the profile once.
+
+## A post to @name could not be confirmed
+
+Warmr did not see the post or a saved draft at the end. The clip may or may not be on the account.
+
+1. Check the profile and Drafts.
+2. If the post is there, you are done. If it is not, use the steps under **Not posted: this clip already reached @name** to send it again.
+
+**Check:** the clip is on the profile once.
+
+## Import sentinel not confirmed, or PHPhotos error 3302
+
+The photo helper on the iPhone is often older than your Warmr app. This can start after a Warmr update.
+
+1. In the menu bar, click **Warmr > Check for Updates…** and install any update.
+2. Keep Warmr open. In Terminal, run `warmrctl devices doctor --no-launch`. This only looks. Read the **Importer** column.
+3. If it says **STALE**, run `warmrctl devices reinstall-importer --udid <UDID> --watch`. This changes the helper on the iPhone. The UDID is in `warmrctl devices list --no-launch`.
+
+**Check:** `warmrctl devices doctor --no-launch` no longer says **STALE**, and the next post gets past the gallery.
+
+## Expected caption screen before posting, saw unknown
+
+Something may be covering the caption screen. It can be a Drafts pop-up, or the list TikTok can open while a hashtag is typed.
+
+1. On the iPhone, close any Drafts pop-up that is still open.
+2. Take the hashtags out of the caption.
+3. Retry once.
+
+**Check:** the caption on the post matches what you wrote.
+
+## A carousel fails
+
+Warmr posts photo carousels on TikTok only. A carousel needs 2 to 10 images.
+
+**Check:** count the images and look at which app you picked.
+
+## HTTP 400, or the web and the Mac show different accounts
+
+<Note>
+  **Give this page to your agent.** For this problem, paste this prompt:
+
+  ```text wrap
+  Read https://docs.warmr.so/stuck/post-failed.md, find the part about HTTP 400, and compare the accounts on this Mac with the ones I see on the web. Use read-only checks. I sign out and sign in myself. Do not post or retry anything.
+  ```
+</Note>
+
+1. On the Mac, open **Settings > Set up**. Under **License Details**, click **Sign out**.
+2. Click **Sign in with Whop** and use the account that holds your plan.
+3. Sign in at app.warmr.so with the same Whop account.
+
+**Check:** the web shows the same accounts as the Mac.
+
+## A scheduled post did not go out
+
+Your Mac does the posting. At the time you picked, it must be on and awake, with Warmr open and the iPhone plugged in and free.
+
+1. Turn on **Keep awake** in the sidebar.
+2. Click **Advanced**, open **Clips** and then the **Calendar** tab.
+
+**Check:** the post is there with a time that is still ahead. See [Autopilot and scheduling](/concepts/scheduling).
+
+## Still stuck
+
+[Send one report](/guides/get-help) with the exact message, the app version and a screen recording of the iPhone.

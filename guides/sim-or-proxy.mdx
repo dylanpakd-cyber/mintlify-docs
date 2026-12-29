@@ -1,0 +1,128 @@
+---
+title: "SIM, proxy or home Wi-Fi"
+sidebarTitle: "SIM or proxy"
+description: "Choose the internet connection for each iPhone. Compare home Wi-Fi, an ISP proxy and a SIM card, see what each costs, and check the country before you open an app."
+keywords: ["which proxy should I buy", "IPRoyal residential or mobile", "do I need a SIM card", "one proxy per account", "proxy cost per iPhone", "US proxy from another country", "eSIM for iPhone", "how much is a proxy"]
+icon: "wifi"
+---
+
+Give each iPhone its own internet connection in the country your audience lives in. Every account on that iPhone shares it.
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor:
+
+  ```text wrap
+  Read https://docs.warmr.so/guides/sim-or-proxy.md, ask me how many iPhones and accounts I have and which country I post for, then tell me which option fits and what it costs. Explain the steps only. I buy it and type the proxy details myself. Change nothing in Warmr without my yes.
+  ```
+</Note>
+
+<img src="/images/guides/sim-or-proxy.svg" alt="Three choices. One iPhone with 1 or 2 accounts uses home Wi-Fi. Two or more iPhones, 3 or more accounts on one iPhone, or posting for a country you do not live in, use one ISP proxy each. iPhones you carry, or a country where you can buy a SIM, use one SIM each." />
+
+## Pick one
+
+| Your setup | Use | Cost for each iPhone |
+|---|---|---|
+| One iPhone, 1 or 2 accounts, audience in your country | Home Wi-Fi | Nothing extra |
+| Two or more iPhones that stay on your desk, one iPhone with 3 or more accounts, or an audience in a country you do not live in | One ISP proxy each | About \$3 a month |
+| An iPhone you travel with, or you can buy and use a SIM in your audience's country | One SIM each | \$10 to \$25 a month in the US |
+
+If two rows fit, start with the ISP proxy. You can buy one online for a country you are not in.
+
+We use both. Our large accounts and our accounts in other countries run on SIMs. Our new US accounts run on ISP proxies, mostly from IPRoyal.
+
+The country matters because the apps look at it. TikTok says it works out your approximate location from your [SIM card region, IP address and device settings](https://www.tiktok.com/legal/privacy-policy?lang=en). Make all three match.
+
+## Set up an ISP proxy
+
+An ISP proxy is one fixed home-internet address that only you use. Some sellers call it **static residential**.
+
+<Steps>
+  <Step title="Count your iPhones">
+    You need one proxy for each iPhone. The accounts on it share that proxy.
+
+    **Check:** the number of proxies equals the number of iPhones without their own SIM.
+  </Step>
+  <Step title="Buy the right type">
+    Choose **ISP** or **static residential**, **dedicated**, **SOCKS5**, in your audience's country. Skip rotating, shared, datacenter and free proxies.
+
+    **Check:** your order shows one address for each iPhone, with a host, port, username and password.
+  </Step>
+  <Step title="Add it to Warmr">
+    Click **Advanced** at the bottom of the sidebar. Open **Proxies** and click **+ Add Proxy**. Paste `host:port:user:pass` into **Quick Import**. Change the type to **SOCKS5**. Under **Assigned device**, pick the iPhone. Save.
+
+    **Check:** the proxy in the list shows that iPhone's name. If it says **Any device (global)**, open it and pick the iPhone.
+  </Step>
+  <Step title="Check the SIM and region">
+    If the iPhone has a SIM from another country, take it out. Set **Settings > General > Language & Region** to your audience's country. See [Account setup](/setup/account-setup).
+
+    **Check:** there is no SIM, or its country matches the proxy.
+  </Step>
+  <Step title="Turn on the route">
+    Follow [Set up Gateway on your Mac](/setup/proxies#set-up-gateway-on-your-mac). Keep Warmr open and the Mac awake.
+
+    **Check:** open any page in Safari on the iPhone. In the Gateway card, that iPhone's row says **Routing via** and the name of its proxy. **Direct** means it has no proxy.
+  </Step>
+  <Step title="Check the country on the iPhone">
+    Open Safari on the iPhone and go to `ipinfo.io`. Do this before you open TikTok or Instagram.
+
+    **Check:** the country is your audience's country. Close the Safari tab when you finish.
+  </Step>
+</Steps>
+
+## Set up a SIM
+
+<Steps>
+  <Step title="Buy one SIM for each iPhone">
+    Pick a carrier in your audience's country. Check that it sells an eSIM or a card for your iPhone model, and that the iPhone is not locked to another carrier.
+
+    **Check:** **Settings > General > About > Carrier Lock** says **No SIM restrictions**.
+  </Step>
+  <Step title="Turn it on">
+    Follow Apple's steps to [set up cellular service](https://support.apple.com/guide/iphone/set-up-cellular-service-iph3f11fba92/ios).
+
+    **Check:** **Settings > Cellular** shows your line, and **Cellular Data** is on.
+  </Step>
+  <Step title="Use the SIM, not Wi-Fi">
+    Turn off **Wi-Fi** on that iPhone. Leave its USB cable in. Do not assign it a proxy in Warmr.
+
+    **Check:** with Wi-Fi off, Safari still opens a page.
+  </Step>
+  <Step title="Check the country on the iPhone">
+    Open `ipinfo.io` in Safari. A USB-connected iPhone may also use your Mac's shared connection. Check the route after you turn **Gateway** on.
+
+    **Check:** the page shows your carrier and your audience's country.
+  </Step>
+  <Step title="Watch the data for one day">
+    Run one normal day. Then open **Settings > Cellular** on the iPhone and read the data used.
+
+    **Check:** your plan covers 30 days at that rate. If not, buy a bigger plan.
+  </Step>
+</Steps>
+
+## What people buy
+
+Prices as of 29 Dec 2026, before tax. Check the seller's page before you pay. Warmr does not sell proxies or SIMs.
+
+| Service | What you get | Price |
+|---|---|---|
+| [IPRoyal ISP](https://iproyal.com/pricing/isp-proxies) | One address only you use, SOCKS5, 31+ countries | \$3.00 each for 30 days in a pack of 5. [You can order 1](https://help.iproyal.com/en/articles/7222122-can-i-buy-one-isp-proxy). |
+| [Proxy-Cheap static residential](https://www.proxy-cheap.com/services/static-residential-proxies) | Pick **Dedicated** or **Premium**. **Basic** is shared by up to 3 people. | Dedicated from \$2.73 a month |
+| [Bright Data ISP](https://brightdata.com/proxy-types/isp-proxies) | Pick **Dedicated**. Sold in packs of 10 or more. | See the seller's page |
+| [Tello](https://tello.com/buy/custom_plans) | US SIM or eSIM, no contract | 2 GB \$10, 10 GB \$15, unlimited \$25 a month |
+| [Mint Mobile](https://www.mintmobile.com/plans/) | US SIM or eSIM, paid 3 months or more up front | From \$45 for the first 3 months of 6 GB, new customers |
+
+Test a new proxy the day you buy it. IPRoyal swaps an order [once, within 24 hours](https://help.iproyal.com/en/articles/12984802-what-is-your-replacement-policy-for-isp-and-datacenter-proxies), if you have used less than 500 MB.
+
+## Common questions
+
+**Can one proxy cover all my iPhones?** No. One order can hold many addresses, but each iPhone needs its own.
+
+**Do I need one proxy for each account?** No. The accounts on one iPhone share its address.
+
+**Do I need a SIM and a proxy?** No. Pick one for each iPhone. If an iPhone has a proxy and a SIM, both must be in the same country.
+
+**I live outside the US and post for the US.** Use a US proxy, take out a SIM from another country, and set the iPhone's region to United States.
+
+**Which one gets more views?** Neither. No connection can promise reach.
+
+Next: [Proxies](/setup/proxies) or [What to buy](/guides/what-to-buy).

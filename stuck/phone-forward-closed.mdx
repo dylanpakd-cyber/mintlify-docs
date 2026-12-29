@@ -1,0 +1,90 @@
+---
+title: "The verified phone forward closed"
+sidebarTitle: "Phone forward closed"
+description: "Warmr lost its private connection to the iPhone. Check the cable, check the connection, restart it once, and look at the profile before you retry a post."
+keywords: ["The verified phone forward closed without a runner response. No restart was authorized.", "Warmr requires its live, verified phone forward. Reconnect this phone in Warmr.", "phone forward", "tunnel", "iPhone disconnects in the middle of a run", "runner response"]
+---
+
+The phone forward is the connection Warmr uses to talk to the runner on your iPhone, over the cable. The runner is the small helper app Warmr puts on the iPhone. The connection closed before the runner answered.
+
+**No restart was authorized** means Warmr did not restart the connection on its own. The steps below do that. If your agent runs them, it asks you before each change.
+
+You see one of these:
+
+- **Warmr requires its live, verified phone forward. Reconnect this phone in Warmr.**
+- **The verified phone forward closed without a runner response. No restart was authorized.**
+
+<Note>
+  **Give this page to your agent.** Paste this into Claude Code, Codex or Cursor on the Mac that runs Warmr:
+
+  ```text wrap
+  Read https://docs.warmr.so/stuck/phone-forward-closed.md, run the read-only checks for this iPhone first, then show me the exact command for each change and wait for my yes before each one. Do not retry a post.
+  ```
+</Note>
+
+## Fix it
+
+After each step from 2 on, test it: in Warmr, click **Lite**, then **Home > Warm up**. If the feed moves on the iPhone, it is fixed and you can stop.
+
+<Steps>
+  <Step title="Check the last post">
+    If this happened during a post, open the profile and **Drafts** on the iPhone.
+
+    **Check:** you know if the post went out. If it did, do not send it again.
+  </Step>
+  <Step title="Plug the iPhone in again">
+    Unplug the cable, wait 10 seconds and plug it straight into the Mac without a hub. Enter your passcode on the iPhone. Tap **Trust** if it asks. Wait for the iPhone to appear on **Home**.
+
+    **Check:** the iPhone shows on **Home**.
+  </Step>
+  <Step title="Look for another app on the iPhone's connection">
+    Quit other copies of Warmr. Stop any Xcode test on this iPhone.
+
+    **Check:** one Warmr is open, and Xcode says no test is running.
+  </Step>
+  <Step title="Check the iPhone">
+    Keep Warmr open. In Terminal, run these. They only look:
+
+    ```bash
+    warmrctl devices list --no-launch
+    warmrctl devices doctor --udid <UDID> --no-launch
+    warmrctl tunnel status --udid <UDID> --no-launch
+    ```
+
+    **Check:** you see your iPhone and any problem it has. If doctor names a fix, do that first.
+  </Step>
+  <Step title="Restart the connection">
+    The first command shows what would change. The second one does it.
+
+    ```bash
+    warmrctl tunnel restart --udid <UDID> --dry-run --no-launch
+    warmrctl tunnel restart --udid <UDID>
+    ```
+
+    Run the second command only if the first one names this iPhone and no other.
+
+    **Check:** `warmrctl devices doctor --udid <UDID> --no-launch` says `ready`.
+  </Step>
+  <Step title="Reset the runner">
+    This clears a stuck helper app so it can start again. Use it only if the last step did not work:
+
+    ```bash
+    warmrctl devices reset-runner --udid <UDID>
+    ```
+
+    **Check:** `warmrctl devices doctor --udid <UDID> --no-launch` says `ready`, and one warm-up starts.
+  </Step>
+  <Step title="Restart the iPhone">
+    Turn the iPhone off and on. Enter your passcode and wait for it to appear on **Home**.
+
+    **Check:** the iPhone shows on **Home**, and one warm-up runs to the end.
+  </Step>
+</Steps>
+
+## It keeps coming back
+
+- Try another data cable, then another port on the Mac.
+- If you use a hub, check that it has its own power supply. See [What to buy](/guides/what-to-buy).
+- With a free Apple ID, the runner stops after 7 days. [Install it again](/stuck/runner-stops-after-7-days).
+
+If it still closes, [send one report](/guides/get-help) with the output of `warmrctl devices doctor --no-launch`.

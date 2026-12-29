@@ -31,7 +31,7 @@ To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, th
 - [You can't set up **Phone HID** on a new Mac](/stuck/phone-hid)
 
 <AccordionGroup>
-  <Accordion title="1 device hidden: 1-device limit on your plan. Upgrade to Rack.">
+  <Accordion title="1 device hidden: 1-device limit on your plan.">
     Solo shows one iPhone at a time. **Connected** counts all the phones on your Mac. You can see **Connected** with a count of 2 and still have one row under **Phones on this Mac**.
 
     To use the other iPhone on Solo:
@@ -42,7 +42,7 @@ To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, th
 
     Leave the first iPhone unplugged. If you plug both in, Warmr hides the same one again.
 
-    To use both, email [hi@warmr.so](mailto:hi@warmr.so) about changing your plan. **Rack** is the old name for Pro on the website. Pro runs up to 5 iPhones, and Ultimate has no iPhone limit.
+    To use both, email [hi@warmr.so](mailto:hi@warmr.so) about changing your plan. The message may name a plan by its old name. Pro runs up to 5 iPhones, and Ultimate has no iPhone limit.
 
     If you already changed plans, open **Settings > Set up**. On the license card, click **Sign out**. Then click **Sign in with Whop** to get your new plan on this Mac.
   </Accordion>
@@ -261,16 +261,33 @@ Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with *
 - [A warm-up stops right away](/stuck/warm-up-stops-right-away)
 - [Warmr sees an unknown screen](/stuck/unknown-screen)
 - [**Needs you** or a request to log in](/stuck/needs-you-log-in)
+- [An Incubator day didn't count](/stuck/incubator-day-did-not-count)
+- [Instagram account can't be confirmed](/stuck/instagram-profile-check)
+- [My post failed](/stuck/post-failed)
 
 <AccordionGroup>
+  <Accordion title="Cannot choose an account: multiple configured entries share this handle.">
+    The same username is saved more than once, so Warmr cannot tell which one you mean. It does not start the run.
+
+    1. In Warmr, click **Accounts**.
+    2. Type the username in **Search devices, usernames, or lists**.
+    3. If it is there twice for the same app, click the extra row to open **Edit List**. Remove the extra line and click **Save**.
+    4. Search again. Each app should show the username once.
+    5. Send the post or start the warm-up again.
+
+    **You use the same username on two apps:** for example, on TikTok and on Instagram. That is fine to do, and you do not need to rename anything. Some posts carry only the username, so Warmr 3.3.2 can still show this message. [Send a report](/guides/get-help) with both app names.
+  </Accordion>
+
   <Accordion title="Facebook runs require exactly one personal Profile per phone.">
     On **Home**, you may see **Warming up** and then **Ready** again. Check **Settings > Monitoring** or **Settings > Logs** for the full message.
 
-    Warmr checks every Facebook name saved for that iPhone, even in lists you turned off. Keep the one personal Profile open in the Facebook app on that phone. Warmr does not switch between Profiles and Pages.
+    Warmr couldn't find exactly one Facebook profile name for that iPhone. Check for missing or extra names. Warmr checks every Facebook name saved for that iPhone, even in lists you turned off. Keep the one personal Profile open in the Facebook app on that phone. Warmr does not switch between Profiles and Pages.
 
     1. In Warmr, click **Accounts**.
     2. Use **Search devices, usernames, or lists** to find the Facebook rows for this iPhone.
-    3. Click the row with the extra name to open **Edit List**.
+    3. If there is an extra name, click its row to open **Edit List**.
+
+    **No name is there:** Click **Add by hand > A list of accounts**. Fill in **List Name**. Pick **Facebook** under **Platform**. Enter the one profile name with its spaces. Under **Device**, turn on this iPhone and click **Save**.
 
     **Both names are in one list:** In **Facebook Accounts (one per line)**, remove the extra line. Click **Save**.
 
@@ -370,4 +387,4 @@ An agent wants to use your iPhone to comment, run a Facebook job or test a repai
 
 ## Get help
 
-Email [hi@warmr.so](mailto:hi@warmr.so) with the exact error and your Warmr version from the bottom of the sidebar. For an install error, include your iOS version, your Xcode version from **Xcode > About Xcode**, and whether you use a free or paid Apple account. Leave your `.p8` key file out of the email.
+[Get help](/guides/get-help) has a report you can copy and fill in. You can also email [hi@warmr.so](mailto:hi@warmr.so) with the exact error and your Warmr version from the bottom of the sidebar. For an install error, include your iOS version, your Xcode version from **Xcode > About Xcode**, and whether you use a free or paid Apple account. Leave your `.p8` key file out of the email.

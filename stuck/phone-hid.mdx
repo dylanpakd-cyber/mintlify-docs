@@ -2,7 +2,7 @@
 title: "unsupported in Warmr HID"
 sidebarTitle: "Switch to XCTest"
 description: "On a new Mac, Warmr 3.3.2 cannot finish Phone HID (Recommended) setup. Switch your iPhone to XCTest under Phones."
-keywords: ["Phone HID (Recommended)", "Check phone input", "~/.local/bin/warmr-hid setup", "Your turn", "Warmr HID command failed", "phone input stuck", "HID setup window missing", "switch to XCTest", "Finish setup missing"]
+keywords: ["Warmr HID needs Camera permission to read the iPhone screen", "Phone HID (Recommended)", "Check phone input", "~/.local/bin/warmr-hid setup", "Your turn", "Warmr HID command failed", "phone input stuck", "HID setup window missing", "switch to XCTest", "Finish setup missing"]
 ---
 
 Warmr 3.3.2 cannot finish Phone HID setup on a new Mac. The Terminal command does not open a setup window.
@@ -25,6 +25,16 @@ With Phone HID selected, **Check phone input** stays open. The checklist itself 
 1. On a new Mac, switch to **XCTest** as shown above.
 2. Open **Settings > Set up** to check the new row.
 3. If Phone HID already works on this Mac, you can ignore the row. Click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+
+## Warmr HID needs Camera permission to read the iPhone screen
+
+Warmr HID reads the iPhone screen over USB, and the Mac asks for Camera permission for that. If you still use Phone HID, allow it on the Mac:
+
+1. Open **System Settings > Privacy & Security > Camera**.
+2. Turn on **Warmr HID**.
+3. In Warmr, click **Advanced > Phones** and check your iPhone again.
+
+If Warmr HID is not in the list, switch to **XCTest** as shown above.
 
 ## It worked when
 
