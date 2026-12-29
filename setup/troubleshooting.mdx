@@ -281,11 +281,13 @@ Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with *
   <Accordion title="Facebook runs require exactly one personal Profile per phone.">
     On **Home**, you may see **Warming up** and then **Ready** again. Check **Settings > Monitoring** or **Settings > Logs** for the full message.
 
-    Warmr checks every Facebook name saved for that iPhone, even in lists you turned off. Keep the one personal Profile open in the Facebook app on that phone. Warmr does not switch between Profiles and Pages.
+    Warmr couldn't find exactly one Facebook profile name for that iPhone. Check for missing or extra names. Warmr checks every Facebook name saved for that iPhone, even in lists you turned off. Keep the one personal Profile open in the Facebook app on that phone. Warmr does not switch between Profiles and Pages.
 
     1. In Warmr, click **Accounts**.
     2. Use **Search devices, usernames, or lists** to find the Facebook rows for this iPhone.
-    3. Click the row with the extra name to open **Edit List**.
+    3. If there is an extra name, click its row to open **Edit List**.
+
+    **No name is there:** Click **Add by hand > A list of accounts**. Fill in **List Name**. Pick **Facebook** under **Platform**. Enter the one profile name with its spaces.
 
     **Both names are in one list:** In **Facebook Accounts (one per line)**, remove the extra line. Click **Save**.
 
