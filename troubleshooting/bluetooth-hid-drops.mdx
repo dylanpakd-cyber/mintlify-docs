@@ -26,7 +26,15 @@ sudo pkill bluetoothd
 ```
 
 1. Enter your Mac admin password when Terminal asks (nothing shows as you type, then press **Return**).
-2. Wait about 10 seconds. macOS restarts `bluetoothd` automatically, and your paired iPhones reconnect on their own.
+2. Wait about 10 seconds. macOS restarts `bluetoothd` automatically. Warmr reconnects your paired iPhones through its Bluetooth helper (Warmr HID): the helper notices that `bluetoothd` restarted, publishes its Bluetooth HID service again, and reconnects every iPhone that is plugged in over USB.
+
+## If an iPhone does not reconnect
+
+Keep the iPhone plugged in over USB and unlocked, with Bluetooth on. Warmr only reconnects iPhones that are on USB.
+
+1. Wait about 30 seconds. After the reset, Warmr gives a link a few seconds before it treats the iPhone as unplugged, and it retries the connection every few seconds.
+2. Quit and reopen Warmr. This starts its Bluetooth helper again, and the helper publishes its Bluetooth HID service from scratch.
+3. If the iPhone is still disconnected after that, re-pair it as described below.
 
 ## What not to do first
 
