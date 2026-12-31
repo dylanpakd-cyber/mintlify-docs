@@ -1,0 +1,89 @@
+---
+title: "What's new in Warmr 4.0"
+sidebarTitle: "What's new"
+description: "Warmr 4.0 is one Mac app with Bluetooth control built in. It covers TikTok, Instagram and Facebook, includes Cloud Drop on every plan and adds commands for your agent."
+icon: "sparkles"
+---
+
+Here is what Warmr 4.0.0 brings. Some features arrive in v4.0.1. Each section says which version brings it.
+
+## One Mac app
+
+**New in v4.0.0.** Warmr is one Mac app named **Warmr**. It includes the phone helper, so you don't install a separate helper app.
+
+- **Bluetooth** is the default. You don't need Xcode or the runner for warm-ups.
+- **XCTest** is still an option. It uses the runner that you install with Xcode. See [Install the runner](/setup/install-runner).
+
+You choose the control for each iPhone under **Input method**. See [Set up Bluetooth control](/stuck/phone-hid).
+
+## Two new onboarding steps
+
+**New in v4.0.0.** Setup now asks for two macOS permissions.
+
+| Step | Why Warmr asks |
+|---|---|
+| **Allow Camera** | Warmr needs this permission to work with your iPhone. Warmr doesn't use your Mac's camera. |
+| **Allow Bluetooth** | Warmr connects to your iPhone over Bluetooth. |
+
+Click each button, then click **Allow** in the macOS prompt. If you clicked **Don't Allow**, open **System Settings > Privacy & Security**. Open **Camera** or **Bluetooth** and turn on **Warmr**.
+
+## TikTok, Instagram and Facebook
+
+**New in v4.0.0.** Warmr focuses on three platforms: TikTok, Instagram and Facebook. It warms up accounts and posts in the real apps on each one.
+
+## Cloud Drop on every plan
+
+**New in v4.0.0.** Cloud Drop works on every plan, including Solo and trials. Plans differ only by storage.
+
+| Plan | Cloud Drop storage |
+|---|---|
+| Solo | 5 GiB |
+| Pro | 20 GiB |
+| Ultimate | 50 GiB |
+
+See [Cloud Drop](/concepts/cloud-drop).
+
+## Commands for your agent
+
+Connect your agent with one public command. On the Mac that runs Warmr, no token is needed. See [Connect your agent](/agents/connect).
+
+Ask your agent in plain words. It calls the matching Warmr tool, and the change shows up in the Warmr app right away.
+
+| Ask | Tool | Availability |
+|---|---|---|
+| "Share this clip to all my accounts." | `warmr.clips.share` | Coming in v4.0.1 |
+| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` | Coming in v4.0.1 |
+| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}` | Coming in v4.0.1 |
+| "Incubate @handle." | `warmr.accounts.incubate` | Coming in v4.0.1 |
+| "Schedule these clips from my CSV." | `warmr.schedule.template`, then `warmr.schedule.import` | Coming in v4.0.1 |
+| "Show me what you changed." | Your agent opens the matching Warmr screen. | Coming soon |
+
+### Share a clip
+
+**Coming in v4.0.1.** Give your agent one clip and say which accounts get it, or say "all of them". Warmr will copy the clip to each account and queue a Draft at each account's suggested time. It will work on every plan, within your Cloud Drop storage.
+
+### Add or remove a handle everywhere
+
+**Coming in v4.0.1.** Give your agent one handle. Warmr adds it on TikTok, Instagram and Facebook on the same iPhone. Asking twice never adds it twice. Removing a handle that isn't there changes nothing. You can remove it and add it back right away.
+
+### Incubate a new handle
+
+**Coming in v4.0.1.** Give your agent just the handle. Warmr decides whether the account is new, active or dormant. It picks niche search terms and starts the warm-up. Your agent tells you each choice. To change one, ask again with the age, search terms or warm-up time you want. Incubating never posts.
+
+### Schedule from a spreadsheet
+
+**Coming in v4.0.1.** Your agent gets a CSV template with your account handles. Fill in the clips and times. Your agent checks the file first, then puts the clips on your Schedule.
+
+## Optional proxies
+
+**Coming in v4.0.1.** Proxies become optional. You turn one on for an iPhone with **Allow access**. See [Proxies](/setup/proxies).
+
+## Time-zone warm-up schedules
+
+**Coming in v4.0.1.** Set each warm-up schedule in the time zone of the account's audience. Warmr then warms up at the right local time, wherever your Mac is.
+
+## Related
+
+- [What's next](/whats-next)
+- [Plans](/billing/plans)
+- [Installation](/installation)

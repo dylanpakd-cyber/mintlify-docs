@@ -4,7 +4,7 @@ sidebarTitle: "Connect iPhones"
 description: "Connect physical iPhones to your Mac over USB, trust each device on screen, and confirm the phone appears in the Warmr Devices panel."
 ---
 
-Warmr runs on real, physical iPhones: no emulators, cloud phones, or virtual devices. It drives each iPhone through on-screen taps via iOS automation, which means genuine hardware is a hard requirement. Once your iPhones are connected and trusted, Warmr tracks each device independently so you can manage every iPhone from a single Mac.
+Warmr runs on real, physical iPhones: no emulators, cloud phones, or virtual devices. It taps, scrolls and posts in the real apps on each iPhone, so genuine hardware is a hard requirement. Once your iPhones are connected and trusted, Warmr tracks each device independently so you can manage every iPhone from a single Mac.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -70,8 +70,10 @@ A connected iPhone can't run activity or post until you finish two more one-time
   <Step title="Prepare the iOS settings">
     Developer Mode, Appearance = Light, StandBy = Off, and a few more. [Prepare each iPhone](/setup/iphone-settings).
   </Step>
-  <Step title="Install the Warmr runner">
-    The helper that lets your Mac drive the device. [Install the runner](/setup/install-runner).
+  <Step title="Set up control">
+    Bluetooth is the default. The phone helper is part of the Warmr Mac app, so there is nothing extra to install. Click **Allow Camera** and **Allow Bluetooth** when Warmr asks, then pair the iPhone. See [Set up Bluetooth control](/stuck/phone-hid).
+
+    If you choose **XCTest** under **Input method** instead, [install the runner](/setup/install-runner) on the iPhone.
   </Step>
 </Steps>
 

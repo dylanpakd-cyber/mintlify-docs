@@ -26,7 +26,7 @@ Credentials and proxies are **never** accepted over `/v1`; you register only the
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `platform` | string | yes | One of `tiktok` / `instagram` / `x` / `reddit` / `linkedin`. |
+| `platform` | string | yes | `tiktok` or `instagram`. Warmr 4 runs only TikTok, Instagram and Facebook accounts. |
 | `username` | string | yes | 1 to 64 chars matching `^[A-Za-z0-9._-]{1,64}$`; a leading `@` is stripped server-side. |
 
 Returns `201` with `{ "account": Account }`. A handle already registered on that platform returns `409 conflict`; an invalid platform or username returns `422 invalid_request`.
@@ -34,10 +34,6 @@ Returns `201` with `{ "account": Account }`. A handle already registered on that
 ```ts
 await warmr.accounts.create({ platform: "tiktok", username: "myhandle" });
 ```
-
-<Note>
-**X accounts** need one more step: the operator must set the target app in Warmr's Settings on the Mac before X runs will execute. TikTok and Instagram accounts always resolve from the roster. See [Runs: target app resolution](/developers/runs#target-app-resolution).
-</Note>
 
 ## List accounts: `GET /v1/accounts`
 
@@ -48,7 +44,7 @@ Returns `{ "accounts": Account[] }`, org-scoped by row-level security; you only 
 ```jsonc
 {
   "id": "…",
-  "platform": "tiktok",        // tiktok | instagram | x | reddit | linkedin
+  "platform": "tiktok",        // tiktok | instagram
   "username": "myhandle",       // no leading @
   "device_udid": null,          // set if the account is pinned to a device
   "created_at": "…"

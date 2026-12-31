@@ -1,12 +1,12 @@
 ---
 title: "Install the runner"
 sidebarTitle: "Install the runner"
-description: "Install the Warmr runner with a free Apple ID or a paid Apple Developer account. Trust it on your iPhone and check that it works."
+description: "For XCTest only: install the Warmr runner with a free Apple ID or a paid Apple Developer account. Trust it on your iPhone and check that it works."
 ---
 
-For new iPhones, choose **XCTest** under **Input method**. If **Phone HID** already works, keep it. Those warm-ups need no runner, so skip this page. Phone tools for AI agents need the runner. Posting needs the latest helper on your iPhone. If a post fails and the error says "Update the posting helper", press **Command-comma** in Warmr. Open **Signing** and save your Apple key or team. Then follow [Update the photo helper](/agents/fix#posts-fail-at-the-save-to-photos-step).
+You only need the runner if you choose **XCTest**. Bluetooth is the default control in Warmr 4 and needs no runner. See [Set up Bluetooth control](/stuck/phone-hid).
 
-With **XCTest**, install the runner on each iPhone before you warm up or post. The runner is the small helper app that Warmr puts on the iPhone. It lets your Mac tap, scroll and post in the apps on your phone.
+XCTest is an option, for example on an Intel Mac. To use it, choose **XCTest** under **Input method**. Then install the runner on each iPhone before you warm up or post. The runner is the small app that Warmr puts on the iPhone for XCTest. It lets your Mac tap, scroll and post in the apps on your phone.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -59,7 +59,7 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
     This is the fastest path, about two minutes. Warmr builds, signs, and installs the runner for you and auto-creates the matching certificate for your team. No Xcode windows, no command line, and no Apple ID password stored in the app.
 
     <Accordion title="Is this safe?">
-      Yes. This is the official, Apple-supported way to authenticate with your developer account. Warmr signs locally with short-lived JWT tokens generated from your `.p8` key. **The key never leaves your machine**, no Apple ID password is stored, and your account's 2FA is untouched. Warmr only creates **Development** certificates and provisioning profiles, the same kind Xcode makes when you run a project on a connected iPhone. Your App Store / TestFlight / Distribution certificates are never touched, and revoking the key in App Store Connect cuts off access immediately.
+      Yes. This is the official, Apple-supported way to sign in with your developer account. **The key never leaves your Mac**, no Apple ID password is stored, and your account's 2FA is untouched. Warmr only creates **Development** certificates and provisioning profiles, the same kind Xcode makes when you run a project on a connected iPhone. Your App Store / TestFlight / Distribution certificates are never touched, and revoking the key in App Store Connect cuts off access immediately.
     </Accordion>
 
     <video autoPlay muted loop playsInline className="w-full rounded-xl" aria-label="Installing the runner with a paid account: save the key in Warmr and press Sign & Install." poster="/images/stuck/install-with-apple-key.jpg" src="/images/stuck/install-with-apple-key.mp4">
@@ -126,17 +126,11 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
       <Step title="Open the free Apple ID card">
         In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. On the **Devices** tab, find **XCTest setup**. Click **Sign via Xcode Manually (Free Apple ID)** to open the card.
       </Step>
-      <Step title="Clear out the old project">
-        If you have an old `WarmrRunner-Xcode` folder in **Downloads**, delete that folder first.
-      </Step>
       <Step title="Download the Xcode project">
         On the card in Warmr, click **Download Fresh Xcode Project**.
       </Step>
-      <Step title="Unzip the project">
-        In **Downloads**, double-click `WarmrRunner-Xcode.zip`.
-      </Step>
-      <Step title="Open WarmrRunner.xcodeproj">
-        Inside the unzipped folder, double-click **`WarmrRunner.xcodeproj`** to open it in Xcode. Wait for Xcode to finish indexing (the progress bar at the top goes idle).
+      <Step title="Open the project in Xcode">
+        Unzip the download and open the Xcode project inside it. If you have an older download, use the new one. Wait for Xcode to finish indexing (the progress bar at the top goes idle).
       </Step>
       <Step title="Set your Team on BOTH targets">
         Select the **WarmrRunner** project in the left sidebar, open the **Signing & Capabilities** tab, and set **Team** to your Apple ID. Then do it again for the second target.
@@ -146,7 +140,7 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
         </Warning>
 
         <Note>
-          The **Bundle Identifier** becomes `com.<your-team-id>.warmrrunner` automatically once you pick your Team. It is unique to you, so it registers cleanly. **Don't edit it by hand**; a custom value stops Warmr from finding the runner you install.
+          Xcode fills in the **Bundle Identifier** once you pick your Team. It is unique to you. **Don't edit it by hand**. A custom value stops Warmr from finding the runner you install.
         </Note>
 
       </Step>
@@ -199,8 +193,8 @@ Apple requires every app installed on an iPhone to be signed. Warmr offers two w
       2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
       3. On **Devices**, open **Sign via Xcode Manually (Free Apple ID)** under **XCTest setup**.
       4. Click **Download Fresh Xcode Project**.
-      5. Unzip the new project in **Downloads**.
-      6. Open `WarmrRunner.xcodeproj` in Xcode.
+      5. Unzip the download.
+      6. Open the Xcode project inside it.
       7. Under **Signing & Capabilities**, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests**.
       8. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
       9. Choose **Product > Test** (Command-U).

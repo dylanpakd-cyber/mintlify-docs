@@ -1,10 +1,10 @@
 ---
 title: "Prepare each iPhone"
 sidebarTitle: "Prepare iPhones"
-description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before installing the runner to avoid failed sessions."
+description: "Configure Developer Mode, UI Automation, Light appearance, StandBy off, and Auto-Lock before you set up control, to avoid failed sessions."
 ---
 
-Install the full Xcode app in **Applications** on your Mac. Open it once. Then follow these steps on each iPhone before you install the runner. The runner is the small helper app that Warmr puts on the iPhone.
+Install the full Xcode app in **Applications** on your Mac. Open it once. Then follow these steps on each iPhone before you set up control. Bluetooth is the default control, and the phone helper is part of the Warmr Mac app. If you choose **XCTest** instead, you install the runner after these steps.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -28,7 +28,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Turn on Developer Mode">
     On the iPhone, open **Settings > Privacy & Security > Developer Mode**. Turn it on. Confirm the restart. After the restart, unlock the iPhone and confirm **Developer Mode** again.
 
-    The iPhone needs **Developer Mode** to run the helper app.
+    The iPhone needs **Developer Mode** so Warmr can work with it.
 
     <Note>
       **Developer Mode** appears after you connect the iPhone to a Mac with Xcode. If it's still missing, see [Developer Mode](/stuck/developer-mode).
@@ -47,12 +47,12 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Brightness at half or higher">
     **Settings > Display & Brightness**: set the slider to the middle or higher.
 
-    **Why:** Warmr reads the screen to find tap targets. A very dim screen makes that less reliable.
+    **Why:** a very dim screen makes taps less reliable.
   </Step>
   <Step title="Appearance = Light (required)">
     **Settings > Display & Brightness > Appearance > Light.**
 
-    **Why:** on Dark appearance some app screens render in near-black, and Warmr can't reliably find on-screen targets. Uploads stall. **Automatic** is just as bad because it flips to Dark at night and breaks scheduled sessions. Use **Light**.
+    **Why:** on Dark appearance some app screens render in near-black, and Warmr can miss buttons. Uploads stall. **Automatic** is just as bad because it flips to Dark at night and breaks scheduled sessions. Use **Light**.
   </Step>
   <Step title="Disable iCloud Photos">
     **Settings > Photos > iCloud Photos > Off.**
@@ -71,7 +71,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
   <Step title="Reduce Motion = On (optional)">
     **Settings > Accessibility > Motion > Reduce Motion > On.**
 
-    **Why:** disables animated transitions, which makes screens settle faster and slightly more reliable to read. Optional, but recommended.
+    **Why:** disables animated transitions, which makes screens settle faster and taps slightly more reliable. Optional, but recommended.
   </Step>
   <Step title="Install the platform app and log in">
     Install the app you'll be warming up (for example, TikTok) from the App Store, open it, and sign into the account. The account must be logged in on the device before Warmr can warm or post it.
@@ -80,7 +80,7 @@ Install the full Xcode app in **Applications** on your Mac. Open it once. Then f
 
 ## Per-iPhone checklist
 
-Check these in order before you install the runner:
+Check these in order before you set up control:
 
 - [ ] Installed Xcode in **Applications** on the Mac and opened it once
 - [ ] Plugged in the iPhone and trusted the Mac
@@ -98,4 +98,4 @@ Check these in order before you install the runner:
   Setting up several iPhones? Run the whole checklist on one device first and confirm a warm-up works end to end before repeating it on your other iPhones. It's faster to catch a missed setting once than ten times.
 </Tip>
 
-Settings done? Next, [install the runner](/setup/install-runner) on each iPhone.
+Settings done? Next, [set up Bluetooth control](/stuck/phone-hid) on each iPhone. If you chose **XCTest**, [install the runner](/setup/install-runner) instead.

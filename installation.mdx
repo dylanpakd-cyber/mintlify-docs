@@ -1,22 +1,20 @@
 ---
 title: "Install the Mac app"
 sidebarTitle: "Installation"
-description: "Check the Mac and device requirements, install the Warmr Mac app, sign in with Whop, and prepare your Mac to control multiple iPhones."
+description: "Check the Mac and device requirements, install the Warmr Mac app, sign in with Whop, allow Camera and Bluetooth, and prepare your Mac to control multiple iPhones."
 ---
 
-Warmr runs on your Mac and drives your iPhones over USB. This page covers what you need, how to install the app, and how to handle the macOS security prompt on first launch.
-
-If you see **Use ⌘U to finish installing the runner**, follow [the steps for that pop-up](/stuck/use-command-u).
+Warmr runs on your Mac and drives the iPhones you plug in over USB. Warmr 4 is one Mac app named **Warmr**. It includes the phone helper, so you install nothing else. This page covers what you need, how to install the app, and the macOS prompts on first launch.
 
 ## Mac requirements
 
 Warmr is a **Mac-only** app. There is no Windows version.
 
-- **Recommended: Apple Silicon** (M1, M2, M3, M4 or newer) on **macOS 14 or later**. This is what Warmr is built and tested on. On-device screen recognition runs on the Apple Silicon Neural Engine, which keeps sessions fast even across many iPhones at once.
+- **Recommended: Apple Silicon** (M1, M2, M3, M4 or newer) on **macOS 14 or later**. This is what Warmr is built and tested on. It keeps sessions fast, even across many iPhones at once.
 - **Older Macs may work: Intel Macs and macOS 13 (Ventura).** The app installs and runs on them, but they are less tested. Known limits:
-  - Screen recognition is built for the Apple Silicon Neural Engine, so warmups can run slower on an Intel Mac.
-  - On Intel Macs, choose **XCTest**. **Phone HID** requires a Mac with Apple Silicon and macOS 14 or later.
-  - On macOS 13, **Sign & Install** stops and **Phone HID** does not start. Update to macOS 14 or later before setting up a new iPhone.
+  - Warm-ups can run slower on an Intel Mac.
+  - Bluetooth control needs Apple Silicon and macOS 14 or later. On an Intel Mac, choose **XCTest** and [install the runner](/setup/install-runner).
+  - On macOS 13, Bluetooth control and **Sign & Install** don't work. Update to macOS 14 or later before you set up a new iPhone.
 
 ### How many iPhones a Mac can drive
 
@@ -33,12 +31,12 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
 ### Also needed
 
-- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Keep Xcode 15 or newer if installed, or check your macOS version before installing. On 24 December 2026, the App Store's Xcode required macOS 26.6 or later and an M1 or newer chip. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone and install the runner, even with a paid Apple Developer account.
-- **An Apple ID**: a free one works; a paid Apple Developer account ($99/year) makes runner installs one-button and removes weekly re-signing.
+- **Xcode 15 or newer**. Leave about 15 GB free on your Mac. Install the full Xcode app from the Mac App Store in **Applications**. It's free. Keep Xcode 15 or newer if installed, or check your macOS version before installing. On 24 December 2026, the App Store's Xcode required macOS 26.6 or later and an M1 or newer chip. Open it once before you plug in the iPhone. Warmr needs Xcode to find the iPhone. With XCTest, it also installs the runner.
+- **An Apple ID**, only if you choose XCTest: a free one works. A paid Apple Developer account ($99/year) makes runner installs one-button and removes weekly re-signing.
 - **Physical iPhones you own**: Warmr drives real devices; emulators, cloud phones, and virtual machines are not supported. See [Connect iPhones](/setup/iphones) for supported models.
 
 <Tip>
-  Prefer to let an AI agent do the technical parts? Warmr ships an agent skill and the Warmr MCP for Claude Code, Codex and Cursor: copy one prompt and your agent connects them, installs the runner and drives setup for you, telling you the few taps only you can do. See [Set up with Claude](/set-up-with-claude).
+  Prefer to let an AI agent do the technical parts? Copy one prompt into Claude Code, Codex or Cursor. Your agent connects the Warmr MCP with one public command and drives setup for you, telling you the few taps only you can do. See [Set up with Claude](/set-up-with-claude) and [Connect your agent](/agents/connect).
 </Tip>
 
 ## Installing the app
@@ -61,6 +59,14 @@ From around 6 iPhones, connect them through a **powered** USB hub so devices don
 
     You stay on **Set up**. Look for **License activated. Cloud sync connected.** Continue with the checklist below or click **Set up by hand** at the bottom.
   </Step>
+  <Step title="Allow Camera and Bluetooth">
+    Setup asks for two macOS permissions. Click each button, then click **Allow** in the macOS prompt.
+
+    - **Allow Camera**: macOS counts reading the iPhone screen over USB as camera use. Warmr doesn't use your Mac's camera.
+    - **Allow Bluetooth**: Warmr acts as a mouse and keyboard for your iPhone.
+
+    If you clicked **Don't Allow**, see [Fix a denied permission](/stuck/phone-hid#fix-a-denied-permission).
+  </Step>
 </Steps>
 
 ## Connecting iPhones
@@ -80,7 +86,7 @@ If the iPhone is missing, see [iPhone not listed](/stuck/iphone-not-listed).
 Repeat these steps for each additional iPhone you want to add.
 
 <Warning>
-  Connecting an iPhone is not the last step. Set the iOS settings on each iPhone and install the **Warmr runner** for **XCTest** (the default). If **Phone HID** already works, warm-ups need no runner.
+  Connecting an iPhone is not the last step. Set the iOS settings on each iPhone and set up control. **Bluetooth** is the default and needs no runner. **XCTest** is an option and needs the Warmr runner.
 </Warning>
 
 ## Next: get each iPhone ready
@@ -94,8 +100,8 @@ Work through these in order for every iPhone:
   <Step title="Prepare the iOS settings">
     Developer Mode on, Appearance Light, StandBy off, Auto-Lock never, and a few more. [Prepare each iPhone](/setup/iphone-settings).
   </Step>
-  <Step title="Install the Warmr runner">
-    The default, **XCTest**, needs the runner. For warm-ups, skip this step if **Phone HID** already works on this iPhone. [Install the runner](/setup/install-runner).
+  <Step title="Set up control">
+    Bluetooth is the default. Pair the iPhone after you allow Camera and Bluetooth. [Set up Bluetooth control](/stuck/phone-hid). If you choose XCTest, [install the runner](/setup/install-runner).
   </Step>
 </Steps>
 
