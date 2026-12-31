@@ -53,7 +53,7 @@ Warmr is one Mac app named **Warmr**. The phone helper is built in, so there is 
 Your agent connects the Warmr MCP for you. To do it yourself, install Node.js 18 or newer and run this in Terminal on the Mac that runs Warmr. You don't need a token.
 
 ```bash
-claude mcp add --scope user warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+claude mcp add --scope user warmr -- npx -y @warmr/cli mcp
 ```
 
 Restart your agent so the `warmr` tools load. Then ask it to call `warmr.setup.status`. It shows what is left to set up.
