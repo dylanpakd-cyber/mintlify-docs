@@ -1,39 +1,62 @@
 ---
-title: "unsupported in Warmr HID"
-sidebarTitle: "Switch to XCTest"
-description: "On a new Mac, Warmr 3.3.2 cannot finish Phone HID (Recommended) setup. Switch your iPhone to XCTest under Phones."
-keywords: ["Phone HID (Recommended)", "Check phone input", "~/.local/bin/warmr-hid setup", "Your turn", "Warmr HID command failed", "phone input stuck", "HID setup window missing", "switch to XCTest", "Finish setup missing"]
+title: "Set up Bluetooth control"
+sidebarTitle: "Set up Bluetooth"
+description: "Bluetooth is the default way Warmr 4 controls your iPhone. Click Allow Camera and Allow Bluetooth, pair the iPhone, and switch to XCTest only if you need to."
+keywords: ["Bluetooth", "Phone HID", "Allow Camera", "Allow Bluetooth", "Check phone input", "Input method", "switch to XCTest", "Camera access was denied", "Bluetooth access was denied", "Bluetooth is off", "helper app"]
 ---
 
-Warmr 3.3.2 cannot finish Phone HID setup on a new Mac. The Terminal command does not open a setup window.
+In Warmr 4, Bluetooth is the default control. Warmr acts as a mouse and keyboard for your iPhone. The phone helper is part of the Warmr app, so there is nothing else to install. You don't need Xcode or the runner for Bluetooth.
 
-## Switch your iPhone to XCTest
+## Set it up
 
-XCTest uses the runner, the small helper app Warmr puts on your iPhone.
-
-1. In Warmr, click **Advanced** at the bottom left.
-2. Click **Phones** on the left.
-3. On the **Devices** tab, find your iPhone under **Input method**.
-4. Click **XCTest** beside your iPhone. Warmr saves it at once.
-5. If you see **No Warmr App (iOS)**, scroll down to **XCTest setup**.
-6. Open **Sign via Xcode Manually (Free Apple ID)** or **App Store Connect API (Paid Apple Developer Account)** to install the runner.
-
-## Check phone input never gets a tick
-
-With Phone HID selected, **Check phone input** stays open. The checklist itself does not stop warm-ups.
-
-1. On a new Mac, switch to **XCTest** as shown above.
-2. Open **Settings > Set up** to check the new row.
-3. If Phone HID already works on this Mac, you can ignore the row. Click **Lite** at the bottom of the sidebar, then **Home > Warm up**.
+<Steps>
+  <Step title="Plug in the iPhone">
+    Connect the iPhone to your Mac with a USB data cable. Unlock it and tap **Trust** if asked.
+  </Step>
+  <Step title="Click Allow Camera">
+    In Warmr setup, click **Allow Camera**, then click **Allow** in the macOS prompt. macOS counts reading the iPhone screen over USB as camera use. Warmr doesn't use your Mac's camera.
+  </Step>
+  <Step title="Click Allow Bluetooth">
+    Click **Allow Bluetooth**, then click **Allow** in the macOS prompt. This lets Warmr tap, scroll and type on the iPhone.
+  </Step>
+  <Step title="Pair the iPhone">
+    Follow the pairing step in Warmr. On the iPhone, open **Settings > Bluetooth** and tap your Mac when it appears.
+  </Step>
+</Steps>
 
 ## It worked when
 
-Under **XCTest**, you see **Uses the installed XCTest runner over USB.** The checklist row changes to **Install the runner on your iPhone**.
+Each row under **Check phone input** shows a green tick. Click **Lite** at the bottom of the sidebar, then **Home > Warm up**. If the feed scrolls, Bluetooth control works.
+
+## Fix a denied permission
+
+If you clicked **Don't Allow**, macOS doesn't ask again.
+
+1. Open **System Settings > Privacy & Security**.
+2. Open **Camera** or **Bluetooth**.
+3. Turn on **Warmr**.
+4. In Warmr, click **Check again**.
+
+If **Warmr** is missing from the list, install the latest Warmr from [app.warmr.so](https://app.warmr.so).
+
+If Warmr says **Bluetooth is off on this Mac**, turn it on in **Control Center**. If a management profile blocks access, ask whoever manages your Mac to allow Camera and Bluetooth for Warmr.
+
+## Bluetooth connects, then drops
+
+See [Bluetooth connects, then drops](/troubleshooting/bluetooth-hid-drops).
+
+## Switch to XCTest
+
+XCTest is an option if Bluetooth doesn't work on your Mac. It needs the runner, which you install with Xcode.
+
+1. In Warmr, click **Advanced** at the bottom of the sidebar.
+2. Click **Phones** on the left.
+3. On the **Devices** tab, find your iPhone under **Input method**.
+4. Click **XCTest** beside your iPhone. Warmr saves it at once.
+5. Install the runner. See [Install the runner](/setup/install-runner).
+
+To switch back, click **Bluetooth** under **Input method**.
 
 ## Still stuck
 
-If your iPhone is missing, install Xcode from the App Store and open it once. If **XCTest** is grey, click **Check again** above it.
-
-## Phone HID stays part of Warmr
-
-We'll update this page when Warmr can finish Phone HID setup on a new Mac. You can then switch back under **Phones** > **Devices** > **Input method**.
+Ask in the [Warmr Discord](https://discord.gg/t4Dqu5r9zh) or email [hi@warmr.so](mailto:hi@warmr.so).

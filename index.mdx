@@ -8,7 +8,7 @@ icon: "house"
 <div className="warmr-hero">
   <p className="warmr-eyebrow">The warm-up app for TikTok, Instagram and Facebook</p>
   <p className="warmr-lede">
-    Warmr runs on your Mac and drives iPhones you own. It posts videos in the real TikTok, Instagram and Facebook apps. Only TikTok and Instagram accounts you add as **Brand new** or **Aged, but dormant** warm up first. On X and LinkedIn it keeps your accounts active between the posts you make yourself.
+    Warmr runs on your Mac and drives iPhones you own. It posts videos in the real TikTok, Instagram and Facebook apps. Only TikTok and Instagram accounts you add as **Brand new** or **Aged, but dormant** warm up first. Warmr 4 is one Mac app with Bluetooth control built in. [See what's new](/whats-new).
   </p>
 </div>
 
@@ -28,7 +28,7 @@ icon: "house"
 
 ## Run, debug and fix with your agent
 
-Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client once, then ask in plain words. Each page lists what to ask, the `warmr.*` tool your agent calls, what a good result looks like, and the `warmrctl` command when no tool exists.
+Warmr ships its own MCP. Connect Claude Code, Codex, Grok Bot, Cursor or any MCP client once with one public command, then ask in plain words. Each page lists what to ask, the `warmr.*` tool your agent calls, what a good result looks like, and the `warmrctl` command when no tool exists.
 
 <CardGroup cols={3}>
   <Card title="Run" icon="play" href="/agents/run">
@@ -43,8 +43,8 @@ Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client on
 </CardGroup>
 
 <CardGroup cols={2}>
-  <Card title="Connect your agent" icon="plug" href="/agents/mcp">
-    Follow the [setup steps](/agents/mcp). Your chat agent is told to explain its plan and wait for your yes before making changes or using an iPhone.
+  <Card title="Connect your agent" icon="plug" href="/agents/connect">
+    Run `npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp` in your agent. On your Mac, no token is needed. Your agent waits for your yes before it changes anything.
   </Card>
   <Card title="Set up with Claude" icon="bot" href="/set-up-with-claude">
     Paste one prompt and your agent walks you through the whole setup.
@@ -58,7 +58,7 @@ Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client on
     Pick a plan and download Warmr. Click **Sign in with Whop**. [Installation](/installation)
   </Step>
   <Step title="Set up one iPhone">
-    Plug it in, turn on Developer Mode and install the Warmr runner. [Set up your iPhones](/setup/iphones)
+    Plug it in and turn on Developer Mode. Click **Allow Camera** and **Allow Bluetooth** in Warmr. [Set up your iPhones](/setup/iphones)
   </Step>
   <Step title="Add an account and warm it up">
     Click **Home > Incubate** to add your account. Warmr starts the warm-up each day. [Quickstart](/quickstart)
@@ -69,7 +69,7 @@ Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client on
 
 - A Mac. Apple Silicon with macOS 14 or later works best.
 - The iPhones you own, on iOS 17 or later, with data USB cables.
-- Xcode, which is free. A free Apple ID is enough to install the runner.
+- Xcode, which is free. Warmr needs it to find your iPhone. A free Apple ID is enough if you choose XCTest.
 
 ## More
 
@@ -83,8 +83,8 @@ Warmr ships its own MCP. Connect Claude Code, Codex, Cursor or any MCP client on
   <Card title="Cloud API" icon="code" href="/developers/overview">
     Queue posts and read runs from your own code. Pro and Ultimate.
   </Card>
-  <Card title="What's next" icon="map" href="/whats-next">
-    What shipped, what is in development and what is planned.
+  <Card title="What's new in 4.0" icon="sparkles" href="/whats-new">
+    One Mac app, Bluetooth control, Cloud Drop on every plan and new agent commands.
   </Card>
 </CardGroup>
 

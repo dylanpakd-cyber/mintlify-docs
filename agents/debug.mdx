@@ -35,9 +35,9 @@ Steps 1 to 5 only read. Your agent needs your yes to borrow a phone in step 6 or
 
 **Ask:** "Show me the saved evidence for that failure."
 
-**It calls:** `warmr.repair.inspect`, with a report `id` or a run `runId` if it has one. This works even when Warmr is closed. It reads only files already on your Mac: no phone, no screenshot, no writes.
+**It calls:** `warmr.repair.inspect`, with a report `id` or a run `runId` if it has one. This works even when Warmr is closed. It only reads what Warmr already saved. It uses no phone and changes nothing.
 
-**Good result:** the step that failed, the platform, the screen Warmr saw, the saved screenshot (or "none captured"), the failure line and a known fix if there is one. A connection failure with no tap evidence is not a tap problem.
+**Good result:** the step that failed, the platform, the screen Warmr saw (or "none captured"), the failure line and a known fix if there is one. A connection failure with no tap evidence is not a tap problem.
 
 **CLI:** none. Use `warmrctl logs` for the raw lines.
 
@@ -77,13 +77,13 @@ Steps 1 to 5 only read. Your agent needs your yes to borrow a phone in step 6 or
 
 **Ask:** "Show me what is on the iPhone 13 screen right now."
 
-**It calls:** With full access (`full` or `operate`) and your yes, the agent uses `warmr.phone.lease` on an idle phone, then `warmr.phone.screen` for the text and tap points, or `warmr.phone.screenshot` for a picture, then `warmr.phone.release`. For a saved failure, `warmr.repair.ui_tree` with the saved screenshot's `imagePath` shows the screen at the moment it failed, with no phone needed.
+**It calls:** With full access (`full` or `operate`) and your yes, the agent borrows an idle phone with the `warmr.phone.*` tools and gives it back when done. For a saved failure, `warmr.repair.ui_tree` shows the screen at the moment it failed, with no phone needed.
 
 **Good result:** the agent names the screen (for example a pop-up over the feed, or the wrong account) and compares it with what Warmr expected.
 
-**CLI:** `warmrctl phone lease` handles leases only. Reading the screen needs the MCP.
+**CLI:** none. Looking at the phone needs the MCP.
 
-The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and open apps. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field. Typing is off by default.
 
 <Warning>
   A lease only borrows an idle phone. A run, routine, post or runner install always takes it back, and the agent never takes a phone another agent holds.
@@ -93,14 +93,14 @@ The `warmr.phone.*` tools can read, tap safe buttons, scroll, press **Home** and
 
 **Ask:** "Package this failure so I can send it to Warmr support."
 
-**It calls:** For a filed tap report, `warmr.repair.export_report` needs the report `id`, `repair` or full access, writes on and your yes. The file leaves out the screenshot. For other failures, use `warmrctl evidence export`. To save the current tap setup, use `warmr.repair.snapshot`.
+**It calls:** For a filed tap report, `warmr.repair.export_report` needs the report `id`, `repair` or full access, writes on and your yes. For other failures, use `warmrctl evidence export`. To save the current tap setup, use `warmr.repair.snapshot`.
 
 **Good result:** one file on your Mac that you send to [hi@warmr.so](mailto:hi@warmr.so) or the [Discord](https://discord.gg/t4Dqu5r9zh). Warmr does not send this file. By default, it sends separate bug reports with log lines and some details hidden. Turn them off in **Settings > Bug reports**.
 
 **CLI:** `warmrctl evidence export`
 
-## How Warmr reads a phone
+## How Warmr controls a phone
 
-Knowing how Warmr drives a phone helps you read the evidence. See [How Warmr drives an iPhone](/agents/how-it-works).
+Knowing the parts helps you read the results. See [How Warmr controls an iPhone](/agents/how-it-works).
 
 Next: [Fix](/agents/fix).

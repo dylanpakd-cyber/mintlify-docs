@@ -8,9 +8,9 @@ icon: "wrench"
 Start from what [Debug](/agents/debug) found. Each problem below says what to ask, what your agent calls, what a good result looks like, and the `warmrctl` command when there is no tool. Some fixes are a step only you can do on the phone or the Mac; the agent tells you exactly which one.
 
 <Note>
-  Fixes need write access. If **Agent** says **Not connected** or a tool is **OFF** or **unknown**, check your [connection](/agents/mcp). Only Claude Code can show **Connected**.
+  Fixes need write access. If **Agent** says **Not connected** or a tool is **OFF** or **unknown**, check your [connection](/agents/connect). Only Claude Code can show **Connected**.
 
-  To replace a read-only entry, run `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Run `/Applications/Warmr.app/Contents/MacOS/warmrctl bootstrap`. Restart your agent. Phone tools need full access. **Copy install config** gives `repair` access.
+  To replace a read-only or old entry, run `claude mcp remove -s user warmr` or `codex mcp remove warmr`. Add Warmr again with the command on [Connect your agent](/agents/connect), which gives full access, and restart your agent.
 
   Your agent shows each change, tests it first when it can and waits for your yes. It stops if Warmr refuses.
 </Note>
@@ -29,12 +29,6 @@ Ask your agent to call `warmr.setup.status` again.
 
 In Warmr, click **Settings** in the sidebar. Open the **Settings** tab and choose **Your agent**. Turn on **Let your agent make changes**. If the switch is already on, turn it off and back on.
 
-Or run this command in Terminal:
-
-```bash
-defaults write com.warmr.app automation.enabled -bool YES
-```
-
 ## The phone is not ready
 
 **Ask:** "My iPhone 13 is not ready. Fix it."
@@ -44,7 +38,7 @@ defaults write com.warmr.app automation.enabled -bool YES
 | `nextAction` | What happens |
 |---|---|
 | `reconnect_cable` | You unplug and plug in the phone with a data cable, unlock it and tap **Trust This Computer**. |
-| `install_runner` | The runner is the small helper app Warmr puts on the iPhone. First save a paid developer key in Warmr or add your Apple ID and team in Xcode. After your yes, the agent runs `warmrctl devices install-runner` with the phone's `--udid` and, for Xcode, `--team-id`. With a free Apple ID, [install again after about 7 days](/stuck/runner-stops-after-7-days). If only the photo helper is old, use `warmrctl devices reinstall-importer` below. |
+| `install_runner` | For **XCTest** only. First save a paid developer key in Warmr or add your Apple ID and team in Xcode. After your yes, the agent runs `warmrctl devices install-runner` with the phone's `--udid` and, for Xcode, `--team-id`. With a free Apple ID, [install again after about 7 days](/stuck/runner-stops-after-7-days). If only the photo helper is old, use `warmrctl devices reinstall-importer` below. |
 | `wait_for_lane_allocation` | Wait for Warmr to assign the phone a connection. |
 | `fleet_at_cap` | Warmr has reached the phone limit. |
 | `restart_lane` | The agent restarts that phone's connection (see the next problem). |
@@ -77,7 +71,7 @@ More detail: [Setup and run errors](/setup/troubleshooting).
 
 Use `warmrctl devices reset-runner` only if the runner is still stuck. Use `warmrctl devices reboot --confirm` last. Each change needs your yes.
 
-**Good result:** `warmr.doctor` shows `overall: ready`. The bridge only answers while the connection is open.
+**Good result:** `warmr.doctor` shows `overall: ready`.
 
 ## Posts fail at the save-to-Photos step
 
@@ -95,9 +89,9 @@ warmrctl devices reinstall-importer --udid <UDID> --watch
 
 **Ask:** "Something is covering the TikTok screen on my iPhone 13. Close it."
 
-**It calls:** `warmr.skills.get` with `warmr-close-popups`, then the phone tools: `warmr.phone.lease`, `warmr.phone.screen`, `warmr.phone.tap` on the pop-up's close button, `warmr.phone.release`.
+**It calls:** `warmr.skills.get` with `warmr-close-popups`, then the `warmr.phone.*` tools to close the pop-up.
 
-**Good result:** the next `warmr.phone.screen` shows the normal app screen. The `warmr.phone.*` tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field, and only when you turn on `WARMR_AGENT_PHONE_TYPING` (off by default) and the MCP server runs with `--allow-mutations`.
+**Good result:** the phone shows the normal app screen. The `warmr.phone.*` tools only tap buttons on Warmr's safe list. They never post, like, follow, comment, message, buy, delete or edit a profile. With full access, other tools can post a Reel, like or comment. With these tools, posting a Reel and commenting need `confirm: true`. Likes do not. One tool can type: `warmr.phone.type_text` types only search words into the TikTok or Instagram search field. Typing is off by default.
 
 ## A tap misses a button
 
@@ -105,13 +99,13 @@ An app update can move a button, so a tap lands in the wrong place. Only failure
 
 **Ask:** "Warmr misses the **Like** button on TikTok on my iPhone 13. Fix the tap."
 
-Warmr 3.3.2 does not use saved tap fixes for **Next**, **Post**, **Share**, the caption or the gallery. For those, update Warmr or [send the report](/agents/debug#7-send-a-report-to-the-warmr-team).
+Saved tap fixes may not apply to **Next**, **Post**, **Share**, the caption or the gallery. If a fix there does not hold, update Warmr or [send the report](/agents/debug#7-send-a-report-to-the-warmr-team).
 
 **It calls:** `warmr.skills.get` with `warmr-self-repair`, then:
 
 <Steps>
   <Step title="See the screen">
-    `warmr.repair.ui_tree` on the saved failure screenshot, or `warmr.repair.screenshot` then `warmr.repair.ui_tree` for the live phone.
+    `warmr.repair.ui_tree` on the saved failure, or on the live phone.
   </Step>
   <Step title="Compare with the saved point">
     `warmr.repair.targets` for that phone. If the button is where Warmr taps, the tap is fine and the cause is something else, such as timing or a pop-up. The agent stops there.
@@ -123,11 +117,11 @@ Warmr 3.3.2 does not use saved tap fixes for **Next**, **Post**, **Share**, the 
     The agent saves a backup with `warmr.repair.snapshot`. It tests `warmr.repair.recalibrate` with `dryRun: true`. Once it checks the point and gets your yes, it saves with `verified: true` for that phone.
   </Step>
   <Step title="Check it">
-    The next run reaches that step without failing (`warmr.runs.get`, then `warmr.repair.failures`), or, with your yes, one live `warmr.repair.test_tap` and a screenshot.
+    The next run reaches that step without failing (`warmr.runs.get`, then `warmr.repair.failures`), or, with your yes, one live `warmr.repair.test_tap`.
   </Step>
 </Steps>
 
-**Undo:** `warmr.repair.undo` restores taps for TikTok's **Like**, **Favorite** and **Follow** buttons, Instagram's **Profile** tab and the arrow beside the account name. For post buttons, restore the backup in `device-templates.backups`.
+**Undo:** `warmr.repair.undo` restores taps for TikTok's **Like**, **Favorite** and **Follow** buttons, Instagram's **Profile** tab and the arrow beside the account name. For post buttons, ask your agent to restore the backup it saved with `warmr.repair.snapshot`.
 
 **CLI:** none. Tap repair needs the MCP.
 
@@ -137,7 +131,7 @@ Warmr 3.3.2 does not use saved tap fixes for **Next**, **Post**, **Share**, the 
 
 **It calls:** `warmr.repair.reports`, then `warmr.repair.apply_fix` with `dryRun: true`, and for real after your yes. `warmr.repair.revert_fix` undoes it.
 
-**Good result:** the report names the expected button, the point and a screenshot, and the fix applies cleanly. On iPhone 13, 16, 16 Pro and XR, the reply asks for a **parity check**. Leave the taps alone. Skip the **scoped** save. Warmr stores it but does not use it. Use `warmr.repair.export_report` to send the report to the Warmr team yourself.
+**Good result:** the report names the expected button and the point, and the fix applies cleanly. On iPhone 13, 16, 16 Pro and XR, the reply asks for a **parity check**. Leave the taps alone. Skip the **scoped** save. Warmr stores it but does not use it. Use `warmr.repair.export_report` to send the report to the Warmr team yourself.
 
 ## Set up taps on a new phone
 
@@ -151,9 +145,8 @@ Warmr 3.3.2 does not use saved tap fixes for **Next**, **Post**, **Share**, the 
 
 If you want the agent to stop acting at any point:
 
-```bash
-touch ~/.warmr-mcp-kill                                            # stops every write and phone action
-defaults write com.warmr.app WARMR_AGENT_PHONE_ACTIONS -bool NO    # turns the phone tools off
-```
+- In Warmr, open **Agent** and turn off the switches you don't want.
+- Turn off **Let your agent make changes** under **Settings > Your agent**.
+- Remove the `warmr` server from your agent with `claude mcp remove -s user warmr` or `codex mcp remove warmr`.
 
 Still stuck? Ask in the [Warmr Discord](https://discord.gg/t4Dqu5r9zh) or email [hi@warmr.so](mailto:hi@warmr.so) with the file from `warmr.repair.export_report`.

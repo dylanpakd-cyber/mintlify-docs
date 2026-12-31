@@ -1,11 +1,11 @@
 ---
-title: "Bluetooth HID connects then drops"
-sidebarTitle: "Bluetooth HID drops"
-description: "Fix an iPhone Bluetooth HID connection that connects briefly and drops after a long pairing—without rebooting your Mac or re-pairing."
-keywords: ["Bluetooth HID", "connects then drops", "drops after 24 hours", "Reset Bluetooth", "sudo pkill bluetoothd", "bluetoothd", "stale pairing", "HID reconnect"]
+title: "Bluetooth connects, then drops"
+sidebarTitle: "Bluetooth drops"
+description: "Fix an iPhone Bluetooth connection that connects briefly and drops after a long pairing, without restarting your Mac or re-pairing."
+keywords: ["Bluetooth control", "Bluetooth HID", "connects then drops", "drops after 24 hours", "Reset Bluetooth", "sudo pkill bluetoothd", "bluetoothd", "stale pairing", "HID reconnect"]
 ---
 
-After an iPhone stays paired to your Mac for a day or more, macOS's Bluetooth service can get into a stale state. Your iPhone connects for a second or two and then drops right back off.
+Bluetooth is Warmr's default way to control your iPhone. After an iPhone stays paired to your Mac for a day or more, macOS's Bluetooth service can get stuck. Your iPhone connects for a second or two and then drops right back off.
 
 You do not need to restart your Mac or forget and re-pair your iPhone.
 
@@ -26,17 +26,17 @@ sudo pkill bluetoothd
 ```
 
 1. Enter your Mac admin password when Terminal asks (nothing shows as you type, then press **Return**).
-2. Wait about 10 seconds. macOS restarts `bluetoothd` automatically, and your paired iPhones reconnect on their own.
+2. Wait about 10 seconds. macOS restarts its Bluetooth service, and your paired iPhones reconnect on their own.
 
 ## What not to do first
 
-- **Do not reboot your Mac.** Restarting `bluetoothd` clears the stale Bluetooth state in seconds instead of a full reboot.
-- **Do not forget the device and re-pair right away.** Your pairing keys stay intact on disk when `bluetoothd` restarts, so re-pairing is usually unnecessary.
+- **Do not restart your Mac.** The reset above clears the problem in seconds.
+- **Do not forget the device and re-pair right away.** The reset keeps your pairing, so re-pairing is usually unnecessary.
 
 ## When to re-pair
 
-Only forget and re-pair your iPhone if **Reset Bluetooth** (or `sudo pkill bluetoothd`) does not restore the connection after ~30 seconds—for example, if the iPhone itself forgot this Mac:
+Only forget and re-pair your iPhone if **Reset Bluetooth** (or `sudo pkill bluetoothd`) does not restore the connection after about 30 seconds. For example, the iPhone itself may have forgotten this Mac.
 
 1. On the iPhone, open **Settings > Bluetooth**, tap **(i)** beside your Mac, and tap **Forget This Device**.
 2. On the Mac, open **System Settings > Bluetooth**, click **(i)** beside the iPhone, and click **Forget This Device**.
-3. Open Warmr's Phone HID setup panel and pair the iPhone again.
+3. In Warmr, pair the iPhone again. See [Set up Bluetooth control](/stuck/phone-hid).

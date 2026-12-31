@@ -5,10 +5,10 @@ description: "What to ask your agent for each everyday Warmr job, which Warmr MC
 icon: "play"
 ---
 
-Each job below has the same four parts: what to ask, the tool your agent calls, what a good result looks like, and the `warmrctl` command for the same job. Your agent uses the MCP tool first and the command line only when there is no tool. Connect your agent first: [Connect your agent](/agents/mcp).
+Each job below has the same four parts: what to ask, the tool your agent calls, what a good result looks like, and the `warmrctl` command for the same job. Your agent uses the MCP tool first and the command line only when there is no tool. Connect your agent first: [Connect your agent](/agents/connect).
 
 <Note>
-  Your chat agent is told to explain its plan and wait for your yes before making changes or using an iPhone. Reads need no yes. **Agent autopilot** can restart a stuck or failed warm-up once without asking. See [Safety](/agents/mcp#safety).
+  Your chat agent is told to explain its plan and wait for your yes before making changes or using an iPhone. Reads need no yes. **Agent autopilot** can restart a stuck or failed warm-up once without asking. See [Safety](/agents/connect#safety).
 </Note>
 
 ## Check that setup is done
@@ -29,7 +29,7 @@ The six checks are `licensed`, `cloud_credentials`, `device_connected`, `runner_
 
 **It calls:** `warmr.devices.list` to find the phone, then `warmr.doctor` with its `udid`.
 
-**Good result:** `overall: ready` with `nextAction: start_thread` or `nextAction: none`. Both mean the phone is ready. The runner is the small helper app Warmr puts on the iPhone. For other steps, see [Fix](/agents/fix).
+**Good result:** `overall: ready` with `nextAction: start_thread` or `nextAction: none`. Both mean the phone is ready. For other steps, see [Fix](/agents/fix).
 
 **CLI:** `warmrctl devices doctor --udid <UDID> --json`
 
@@ -47,7 +47,7 @@ The six checks are `licensed`, `cloud_credentials`, `device_connected`, `runner_
 
 **Ask:** "Start a warm-up on my iPhone 13" or "Stop the run on my iPhone 13."
 
-Use a [full connection](/agents/mcp) for all the jobs on this page. **Copy setup prompt** gives read-only access. Runs, routines and settings need writes. Facebook also needs `full` or `operate`.
+Use a [full connection](/agents/connect) for all the jobs on this page. The command on that page gives full access. With `--readonly`, your agent can't start runs or change settings.
 
 **It calls:** `warmr.configs.list` to find the phone's settings. After your yes, it calls `warmr.thread.start` or `warmr.thread.stop` with the `configurationId`.
 
@@ -73,9 +73,9 @@ Use a [full connection](/agents/mcp) for all the jobs on this page. **Copy setup
 
 **Ask:** "Check that my last TikTok post is live."
 
-Phone checks need full access (`full` or `operate`). **Copy install config** gives `repair` access, even when **Agent** says **Connected**.
+Phone checks need a [full connection](/agents/connect).
 
-**It calls:** `warmr.skills.get` with `warmr-verify-posted`, then `warmr.phone.lease` on an idle phone, `warmr.phone.launch`, `warmr.phone.screen` and `warmr.phone.release`. This only reads.
+**It calls:** `warmr.skills.get` with `warmr-verify-posted`, then the `warmr.phone.*` tools on an idle phone. This only reads.
 
 **Good result:** the agent finds the post on your own profile, matching a few words of the caption.
 
@@ -107,9 +107,24 @@ Phone checks need full access (`full` or `operate`). **Copy install config** giv
 
 **It calls:** `warmr.skills.get` with `warmr-facebook-guide`, then `warmr.facebook.publish_reel` with `mode: dry_run`, and `warmr.facebook.job` to follow it. A real post uses `mode: share` and needs your explicit yes for that post.
 
-**Good result:** the dry run reaches the last New reel screen, checks the caption and audience, and backs out. A real post returns `outcome: posted`. If it returns `unknown`, the agent checks your profile before it tries again.
+**Good result:** the dry run checks the caption and audience and stops before posting. A real post returns `outcome: posted`. If it returns `unknown`, the agent checks your profile before it tries again.
 
 **CLI:** none. Facebook jobs need the MCP.
+
+## Accounts and clips
+
+Ask in plain words. Your agent calls the tool and reads back one result per platform or account. Each change shows up in the Warmr app right away.
+
+| Ask | Tool | Availability |
+|---|---|---|
+| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` with `{handle}`. Add `phone` to pick the iPhone. Safe to repeat: a handle already there is never added twice. | Coming in v4.0.1 |
+| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}`. Add `phone` or `platform` to narrow it. A handle that isn't there removes nothing. | Coming in v4.0.1 |
+| "Incubate @handle." | `warmr.accounts.incubate` with just `{handle}`. Warmr decides whether the account is new, active or dormant, picks niche search terms and starts the warm-up. It tells you each choice. To override the age, dormancy, keywords or warm time, ask again. `dryRun: true` shows the plan first. It never posts. | Coming in v4.0.1 |
+| "Share this clip to all my accounts." | `warmr.clips.share`. It queues a Draft for each account at its suggested time. | Coming in v4.0.1 |
+| "Schedule these clips from my CSV." | `warmr.schedule.template` for the starter file, then `warmr.schedule.import` with `mode: validate`, then `stage` or `schedule`. | Coming in v4.0.1 |
+| "Show me what you changed." | Your agent opens the matching Warmr screen, so you see the result. | Coming soon |
+
+These work only on TikTok, Instagram and Facebook. Your agent asks for your yes before each change. Account and CSV changes need a [full connection](/agents/connect) to the Warmr MCP on your Mac.
 
 ## The step-by-step guides your agent can load
 

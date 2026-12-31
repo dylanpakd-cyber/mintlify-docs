@@ -1,10 +1,10 @@
 ---
 title: "Quickstart"
 sidebarTitle: "Quickstart"
-description: "Sign up, install the Mac app, prepare an iPhone, install the runner, and start your first account warm-up. The full path from zero to a live warm-up."
+description: "Sign up, install the Mac app, prepare an iPhone, set up Bluetooth control, and start your first account warm-up. The full path from zero to a live warm-up."
 ---
 
-This is the complete path from nothing to a live warm-up: sign up, install the Mac app, get one iPhone fully set up, and start warming up your first account. Most of the time goes into a **one-time** iPhone setup: connecting it, configuring a few iOS settings, and installing the Warmr runner. Budget around **20 to 30 minutes** for your first device; every device after that is faster.
+This is the complete path from nothing to a live warm-up: sign up, install the Mac app, get one iPhone fully set up, and start warming up your first account. Most of the time goes into a **one-time** iPhone setup: connecting it, configuring a few iOS settings, and setting up Bluetooth control. Budget around **20 to 30 minutes** for your first device; every device after that is faster.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -16,11 +16,11 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 />
 
 <Note>
-  The iPhone setup steps below (3 to 5) are the part people skip and then wonder why nothing runs. Don't skip them. With **XCTest**, an iPhone can't run activity or post until the runner is installed on it.
+  The iPhone setup steps below (3 to 5) are the part people skip and then wonder why nothing runs. Don't skip them.
 </Note>
 
 <Tip>
-  Don't want to do the technical steps by hand? Hand them to an AI agent: copy one prompt into Claude Code, Codex or Cursor and it connects the Warmr MCP, installs the runner and drives setup for you. See [Set up with Claude](/set-up-with-claude).
+  Don't want to do the technical steps by hand? Hand them to an AI agent: copy one prompt into Claude Code, Codex or Cursor and it connects the Warmr MCP and drives setup for you. See [Set up with Claude](/set-up-with-claude). To only connect your agent, see [Connect your agent](/agents/connect).
 </Tip>
 
 <Steps>
@@ -53,17 +53,16 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 
     See [Prepare each iPhone](/setup/iphone-settings).
   </Step>
-  <Step title="Install the Warmr runner">
-    The runner is the small helper app that Warmr puts on the iPhone. For a new iPhone, choose **XCTest** under **Input method**. If your iPhone already warms up with **Phone HID**, skip this step. Posting still needs the current posting helper on that iPhone. See [Install the runner](/setup/install-runner). Phone tools for AI agents still need the runner.
+  <Step title="Set up Bluetooth control">
+    Warmr is one Mac app and includes the phone helper, so there is nothing else to install. Bluetooth is the default control.
 
-    Click **Advanced** at the bottom of the sidebar. Open **Phones > Devices**. Under **XCTest setup**, choose how to install the runner:
+    1. In Warmr setup, click **Allow Camera**, then **Allow** in the macOS prompt. macOS counts reading the iPhone screen over USB as camera use. Warmr doesn't use your Mac's camera.
+    2. Click **Allow Bluetooth**, then **Allow**. This lets Warmr tap, scroll and type on the iPhone.
+    3. Follow the pairing step in Warmr.
 
-    - **Free Apple ID**. Open **Sign via Xcode Manually (Free Apple ID)**. Follow [the free install steps](/stuck/blocked-add-your-api-key#you-have-a-free-apple-id) to get the project and pick your team. Use **Product > Test** in Xcode. Repeat the test every 7 days.
-    - **Paid Apple Developer account**. Open **App Store Connect API (Paid Apple Developer Account)**. Follow [the paid install steps](/stuck/blocked-add-your-api-key#you-have-a-paid-apple-developer-account) to make and save your key. Click **Sign & Install** beside your iPhone. Repeat once a year.
+    See [Set up Bluetooth control](/stuck/phone-hid).
 
-    A Warmr update may ask you to install the runner again sooner.
-
-    On the iPhone, open **Settings > General > VPN & Device Management**. [Trust the developer](/stuck/untrusted-developer).
+    XCTest is an option. To use it, choose **XCTest** under **Input method** and [install the runner](/setup/install-runner) with Xcode.
   </Step>
   <Step title="Add a social account">
     Log in to the account in its app on the iPhone.
@@ -105,7 +104,7 @@ This is the complete path from nothing to a live warm-up: sign up, install the M
 </Check>
 
 <Tip>
-  Connect more iPhones at any time. Repeat steps 3 to 5 for each one. An iPhone can hold up to 8 accounts each on TikTok, Instagram and X, and 1 each on Facebook and LinkedIn, but **3 to 4 TikTok or Instagram accounts per iPhone is the best-practice sweet spot** for keeping them healthy.
+  Connect more iPhones at any time. Repeat steps 3 to 5 for each one. An iPhone can hold up to 8 accounts each on TikTok and Instagram, and 1 on Facebook, but **3 to 4 TikTok or Instagram accounts per iPhone is the best-practice sweet spot** for keeping them healthy.
 </Tip>
 
 <Note>

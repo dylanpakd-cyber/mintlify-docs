@@ -1,11 +1,11 @@
 ---
 title: "Connect your agent to check accounts, or add them by hand."
 sidebarTitle: "Connect your agent"
-description: "Add accounts by hand with any agent. If Claude Code is set up but Warmr says Not connected, check the result of the install command in Terminal."
-keywords: ["Not connected", "Waiting for your agent…", "Your agent couldn't check this iPhone. Check again or add its accounts by hand.", "Your agent didn't return a valid account list for this iPhone.", "MCP (claude): added", "MCP (claude): skipped", "MCP (claude): kept", "connect Claude to Warmr", "Claude Code already connected", "Codex not connecting", "Grok Bot not connecting", "add accounts without an agent"]
+description: "Add accounts by hand with any agent. If Claude Code is set up but Warmr says Not connected, add Warmr again with the public install command."
+keywords: ["Not connected", "Waiting for your agent…", "Your agent couldn't check this iPhone. Check again or add its accounts by hand.", "Your agent didn't return a valid account list for this iPhone.", "connect Claude to Warmr", "Claude Code already connected", "Codex not connecting", "Grok Bot not connecting", "add accounts without an agent"]
 ---
 
-Warmr only checks for Claude Code. **Copy setup prompt** can give Claude a read-only connection, which fails this check.
+Warmr only checks for Claude Code. It shows **Connected** after Claude Code answers through the Warmr MCP.
 
 ## Add accounts by hand
 
@@ -19,11 +19,15 @@ This works with any agent, including Codex and Grok Bot.
 ## Claude Code is set up but Warmr says **Not connected**
 
 1. In Terminal, run `claude mcp remove -s user warmr`.
-2. In Warmr, open **Agent** and click **Copy install config**.
-3. Paste the command into Terminal and press Return. Look for **MCP (claude): added**.
-4. If it says **skipped**, install Node.js 18 or newer from nodejs.org. Paste the command again and press Return.
-5. If it says **kept**, the old connection is still there. Repeat the remove step, then run the copied command again.
-6. If it says **added** but Warmr still says **Not connected**, use **Add by hand**.
+2. Check that `node --version` shows 18 or newer. If not, install Node.js from nodejs.org.
+3. Run this command. You don't need a token on the Mac that runs Warmr.
+
+   ```bash
+   claude mcp add --scope user warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+   ```
+
+4. Restart Claude Code and ask it to call `warmr.setup.status`.
+5. If Warmr still says **Not connected**, use **Add by hand**.
 
 ## Claude Code shows **Connected**
 
@@ -39,4 +43,4 @@ Your accounts appear in **Accounts**. If Claude Code connected, **Agent** shows 
 
 ## Still stuck
 
-If the iPhone check still fails, add the accounts by hand.
+If the iPhone check still fails, add the accounts by hand. To connect Codex, Cursor, Grok Bot or another MCP client, see [Connect your agent](/agents/connect).

@@ -8,7 +8,7 @@ These are the questions people ask while deciding whether Warmr is right for the
 
 <AccordionGroup>
   <Accordion title="How does Warmr keep my own accounts healthy?">
-    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no social platform API calls for posting or scrolling, no emulators, and no headless browsers. Warmr reads the screen from screenshots. [Reopen Warmr once](/setup/posting-schedule#what-happens-after-a-post) after adding your first account. By default, Warmr warms up the account for about 10 minutes after **Home > Post now**, scheduled posts and web posts.
+    Warmr drives a real iPhone you own with real on-screen taps on your own accounts: the same actions you would take by hand. There are no social platform API calls for posting or scrolling, no emulators, and no headless browsers. [Reopen Warmr once](/setup/posting-schedule#what-happens-after-a-post) after adding your first account. By default, Warmr warms up the account for about 10 minutes after **Home > Post now**, scheduled posts and web posts.
 
     The honest part: no tool can guarantee reach or follower outcomes, and anyone who promises that is not being straight with you. Warmr controls execution on the device: it performs the actions you schedule, at the pace you set, and logs each one. You control your content, your posting cadence, and your network setup. See [How warm-up works](/concepts/account-ramp).
   </Accordion>
@@ -25,9 +25,9 @@ These are the questions people ask while deciding whether Warmr is right for the
   <Accordion title="Why is Warmr so much cheaper than the alternatives?">
     Warmr is software for iPhones you already own. You keep the phones and the accounts. Plans:
 
-    - **Solo**: $50/mo, 7-day trial. 1 iPhone, TikTok, Instagram and Facebook, 300 posts a month, MCP, and XCTest plus Bluetooth HID as an option. No API key.
-    - **Pro**: $150/mo, 7-day trial. Up to 5 iPhones, unlimited posts, MCP, a developer API key for whitelisting, priority replies, and XCTest plus Bluetooth HID as an option. The usual starting plan.
-    - **Ultimate**: $499/mo (usually $999/mo), no trial. Unlimited iPhones, multi-Mac, priority support, and XCTest plus Bluetooth HID as an option. Everything in Pro.
+    - **Solo**: $50/mo, 7-day trial. 1 iPhone, TikTok, Instagram and Facebook, 300 posts a month, MCP, and Cloud Drop with 5 GiB of storage. No API key.
+    - **Pro**: $150/mo, 7-day trial. Up to 5 iPhones, unlimited posts, MCP, a developer API key for whitelisting, priority replies, and Cloud Drop with 20 GiB of storage. The usual starting plan.
+    - **Ultimate**: $499/mo (usually $999/mo), no trial. Unlimited iPhones, multi-Mac, priority support, and Cloud Drop with 50 GiB of storage. Everything in Pro.
 
     Compare that to rented phone services at $2,000+/mo. See [Plans](/billing/plans).
   </Accordion>
@@ -39,7 +39,7 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="How many accounts can I run per iPhone?">
-    Each iPhone can run up to 8 accounts each on TikTok, Instagram and X. Facebook and LinkedIn each allow 1 signed-in account per iPhone. Warmr cannot switch accounts in those two apps. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
+    Each iPhone can run up to 8 accounts each on TikTok and Instagram. Facebook allows 1 signed-in account per iPhone. Warmr cannot switch accounts in the Facebook app. Past 5 or 6 accounts on one device, switching between them eats an increasing share of each session's time, so throughput per phone drops. If you want more accounts, more phones beats more accounts per phone. See [Account lifecycle](/concepts/account-lifecycle).
   </Accordion>
 
   <Accordion title="Do I need proxies? Can I share one IP across phones?">
@@ -49,7 +49,7 @@ These are the questions people ask while deciding whether Warmr is right for the
   </Accordion>
 
   <Accordion title="Which platforms does Warmr support, and can it post to all of them?">
-    On **TikTok**, Warmr posts videos and carousels. TikTok carousels can go out without a sound link. Then they have no chosen sound. On **Instagram** and **Facebook**, Warmr posts one video as a Reel. On **X and LinkedIn**, Warmr keeps your accounts active between the posts you make yourself; it does not post there. See [Facebook](/platforms/facebook) and [X and LinkedIn](/platforms/x-linkedin).
+    On **TikTok**, Warmr posts videos and carousels. TikTok carousels can go out without a sound link. Then they have no chosen sound. On **Instagram** and **Facebook**, Warmr posts one video as a Reel. Warmr supports TikTok, Instagram and Facebook only. See [Facebook](/platforms/facebook).
   </Accordion>
 
   <Accordion title="What does warm-up actually do? Does it comment?">
@@ -67,10 +67,10 @@ These are the questions people ask while deciding whether Warmr is right for the
 
     Solo includes MCP, so an AI agent can talk to Warmr. Solo has no API key.
 
-    For setup, Warmr.app ships the Warmr MCP (typed tools your agent uses first) and `warmrctl`, the local command-line tool that controls the running Warmr app over a local socket. See [Set up with Claude](/set-up-with-claude). Cloud Drop is still how you queue a clip from a browser. See [Cloud Drop](/concepts/cloud-drop).
+    For setup, the Warmr Mac app ships the Warmr MCP (tools your agent uses first) and `warmrctl`, the command-line tool that controls the running Warmr app. See [Connect your agent](/agents/connect). See [Set up with Claude](/set-up-with-claude). Cloud Drop is still how you queue a clip from a browser. See [Cloud Drop](/concepts/cloud-drop).
   </Accordion>
 
   <Accordion title="How do I get help and onboarding?">
-    A few options: email [hi@warmr.so](mailto:hi@warmr.so), join the Discord, or book a setup call (proxy setup specifically is walked through live). To self-serve, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or paste one prompt into Claude and let it install the runner and drive setup ([Set up with Claude](/set-up-with-claude)). Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
+    A few options: email [hi@warmr.so](mailto:hi@warmr.so), join the Discord, or book a setup call (proxy setup specifically is walked through live). To self-serve, follow the [Quickstart](/quickstart), the [9-video setup playlist](/video-guide), or paste one prompt into your agent and let it drive setup ([Set up with Claude](/set-up-with-claude)). Your first device takes about 20 to 30 minutes, and the first warm-up runs in under 10 minutes.
   </Accordion>
 </AccordionGroup>

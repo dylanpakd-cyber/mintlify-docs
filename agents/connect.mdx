@@ -1,0 +1,255 @@
+---
+title: "Connect your agent"
+sidebarTitle: "Connect your agent"
+description: "Connect Claude Code, Codex, Grok Bot or any MCP client to Warmr with one public command. On the Mac that runs Warmr, no token is needed."
+icon: "plug"
+---
+
+Your agent can do the same things you do in the Warmr app. Every change it makes shows up in Warmr right away.
+
+## Connect on your Mac
+
+One public command connects your agent. On the Mac that runs Warmr, it finds the Warmr app and connects to it. You don't need a token.
+
+You need Node.js 18 or newer. Run `node --version` to check. Open the Warmr app, then run the command for your agent in a local Terminal:
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --scope user warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+```
+
+```bash Codex
+codex mcp add warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+```
+
+```json Any MCP client
+{
+  "mcpServers": {
+    "warmr": {
+      "command": "npx",
+      "args": ["-y", "https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz", "mcp"]
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+Restart your agent so the `warmr` tools load. Then ask it to call `warmr.setup.status`. It replies with what is left to set up and the next step.
+
+To check from any Terminal without your agent, run:
+
+```bash
+npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
+```
+
+The command runs the public, MIT-licensed [Warmr CLI](https://github.com/dylanpakd-cyber/warmr-cli). Run it in a local Terminal, never over SSH.
+
+<Note>
+  Agents queue clips as **Draft** by default. Your agent explains its plan and waits for your yes before it changes anything.
+</Note>
+
+## Setup prompts
+
+Prefer to let your agent do it? Paste the prompt for your agent. It checks for an existing `warmr` entry first, so it never overwrites one.
+
+<Tabs>
+  <Tab title="Grok Bot">
+
+Paste this into Grok Bot.
+
+````text
+I'm setting up Warmr, my own app on my Mac, so you can work with it. Node.js 18+ is installed and the Warmr Mac app is open.
+
+This setup uses the public, MIT-licensed `warmr-cli` package from https://github.com/dylanpakd-cyber/warmr-cli (setup docs: https://docs.warmr.so/agents/connect). The connection exposes the full Warmr tool set with changes enabled; Warmr still applies its own permissions.
+
+Please set this up using either option below:
+
+1. Local Mac CLI (preferred if you have local computer execution):
+   - First check whether `warmr` is already installed (`which warmr`). If it already exists, don't overwrite it—verify the existing installation or let me know.
+   - Otherwise, install it globally with:
+     npm install -g https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz
+   - After installing, you can run commands with the `warmr` CLI directly.
+
+2. Custom remote MCP connector (alternative):
+   - First check if a connector or server named `warmr` already exists. If it does, don't overwrite it—verify it or tell me.
+   - Otherwise, add a remote MCP connector at `https://app.warmr.so/api/mcp`. If an `Authorization: Bearer` header is needed, pause and ask me for a connector token from https://app.warmr.so/connect-agent.
+
+To verify when done:
+- Call `warmr.accounts.list` (over the hosted connector, `warmr.handles.list`) if using MCP, or run `warmr accounts list` if using the CLI, and tell me what you see.
+- If you added a remote MCP connector and this chat can't see newly added MCP tools until reload, verify with:
+  npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
+  and let me know to reload so the MCP tools become available.
+````
+
+  </Tab>
+  <Tab title="Claude Code">
+
+Paste this into Claude Code, started in a local Terminal on the Mac that runs Warmr.
+
+````text
+I'm setting up Warmr, my own app on my Mac, to connect with Claude Code. Node.js 18+ is installed and the Warmr Mac app is open.
+
+This uses the public, MIT-licensed `warmr-cli` package from https://github.com/dylanpakd-cyber/warmr-cli (setup docs: https://docs.warmr.so/agents/connect). The connection uses the full Warmr tool set with changes enabled; Warmr still applies its own permissions.
+
+Please follow these steps:
+
+1. Check existing MCP servers first (for example, `claude mcp list`). If a server named `warmr` already exists, don't overwrite it—verify the existing setup or tell me what's configured.
+2. Otherwise, add Warmr at user scope with:
+   claude mcp add --scope user warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+   (If I ever want the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
+4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
+   npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
+   and tell me to reload Claude Code so the MCP tools appear.
+````
+
+  </Tab>
+  <Tab title="Codex">
+
+Paste this into Codex, started in a local Terminal on the Mac that runs Warmr.
+
+````text
+I'm setting up Warmr, my own app on my Mac, to connect with Codex. Node.js 18+ is installed and the Warmr Mac app is open.
+
+This uses the public, MIT-licensed `warmr-cli` package from https://github.com/dylanpakd-cyber/warmr-cli (setup docs: https://docs.warmr.so/agents/connect). The connection uses the full Warmr tool set with changes enabled; Warmr still applies its own permissions.
+
+Please follow these steps:
+
+1. Check existing MCP servers first (for example, `codex mcp list`). If a server named `warmr` already exists, don't overwrite it—verify the existing setup or tell me what's configured.
+2. Otherwise, add Warmr with:
+   codex mcp add warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+   (If I prefer the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
+4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
+   npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
+   and tell me to reload Codex so the MCP tools appear.
+````
+
+  </Tab>
+  <Tab title="General MCP">
+
+Paste this into any other MCP client.
+
+````text
+I'm setting up Warmr, my own app on my Mac, as an MCP server in this client. For local stdio setup, Node.js 18+ is installed and the Warmr Mac app is open.
+
+This uses the public, MIT-licensed `warmr-cli` package from https://github.com/dylanpakd-cyber/warmr-cli (setup docs: https://docs.warmr.so/agents/connect). The connection uses the full Warmr tool set with changes enabled; Warmr still applies its own permissions.
+
+Please follow these steps:
+
+1. Check my current MCP configuration first. If a server named `warmr` already exists, don't overwrite it—verify the existing one or tell me what's there.
+2. Otherwise, configure a server named `warmr`. Use local stdio by default if this client supports command servers; use hosted HTTP only if this client supports URL servers exclusively:
+   - Local stdio:
+     - Command: `npx`
+     - Args: `["-y", "https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz", "mcp"]`
+     - Full command:
+       npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
+   - Or hosted HTTP MCP:
+     - URL: `https://app.warmr.so/api/mcp`
+     - Optional header: `Authorization: Bearer <token>` (if needed, ask me for a connector token from https://app.warmr.so/connect-agent).
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
+4. If this chat can't see newly added MCP tools until a reload, verify with the CLI check:
+   npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
+   and let me know to reload the client so the MCP tools load.
+````
+
+  </Tab>
+</Tabs>
+
+## Connect from another computer
+
+On a computer without the Warmr app, the same command connects to the hosted Warmr connector at `app.warmr.so`. It needs a token. Active Solo, Pro and Ultimate plans can create one.
+
+<Steps>
+  <Step title="Create a token">
+    Sign in at [app.warmr.so/connect-agent](https://app.warmr.so/connect-agent) and click **Create connector**. Copy the token.
+  </Step>
+  <Step title="Set the token without showing it">
+    Paste the token at a hidden prompt, so it never appears in chat or in your shell history:
+
+    ```bash
+    read -rs -p 'Warmr token: ' WARMR_TOKEN; echo
+    export WARMR_TOKEN
+    ```
+  </Step>
+  <Step title="Add Warmr to your agent">
+    Start your agent from the same Terminal, so it sees `WARMR_TOKEN`. Run the same command as on the Mac. For other clients, pass `WARMR_TOKEN` through the client's secret settings.
+  </Step>
+</Steps>
+
+A client that connects only by URL uses these settings instead:
+
+| Setting | Value |
+|---|---|
+| Server URL | `https://app.warmr.so/api/mcp` |
+| Transport | Streamable HTTP |
+| Header name | `Authorization` |
+| Header value | `Bearer` followed by a space and your token |
+
+<Warning>
+  Never paste the token into chat, a shared file or a command line. To replace a leaked token, click **Revoke** on [Connect agent](https://app.warmr.so/connect-agent) and create a new one.
+</Warning>
+
+### Options
+
+Add an option after `mcp` in the command.
+
+| Option | What it does |
+|---|---|
+| `--readonly` | On your Mac, your agent can only read. It can't change anything. |
+| `--local` | Use only the Warmr app on this Mac. |
+| `--remote` | Use only the hosted connector, even on the Mac that runs Warmr. Needs `WARMR_TOKEN`. |
+
+## What your agent can do
+
+### On the Mac that runs Warmr
+
+Your agent checks setup, finds problems, fixes taps and starts or stops runs. It can borrow an idle iPhone to check a post. See [Run](/agents/run), [Debug](/agents/debug) and [Fix](/agents/fix).
+
+### On the hosted connector
+
+| Ask | Tool |
+|---|---|
+| "Which accounts and phones do I have?" | `warmr.handles.list` |
+| "Add my TikTok handle on this phone." | `warmr.handles.register` |
+| "Upload this clip." | `warmr.clips.prepare`, then `warmr.clips.confirm` |
+| "When will it go out?" | `warmr.clips.plan`, then `warmr.clips.schedule` |
+| "Did the draft save?" | `warmr.clips.status` |
+
+### Coming next
+
+| Ask | Tool | Availability |
+|---|---|---|
+| "List my accounts." | `warmr.accounts.list` on your Mac | Coming in v4.0.1 |
+| "Add these handles to my list." | `warmr.accounts.add` on your Mac | Coming in v4.0.1 |
+| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` | Coming in v4.0.1 |
+| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}` | Coming in v4.0.1 |
+| "Incubate @handle." | `warmr.accounts.incubate` | Coming in v4.0.1 |
+| "Schedule these clips from my CSV." | `warmr.schedule.template`, then `warmr.schedule.import` | Coming in v4.0.1 |
+| "Share this clip to all my accounts." | `warmr.clips.share` | Coming in v4.0.1 |
+| "Show me what you changed." | Your agent opens the matching Warmr screen. | Coming soon |
+
+## Safety
+
+- **It asks first.** Your agent explains its plan and waits for your yes. Before a phone job, Warmr also asks **Allow this phone job?** on your Mac. Click **Allow this job** to approve it.
+- **Warmr checks every call.** Warmr applies its own permissions and limits, whatever your agent asks.
+- **Runs come first.** Your agent only borrows an idle iPhone. A run or a post takes it back.
+- **A refusal is final.** If Warmr refuses a call, your agent tells you and doesn't try to get around it.
+- **Turn it off.** Remove the `warmr` server from your agent. To pause **Agent autopilot**, turn it off on the **Agent** page in Warmr.
+
+## If it doesn't connect
+
+- **The Warmr app was not found and `WARMR_TOKEN` is not set.** Install and open Warmr on this Mac, or set a token as shown in [Connect from another computer](#connect-from-another-computer).
+- **Your agent can't find the tools.** Restart your agent after you add the server.
+- **`warmr.accounts.list` or `accounts list` says the tool is unknown.** Your Warmr version doesn't have it yet. The connection still works. Ask your agent to call `warmr.setup.status` instead.
+- **A `warmr` entry already exists.** Remove it with `claude mcp remove -s user warmr` or `codex mcp remove warmr`, then run the command again.
+- **Unauthorized.** Your token was revoked or mistyped. Create a new one at [Connect agent](https://app.warmr.so/connect-agent).
+- **Warmr says Not connected.** See [Connect your agent to check accounts](/stuck/connect-your-agent).
+
+## Related
+
+- [Set up with Claude](/set-up-with-claude), for the full guided setup of your Mac and iPhones
+- [What's new in Warmr 4.0](/whats-new)
+- [Cloud API](/developers/overview), for your own code instead of an agent

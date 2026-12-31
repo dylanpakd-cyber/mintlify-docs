@@ -1,11 +1,11 @@
 ---
 title: "Add your accounts"
 sidebarTitle: "Accounts step stays open"
-description: "Check which setup rows still have an empty circle. Fix the account or iPhone step, leave the Phone HID checklist or skip the guide if it opens every time."
-keywords: ["Your turn", "Autopilot setup", "Finish setup", "Setup checklist", "Check phone input", "Install the runner on your iPhone", "Connect an iPhone", "Activate your license", "Connect to Warmr cloud", "Skip setup", "accounts saved but setup stuck", "missing green tick", "Phone HID setup stuck", "setup opens every time"]
+description: "Check which setup rows still have an empty circle. Fix the account or iPhone step, finish the Bluetooth permissions or skip the guide if it opens every time."
+keywords: ["Your turn", "Autopilot setup", "Finish setup", "Setup checklist", "Check phone input", "Install the runner on your iPhone", "Connect an iPhone", "Activate your license", "Connect to Warmr cloud", "Skip setup", "accounts saved but setup stuck", "missing green tick", "Bluetooth setup stuck", "Allow Camera", "Allow Bluetooth", "setup opens every time"]
 ---
 
-Warmr counts plain usernames on a plugged-in iPhone with a ready runner. The runner is the small helper app Warmr puts on your iPhone.
+Warmr counts plain usernames on a plugged-in iPhone that Warmr can control. Bluetooth is the default control. With **XCTest**, the iPhone also needs a ready runner.
 
 ## **Add your accounts** and **Autopilot setup** are the only open rows
 
@@ -21,16 +21,19 @@ Plug the iPhone into your Mac and unlock it. Tap **Trust** on the iPhone if aske
 
 ## **Install the runner on your iPhone** has an empty circle
 
+This row applies only to **XCTest**.
+
 1. Click **Advanced** at the bottom of the sidebar, then **Phones > Devices**.
 2. Finish installing the runner.
 
 ## You see **Check phone input**
 
-With **Phone HID**, three rows stay open in 3.3.2: **Check phone input**, **Add your accounts** and **Autopilot setup**.
+With Bluetooth, this row stays open until Warmr can see and control the iPhone.
 
-1. In **Accounts**, check that each account shows the right iPhone.
-2. Click **Home**. It's safe to leave the checklist. **Finish setup** won't appear.
-3. For connection help, see [Phone HID](/stuck/phone-hid).
+1. Click **Allow Camera**, then allow access for Warmr.
+2. Click **Allow Bluetooth**, then allow access for Warmr.
+3. If you denied either one, open **System Settings > Privacy & Security**. Under **Camera** or **Bluetooth**, turn on Warmr.
+4. For the full steps, see [Set up Bluetooth control](/stuck/phone-hid).
 
 ## **Activate your license** or **Connect to Warmr cloud** is open
 
@@ -46,7 +49,7 @@ Warmr opens here until you finish or skip setup.
 
 ## It worked when
 
-**Autopilot setup** gets its tick by itself once every row above it has one. Then **Finish setup** appears. With **Phone HID**, you can leave the three rows open.
+**Autopilot setup** gets its tick by itself once every row above it has one. Then **Finish setup** appears.
 
 ## Still stuck
 

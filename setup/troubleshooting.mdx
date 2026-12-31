@@ -22,13 +22,14 @@ Find the words you see on your screen below. You can also [browse all setup fixe
 
 Install Xcode in **Applications** on your Mac first. Open it once. Warmr needs it to see your iPhone, even with a paid Apple Developer account.
 
-To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. Open the **Devices** tab. Start with **XCTest** under **Input method** for a new iPhone, or keep **Phone HID** if it already works.
+To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**. Open the **Devices** tab. Bluetooth is the default control under **Input method**. XCTest is an option and needs the runner.
 
 - [Your iPhone is missing from **Devices**](/stuck/iphone-not-listed)
 - [Warmr can't find the developer tools on your Mac](/stuck/no-developer-tools)
 - [You can't find or turn on **Developer Mode**](/stuck/developer-mode)
 - [You can't find **Enable UI Automation**](/stuck/enable-ui-automation)
-- [You can't set up **Phone HID** on a new Mac](/stuck/phone-hid)
+- [Set up Bluetooth control, including **Allow Camera** and **Allow Bluetooth**](/stuck/phone-hid)
+- [Bluetooth connects, then drops](/troubleshooting/bluetooth-hid-drops)
 
 <AccordionGroup>
   <Accordion title="1 device hidden: 1-device limit on your plan. Upgrade to Rack.">
@@ -50,7 +51,7 @@ To see your phones in Warmr, click **Advanced** at the bottom of the sidebar, th
 
 ## Install the runner
 
-The runner is the small helper app that Warmr puts on the iPhone. See [Install the runner](/setup/install-runner) for the full setup.
+You need the runner only if you choose **XCTest**. With Bluetooth, the default, skip this section. See [Install the runner](/setup/install-runner) for the full setup.
 
 - [**Blocked: Add your App Store Connect API key above, then install.**](/stuck/blocked-add-your-api-key)
 - [**Build failed**](/stuck/build-failed)
@@ -88,12 +89,12 @@ Look for the red text under **Signing & Capabilities** in Xcode. You can also cl
   <Accordion title="Failed to register bundle identifier">
     Leave **Bundle Identifier** as it is, even if Xcode asks you to change it. Warmr uses that ID to find the runner. Xcode fills it in when you pick your team.
 
-    1. In **Downloads**, delete the old `WarmrRunner-Xcode` folder.
+    1. In **Downloads**, delete the old Warmr runner project.
     2. In Warmr, click **Advanced** at the bottom of the sidebar, then **Phones**.
     3. On **Devices**, open **Sign via Xcode Manually (Free Apple ID)** under **XCTest setup**.
     4. Click **Download Fresh Xcode Project**.
-    5. In **Downloads**, double-click `WarmrRunner-Xcode.zip`.
-    6. In the new folder, open `WarmrRunner.xcodeproj`.
+    5. In **Downloads**, double-click the downloaded file to unzip it.
+    6. Open the Xcode project in the new folder.
     7. In Xcode, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests** under **Signing & Capabilities**.
     8. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
     9. Choose **Product > Test** (Command-U).
@@ -132,7 +133,7 @@ Look for the red text under **Signing & Capabilities** in Xcode. You can also cl
   <Accordion title="The maximum number of apps for free development profiles has been reached.">
     You may also see **This device has reached the maximum number of installed apps**.
 
-    A free Apple ID lets you install 3 apps on one iPhone through Xcode or a similar tool. Warmr can use all 3 spots. Its photo helper can take the last spot when you first post.
+    A free Apple ID lets you install 3 apps on one iPhone through Xcode or a similar tool. Warmr can use all 3 spots.
 
     1. On the iPhone, find other apps you installed through Xcode or a similar tool. Check for old copies of Warmr from another Apple ID too.
     2. Remove the ones you no longer need. Keep your current Warmr apps.
@@ -346,7 +347,7 @@ Xcode should stay on **Testing**. In Warmr, check for **Warmr App (iOS)** with *
     1. Open **Sign via Xcode Manually (Free Apple ID)**.
     2. Click **Download Fresh Xcode Project**.
     3. Unzip the new project in **Downloads**.
-    4. Open `WarmrRunner.xcodeproj` in Xcode.
+    4. Open the Xcode project in the new folder.
     5. Under **Signing & Capabilities**, set the same **Team** on **WarmrRunner** and **WarmrRunnerUITests**.
     6. At the top of Xcode, choose **WarmrRunnerTests** and your iPhone.
     7. Choose **Product > Test** (Command-U).

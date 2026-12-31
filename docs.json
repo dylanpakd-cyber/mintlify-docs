@@ -82,6 +82,8 @@
             "group": "iPhone and Mac",
             "pages": [
               "stuck/iphone-not-listed",
+              "stuck/phone-hid",
+              "troubleshooting/bluetooth-hid-drops",
               "stuck/no-developer-tools",
               "stuck/developer-mode",
               "stuck/enable-ui-automation"
@@ -95,9 +97,7 @@
               "stuck/build-failed",
               "stuck/no-warmr-app-ios",
               "stuck/untrusted-developer",
-              "stuck/runner-stops-after-7-days",
-              "stuck/phone-hid",
-              "troubleshooting/bluetooth-hid-drops"
+              "stuck/runner-stops-after-7-days"
             ]
           },
           {
@@ -125,8 +125,8 @@
       {
         "group": "Agents and MCP",
         "pages": [
+          "agents/connect",
           "set-up-with-claude",
-          "agents/mcp",
           "agents/run",
           "agents/debug",
           "agents/fix",
@@ -171,8 +171,7 @@
             "pages": [
               "platforms/tiktok",
               "platforms/instagram",
-              "platforms/facebook",
-              "platforms/x-linkedin"
+              "platforms/facebook"
             ]
           }
         ]
@@ -186,8 +185,9 @@
         ]
       },
       {
-        "group": "What's next",
+        "group": "What's new",
         "pages": [
+          "whats-new",
           "whats-next"
         ]
       }
@@ -244,13 +244,8 @@
       "permanent": true
     },
     {
-      "source": "/whats-new",
-      "destination": "/whats-next",
-      "permanent": true
-    },
-    {
       "source": "/mcp",
-      "destination": "/agents/mcp",
+      "destination": "/agents/connect",
       "permanent": true
     },
     {
@@ -281,6 +276,16 @@
     {
       "source": "/troubleshooting",
       "destination": "/stuck",
+      "permanent": true
+    },
+    {
+      "source": "/agents/mcp",
+      "destination": "/agents/connect",
+      "permanent": true
+    },
+    {
+      "source": "/platforms/x-linkedin",
+      "destination": "/whats-new",
       "permanent": true
     }
   ]
