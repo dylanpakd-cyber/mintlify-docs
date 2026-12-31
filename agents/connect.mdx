@@ -99,7 +99,7 @@ Please follow these steps:
 2. Otherwise, add Warmr at user scope with:
    claude mcp add --scope user warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
    (If I ever want the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
-3. Verify the connection by calling `accounts.list` (`warmr.accounts.list`) and tell me what you see.
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
 4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
    and tell me to reload Claude Code so the MCP tools appear.
@@ -121,7 +121,7 @@ Please follow these steps:
 2. Otherwise, add Warmr with:
    codex mcp add warmr -- npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz mcp
    (If I prefer the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
-3. Verify the connection by calling `accounts.list` (`warmr.accounts.list`) and tell me what you see.
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
 4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
    and tell me to reload Codex so the MCP tools appear.
@@ -140,7 +140,7 @@ This uses the public, MIT-licensed `warmr-cli` package from https://github.com/d
 Please follow these steps:
 
 1. Check my current MCP configuration first. If a server named `warmr` already exists, don't overwrite it—verify the existing one or tell me what's there.
-2. Otherwise, configure a server named `warmr` using whichever transport this client supports best:
+2. Otherwise, configure a server named `warmr`. Use local stdio by default if this client supports command servers; use hosted HTTP only if this client supports URL servers exclusively:
    - Local stdio:
      - Command: `npx`
      - Args: `["-y", "https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz", "mcp"]`
@@ -149,7 +149,7 @@ Please follow these steps:
    - Or hosted HTTP MCP:
      - URL: `https://app.warmr.so/api/mcp`
      - Optional header: `Authorization: Bearer <token>` (if needed, ask me for a connector token from https://app.warmr.so/connect-agent).
-3. Verify the connection by calling `accounts.list` (`warmr.accounts.list`) and tell me what you see.
+3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
 4. If this chat can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y https://github.com/dylanpakd-cyber/warmr-cli/archive/refs/heads/main.tar.gz accounts list
    and let me know to reload the client so the MCP tools load.
