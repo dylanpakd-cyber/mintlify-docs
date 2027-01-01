@@ -19,9 +19,9 @@ Help me set up Warmr on this Mac and start my first warm-up.
 
 Warmr (warmr.so) is a Mac app I bought and installed. It runs my own TikTok, Instagram and Facebook accounts on my own iPhones, connected to this Mac by USB. It warms up my accounts and posts my videos in the real apps.
 
-Read https://warmr.so/setup/claude-setup.md and follow it in order. It is the single source for each check and its fix. The docs index is https://docs.warmr.so/llms.txt.
+First connect Warmr with the setup prompt for your agent at https://docs.warmr.so/agents/connect#setup-prompts. Then follow the setup order at https://docs.warmr.so/set-up-with-claude. The docs index is https://docs.warmr.so/llms.txt.
 
-First connect the Warmr MCP as shown at https://docs.warmr.so/agents/connect. Use the Warmr MCP tools first. Use warmrctl only when the MCP is not connected or has no tool for a step.
+Use the Warmr MCP tools first. Use warmrctl only when the MCP is not connected or has no tool for a step.
 
 Show me one short plan and wait for my yes. Ask again before anything outside that plan.
 
@@ -39,8 +39,8 @@ Your agent works through the [setup order](#the-setup-order). It asks you to app
 1. Mac prerequisites
 2. iPhone prep
 3. Install the Warmr Mac app and sign in
-4. Install the Warmr runner on each phone and run its checks
-5. Account ramp
+4. Set up control on each iPhone
+5. Warm-up
 6. First test post
 7. Troubleshooting reference
 
@@ -56,16 +56,16 @@ Your agent connects the Warmr MCP for you. To do it yourself, install Node.js 18
 claude mcp add --scope user warmr -- npx -y @warmr/cli mcp
 ```
 
-Restart your agent so the `warmr` tools load. Then ask it to call `warmr.setup.status`. It shows what is left to set up.
+Restart your agent so the `warmr` tools load. Then ask it: "Is Warmr set up? What is left?"
 
-For Codex, Cursor, Grok Bot, other computers and copy-ready prompts, see [Connect your agent](/agents/connect).
+For Codex, Grok Bot, any other MCP client and other computers, use the four copy-ready prompts on [Connect your agent](/agents/connect#setup-prompts).
 
 ## What your agent can do
 
-With full access, your agent can check setup and runs, find problems, start or stop runs, change settings and fix taps. It can borrow an idle iPhone to look at it and move around TikTok, Instagram or Facebook. See [Run](/agents/run), [Debug](/agents/debug) and [Fix](/agents/fix).
+With full access, your agent can check setup and runs, find problems, start or stop runs, change settings and fix failed runs. It can borrow an idle iPhone to check it. See [Run](/agents/run), [Debug](/agents/debug) and [Fix](/agents/fix).
 
 - **It asks first.** Your agent says what it will do and waits for your yes before it changes Warmr or uses an iPhone.
-- **Phone tools never post.** `warmr.phone.*` tools never post, like, follow, comment, message, buy, delete or edit a profile.
+- **It never posts on its own.** Your agent posts only a clip you name, after your yes.
 - **A run always takes the phone back.**
 - **You can turn it off.** Open **Agent** in Warmr and turn off the switches you don't want.
 
@@ -103,4 +103,4 @@ You can watch them all on the [Video guide](/video-guide).
   Your agent tells you what a command does before it runs it. It never asks for your passwords or secrets. You stay in control of every step on the iPhone.
 </Note>
 
-The page at [warmr.so/setup-with-claude](https://warmr.so/setup-with-claude) shows the full setup prompt and copies it.
+To connect your agent first, copy the prompt for Claude Code, Codex, Grok Bot or any MCP client from [Setup prompts](/agents/connect#setup-prompts).

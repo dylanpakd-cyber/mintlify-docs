@@ -1,7 +1,7 @@
 ---
 title: "How Warmr controls an iPhone"
 sidebarTitle: "How Warmr controls an iPhone"
-description: "The parts between your Mac and your iPhone: the Warmr app, Bluetooth control and the optional XCTest runner. Useful when you read a doctor report or debug a failure."
+description: "The parts between your Mac and your iPhone: the Warmr app, Bluetooth control and the optional XCTest runner. Useful when your agent reports on a phone."
 icon: "cpu"
 ---
 
@@ -19,9 +19,9 @@ You pick the control for each iPhone under **Input method**.
 
 ## What this means when you debug
 
-- **Check the phone's status.** Read `overall` and `nextAction` in `warmr.doctor`. They say whether the phone is ready and what to do next. See [Fix](/agents/fix).
+- **Check the phone's status.** Ask your agent: "Is my iPhone ready to run?" It says whether the phone is ready and what to do next. See [Fix](/agents/fix).
 - **One owner per phone.** Only one copy of Warmr can control a phone at a time. Two copies open, or an Xcode test holding the phone, shows up as a connection failure.
-- **Ask what Warmr saw.** Your agent can show you the last screen Warmr saved for a failed step with `warmr.repair.ui_tree`. If none was saved, the report says **none captured**.
+- **Ask what Warmr saw.** Your agent can show you the last screen Warmr saved when a run failed. If none was saved, it says so.
 - **The phone stays yours.** Your logins stay in the apps on your iPhone. Warmr never needs your passwords.
 
 Next: [Run](/agents/run), [Debug](/agents/debug), [Fix](/agents/fix).

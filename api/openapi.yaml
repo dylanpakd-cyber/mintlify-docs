@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Warmr Cloud API
   version: "1.2"
-  summary: Enqueue and read automation work for your own iPhones (ramps + posts).
+  summary: Queue warm-ups and posts for your own iPhones, and read how they went.
   description: |
-    The business-facing REST surface for Warmr. **Bring-your-own-device**: API keys
-    *enqueue* work and read org-scoped state; your own connected iPhones *execute* it.
-    A server-side **airlock** prevents an API session from ever driving a device.
+    The Warmr Cloud API for your own code. **Bring your own iPhones**: API keys
+    *queue* warm-ups and posts and read your workspace; your own connected iPhones *do* the work.
+    The API can never control a phone directly.
 
     The API key for whitelisting is included on Pro and Ultimate. Ultimate includes Pro.
     Solo includes MCP and has no API key.
@@ -38,23 +38,23 @@ tags:
   - name: auth
     description: Exchange an API key for an org session.
   - name: runs
-    description: Enqueue and read units of automation work (warm_up or post); your connected iPhones execute them.
+    description: Queue and read warm-ups and posts; your connected iPhones do the work.
   - name: schedules
-    description: Standing recurring post schedules (one account each). The materializer turns them into runs.
+    description: Recurring post schedules (one account each). Warmr turns each schedule into runs.
   - name: accounts
-    description: Register and list the social account handles in your org.
+    description: Add and list the social account handles in your workspace.
   - name: content
     description: Signed direct-to-storage uploads for post clips (issue, upload, confirm).
   - name: usage
-    description: Org storage and run counts for a billing period.
+    description: Your workspace's storage and run counts for a billing period.
   - name: devices
-    description: The iPhones your runner(s) have reported to the org.
+    description: The iPhones connected to your workspace.
   - name: webhooks
     description: Subscribe to run.completed / run.failed events and manage deliveries. Opt-in, secret-bearing (webhooks:read / webhooks:write).
   - name: keys
     description: List your org's API keys (metadata only, the secret is never returned). Opt-in keys:read.
   - name: health
-    description: Lightweight org-scoped readiness probe. Opt-in health:read.
+    description: A quick check that your workspace is ready. Opt-in health:read.
 
 paths:
   /functions/v1/exchange-api-key-for-session:
@@ -70,8 +70,8 @@ paths:
       operationId: exchangeApiKey
       security: []
       description: |
-        Send the Supabase publishable/anon key in the `apikey` header (the edge function
-        requires it). Returns an org-scoped session JWT used as the Bearer token for /v1.
+        Send your publishable key in the `apikey` header. Returns a short-lived session
+        token for your workspace. Use it as the Bearer token for /v1.
       parameters:
         - $ref: '#/components/parameters/SupabaseApiKeyHeader'
       requestBody:
@@ -103,7 +103,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ExchangeError' }
         '503':
-          description: Exchange backend not yet provisioned (fails closed).
+          description: Key exchange is not available yet for this workspace.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ExchangeError' }
@@ -111,7 +111,7 @@ paths:
   /v1/runs:
     post:
       tags: [runs]
-      summary: Enqueue a run (warm_up or post).
+      summary: Queue a warm-up or a post.
       operationId: createRun
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -147,7 +147,7 @@ paths:
         '429': { $ref: '#/components/responses/Error' }  # per-org enqueue rate limit; carries Retry-After + the RateLimit-* headers
     get:
       tags: [runs]
-      summary: List runs in the org (RLS-scoped), newest first.
+      summary: Lists runs in your workspace, newest first.
       operationId: listRuns
       parameters:
         - name: status
@@ -173,13 +173,13 @@ paths:
   /v1/runs/batch:
     post:
       tags: [runs]
-      summary: Bulk-enqueue N posts for one account, spread over time.
+      summary: Queue many posts for one account, spread over time.
       description: >
-        Stages N explicit clips as `post` runs for a single account, with the `cadence` spread folded
-        into each run's `scheduled_at` at enqueue (one clip = one run). Each item's `upload_id` is its
-        idempotency key, so a replayed batch is a no-op; `enqueued` may be less than `requested` when
-        some uploads were already staged. Per-account/day cap returns 413. The airlock is unchanged:
-        this only enqueues; the operator's own runner drains the queue.
+        Queues each clip as one `post` run for a single account. The `cadence` sets each run's
+        `scheduled_at`. Each item's `upload_id` also works as its idempotency key, so sending the same
+        batch again adds nothing; `enqueued` may be less than `requested` when some clips were already
+        queued. Going over the per-account daily cap returns 413. This only queues posts; your own
+        iPhones post them.
       operationId: createRunBatch
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -237,8 +237,8 @@ paths:
       summary: Cancel a QUEUED run.
       operationId: cancelRun
       description: |
-        Only a queued run can be canceled via API. A claimed/running/terminal run returns
-        409: a device owns it, and the airlock blocks releasing it.
+        Only a queued run can be canceled through the API. A run that a phone has started
+        or finished returns 409.
       responses:
         '200':
           description: Canceled.
@@ -253,7 +253,7 @@ paths:
       - $ref: '#/components/parameters/RunId'
     post:
       tags: [runs]
-      summary: Requeue a failed/canceled run.
+      summary: Queue a failed or canceled run again.
       operationId: retryRun
       requestBody:
         required: false
@@ -278,8 +278,8 @@ paths:
       tags: [schedules]
       summary: Create a standing recurring schedule for one account.
       description: >
-        Creates a standing cadence over the account's existing content. The */5 materializer turns it into
-        queued runs (video-only) spread across the active window; the operator's own runner drains them.
+        Creates a recurring schedule over the account's existing content. Warmr turns it into queued
+        video posts spread across the active window, and your own iPhones post them.
         Requires the `schedules:write` scope. account_username/device_udid must belong to the org; the
         timezone must be a valid IANA name; the active window must be start < end.
       operationId: createSchedule
@@ -302,7 +302,7 @@ paths:
             schema: { $ref: '#/components/schemas/CreateScheduleRequest' }
     get:
       tags: [schedules]
-      summary: List schedules in the org (RLS-scoped), newest first.
+      summary: Lists schedules in your workspace, newest first.
       operationId: listSchedules
       parameters:
         - name: status
@@ -369,8 +369,8 @@ paths:
       tags: [schedules]
       summary: Soft-delete a schedule.
       description: >
-        Sets status=deleted and cancels the schedule's future queued jobs (claimed/running complete).
-        Never a hard delete; history survives.
+        Sets status=deleted and cancels the schedule's future queued runs. Runs already started
+        finish. The schedule's history is kept.
       operationId: deleteSchedule
       responses:
         '200':
@@ -388,7 +388,7 @@ paths:
     post:
       tags: [schedules]
       summary: Pause a schedule.
-      description: Stops materializing and cancels the schedule's future queued jobs so nothing fires after pause.
+      description: Stops new runs and cancels the schedule's future queued runs, so nothing posts after the pause.
       operationId: pauseSchedule
       responses:
         '200':
@@ -423,8 +423,8 @@ paths:
       - $ref: '#/components/parameters/ScheduleId'
     get:
       tags: [schedules]
-      summary: List the runs a schedule materialized.
-      description: Returns the runner_jobs stamped with this schedule_id. Requires the `runs:read` scope.
+      summary: Lists the runs this schedule created.
+      description: Requires the `runs:read` scope.
       operationId: listScheduleRuns
       parameters:
         - name: status
@@ -447,7 +447,7 @@ paths:
   /v1/accounts:
     get:
       tags: [accounts]
-      summary: List the org's social accounts.
+      summary: Lists the social accounts in your workspace.
       operationId: listAccounts
       responses:
         '200':
@@ -458,7 +458,7 @@ paths:
         '401': { $ref: '#/components/responses/Error' }
     post:
       tags: [accounts]
-      summary: Register a social account handle in the org.
+      summary: Adds a social account handle to your workspace.
       operationId: createAccount
       requestBody:
         required: true
@@ -520,7 +520,7 @@ paths:
   /v1/usage:
     get:
       tags: [usage]
-      summary: Org storage + run counts for a period.
+      summary: Your storage and run counts for a period.
       operationId: getUsage
       parameters:
         - name: period
@@ -539,7 +539,7 @@ paths:
   /v1/devices:
     get:
       tags: [devices]
-      summary: Devices the org's runner(s) reported.
+      summary: Lists the iPhones connected to your workspace.
       operationId: listDevices
       responses:
         '200':
@@ -552,7 +552,7 @@ paths:
   /v1/keys:
     get:
       tags: [keys]
-      summary: List the org's API keys (metadata only, never the secret).
+      summary: Lists your API keys (details only, never the secret).
       operationId: listKeys
       parameters:
         - name: include_revoked
@@ -562,7 +562,7 @@ paths:
           schema: { type: boolean, default: false }
       responses:
         '200':
-          description: API keys (newest first). The secret (key_hash) is never returned.
+          description: API keys (newest first). The secret is never returned.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ApiKeyListEnvelope' }
@@ -571,7 +571,7 @@ paths:
   /v1/webhooks:
     get:
       tags: [webhooks]
-      summary: List the org's webhooks (never the signing secret). Requires webhooks:read.
+      summary: Lists your webhooks (never the signing secret). Requires webhooks:read.
       operationId: listWebhooks
       responses:
         '200':
@@ -586,11 +586,10 @@ paths:
       operationId: createWebhook
       description: |
         The 201 body carries the HMAC signing `secret`, returned ONLY in this response,
-        once, at creation (the column is unreadable to clients afterwards; GET/PATCH can
-        never return it again). Store it immediately.
+        once, at creation. GET and PATCH never return it again. Store it immediately.
 
-        The URL must be a public https:// endpoint (an SSRF guard rejects localhost/
-        private/internal hosts with 422). Omit `events` to subscribe to ALL events; an
+        The URL must be a public https:// endpoint. Localhost, private and internal hosts
+        are rejected with 422. Omit `events` to subscribe to ALL events; an
         EXPLICIT `events: []` is rejected with 422 (the empty set means "all", which
         makes an empty list ambiguous intent).
       requestBody:
@@ -618,7 +617,7 @@ paths:
       operationId: updateWebhook
       description: |
         Patches any of url / events / active; at least one must be supplied (422 otherwise).
-        A new url is re-checked by the SSRF guard. `events: []` is rejected with 422:
+        A new url must also be a public https:// endpoint. `events: []` is rejected with 422:
         it would silently WIDEN the subscription to ALL events; to quiet a webhook set
         `active: false` instead. Never returns the signing secret.
       requestBody:
@@ -642,8 +641,8 @@ paths:
       summary: Delete a webhook (hard delete). Requires webhooks:write.
       operationId: deleteWebhook
       description: >
-        Hard-deletes the webhook; its delivery history cascades and the signing secret
-        dies with the row. There is no soft-delete/undo.
+        Deletes the webhook, its delivery history and its signing secret for good.
+        There is no undo.
       responses:
         '200':
           description: Deleted.
@@ -695,7 +694,7 @@ paths:
   /v1/webhooks/deliveries/{id}/redrive:
     post:
       tags: [webhooks]
-      summary: Re-queue a dead-lettered delivery for re-delivery. Requires webhooks:write.
+      summary: Tries a failed delivery again. Requires webhooks:write.
       operationId: redriveWebhookDelivery
       parameters:
         - { name: id, in: path, required: true, description: The delivery id (bigint)., schema: { type: integer } }
@@ -712,7 +711,7 @@ paths:
   /v1/health:
     get:
       tags: [health]
-      summary: Single-pane org health (fleet, queue, webhooks, scheduler). Requires health:read.
+      summary: Your workspace's health in one view (phones, queue, webhooks, schedules). Requires health:read.
       operationId: getOrgHealth
       responses:
         '200':
@@ -797,7 +796,7 @@ components:
       name: apikey
       in: header
       required: true
-      description: The Supabase publishable/anon key (required by the edge function).
+      description: Your publishable key (required for the key exchange).
       schema: { type: string }
 
   headers:
@@ -881,15 +880,15 @@ components:
       properties:
         run_id: { type: string }
         status: { $ref: '#/components/schemas/RunStatus' }
-        type: { type: string, description: "job_type (e.g. warm_up, post)." }
+        type: { type: string, description: "The run type (e.g. warm_up, post)." }
         account_username: { type: [string, "null"] }
         device_udid: { type: [string, "null"] }
-        upload_id: { type: [string, "null"], description: drop_upload_id (set for posts). }
+        upload_id: { type: [string, "null"], description: The clip's upload id (set for posts). }
         disposition: { type: [string, "null"] }
         scheduled_at: { type: [string, "null"], format: date-time }
         created_at: { type: [string, "null"], format: date-time }
         updated_at: { type: [string, "null"], format: date-time }
-        error: { type: [string, "null"], description: "error_message, or null." }
+        error: { type: [string, "null"], description: "The error message, or null." }
     CreateRunInput:
       type: object
       properties:
@@ -1020,8 +1019,8 @@ components:
         cadence: { $ref: '#/components/schemas/Cadence' }
         active_start_hour: { type: integer }
         active_end_hour: { type: integer }
-        timezone: { type: string, description: IANA name the materializer slots in. }
-        content_source: { description: jsonb (selector/reuse/on_exhaustion). }
+        timezone: { type: string, description: IANA time zone name for the schedule. }
+        content_source: { description: Which clips the schedule uses (selector, reuse, on_exhaustion). }
         default_disposition: { type: string, enum: [draft, post_now] }
         per_day_cap: { type: integer }
         horizon_hours: { type: integer }
@@ -1098,7 +1097,7 @@ components:
       properties:
         platform:
           type: string
-          enum: [tiktok, instagram, x, reddit, linkedin]
+          enum: [tiktok, instagram]
         username:
           type: string
           pattern: '^[A-Za-z0-9._-]{1,64}$'
@@ -1253,7 +1252,7 @@ components:
         url:
           type: string
           format: uri
-          description: A public https:// URL (SSRF guard rejects localhost/private/internal hosts).
+          description: A public https:// URL. Localhost, private and internal hosts are rejected.
         events:
           type: array
           minItems: 1
@@ -1269,7 +1268,7 @@ components:
         events:[] is rejected with 422 (it would widen to ALL events); set active:false
         to quiet a webhook instead.
       properties:
-        url: { type: string, format: uri, description: "A public https:// URL (re-checked by the SSRF guard)." }
+        url: { type: string, format: uri, description: "A public https:// URL. Localhost, private and internal hosts are rejected." }
         events:
           type: array
           minItems: 1
@@ -1278,9 +1277,8 @@ components:
     WebhookWithSecret:
       type: object
       description: >
-        The create projection: the webhook plus its one-time signing secret. Carries NO
-        created_at/updated_at (the create RPC does not return them; GET the webhook for
-        timestamps).
+        The new webhook plus its one-time signing secret. It has no created_at or
+        updated_at; GET the webhook for timestamps.
       required: [webhook_id, url, events, active, secret]
       properties:
         webhook_id: { type: string }

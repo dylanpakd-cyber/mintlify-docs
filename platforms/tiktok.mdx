@@ -6,7 +6,7 @@ description: "Warmr warms up TikTok accounts through daily scroll, like, and fol
 
 import IphoneSetup from '/snippets/iphone-setup.mdx';
 
-TikTok is Warmr's primary posting platform. Warmr drives the TikTok iOS app directly. No unofficial API, no bots. Every tap, scroll, and upload happens in the real TikTok app on your own iPhone.
+TikTok is Warmr's primary posting platform. Warmr drives the TikTok iOS app directly. No unofficial API, no bots. Every warm-up and upload happens in the real TikTok app on your own iPhone.
 
 ## What Warmr does on TikTok
 
@@ -52,21 +52,12 @@ Each iPhone can run up to **8 TikTok accounts**, though **3 to 4 per iPhone is t
 
 Before Warmr touches the iPhone, it makes a note that it is about to post. If a scheduled post is cut off before that note, it goes back in the queue. After that note, Warmr marks it as failed so you can check your profile. Warmr never posts it again on its own. Check your TikTok profile. If the post is missing, click **Retry** on it at [app.warmr.so](https://app.warmr.so).
 
-## TikTok layout updates
+## When TikTok updates its app
 
-TikTok occasionally ships app updates that change the on-screen layout Warmr reads. When that happens:
+TikTok occasionally ships app updates. If an update gets in the way, Warmr stops that warm-up or post instead of guessing, so nothing goes out wrong.
 
-<Steps>
-  <Step title="Warmr detects the change">
-    If a tap target moves, the action fails and Warmr flags the issue.
-  </Step>
-  <Step title="Check which tap missed">
-    During warm-up, your agent can [fix a missed tap](/agents/fix#a-tap-misses-a-button) only on **Like**, **Favorite** or **Follow**.
-  </Step>
-  <Step title="Posting buttons">
-    One missed tap can happen by chance. If Warmr keeps missing the same posting button, the Mac app needs an update.
-  </Step>
-</Steps>
+- Ask your agent: "Use Warmr to fix this run." See [Fix](/agents/fix).
+- If the same post keeps failing, update the Warmr Mac app.
 
 <Tip>
   Keep captions short and include relevant hashtags in your uploaded content. Warmr posts what you give it. Content quality still matters.

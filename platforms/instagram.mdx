@@ -6,7 +6,7 @@ description: "Warmr warms up Instagram accounts and posts one video at a time as
 
 import IphoneSetup from '/snippets/iphone-setup.mdx';
 
-Instagram is fully supported for both warm-up and auto-posting. Warmr drives the Instagram iOS app with real on-screen taps. No Meta API and no third-party integrations, so there are no API keys to manage and no rate limits to work around.
+Instagram is fully supported for both warm-up and auto-posting. Warmr works in the real Instagram app on your iPhone, the same way you do. No Meta API and no third-party integrations, so there are no API keys to manage and no rate limits to work around.
 
 ## What Warmr does on Instagram
 
@@ -55,21 +55,12 @@ Each iPhone supports up to **8 Instagram accounts**, though **3 to 4 per iPhone 
 
 Before Warmr touches the iPhone, it makes a note that it is about to post. If a scheduled post is cut off before that note, it goes back in the queue. After that note, Warmr marks it as failed so you can check your profile. Warmr never posts it again on its own. Check your Instagram profile. If the Reel is missing, click **Retry** on the post at [app.warmr.so](https://app.warmr.so).
 
-## Instagram layout updates
+## When Instagram updates its app
 
-Instagram ships frequent app updates. When a layout change breaks one of Warmr's tap sequences, here is what happens:
+Instagram ships frequent app updates. If an update gets in the way, Warmr stops that warm-up or post instead of guessing, so nothing goes out wrong.
 
-<Steps>
-  <Step title="Warmr detects the failed tap">
-    Because Warmr reads the screen in real time, a moved button causes the action to fail rather than tapping the wrong thing, and the run is halted immediately.
-  </Step>
-  <Step title="Check which tap missed">
-    Your agent can [fix a missed tap](/agents/fix#a-tap-misses-a-button) only on the profile tab or the arrow next to the account name.
-  </Step>
-  <Step title="Posting buttons">
-    One missed tap can happen by chance. If Warmr keeps missing the same posting button, the Mac app needs an update.
-  </Step>
-</Steps>
+- Ask your agent: "Use Warmr to fix this run." See [Fix](/agents/fix).
+- If the same post keeps failing, update the Warmr Mac app.
 
 <Tip>
   If you post 2 to 3 Reels a day, let Warmr spread them over the day.
