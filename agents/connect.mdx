@@ -39,7 +39,7 @@ codex mcp add warmr -- npx -y @warmr/cli mcp
 
 </CodeGroup>
 
-Restart your agent so the `warmr` tools load. Then ask it to call `warmr.setup.status`. It replies with what is left to set up and the next step.
+Restart your agent so the `warmr` tools load. Then ask it: "Is Warmr set up? What is left?" It replies with what is left to set up and the next step.
 
 To check from any Terminal without your agent, run:
 
@@ -70,13 +70,13 @@ This setup uses the public, MIT-licensed `@warmr/cli` npm package, with source a
 Please set this up using either option below:
 
 1. Local Mac CLI (preferred if you have local computer execution):
-   - First check whether `warmr` is already installed (`which warmr`). If it already exists, don't overwrite it—verify the existing installation or let me know.
+   - First check whether `warmr` is already installed (`which warmr`). If it already exists, don't overwrite it; verify the existing installation or let me know.
    - Otherwise, install it globally with:
      npm i -g @warmr/cli
    - After installing, you can run commands with the `warmr` CLI directly.
 
 2. Custom remote MCP connector (alternative):
-   - First check if a connector or server named `warmr` already exists. If it does, don't overwrite it—verify it or tell me.
+   - First check if a connector or server named `warmr` already exists. If it does, don't overwrite it; verify it or tell me.
    - Otherwise, add a remote MCP connector at `https://app.warmr.so/api/mcp`. If an `Authorization: Bearer` header is needed, pause and ask me for a connector token from https://app.warmr.so/connect-agent.
 
 To verify when done:
@@ -98,7 +98,7 @@ This uses the public, MIT-licensed `@warmr/cli` npm package, with source at http
 
 Please follow these steps:
 
-1. Check existing MCP servers first (for example, `claude mcp list`). If a server named `warmr` already exists, don't overwrite it—verify the existing setup or tell me what's configured.
+1. Check existing MCP servers first (for example, `claude mcp list`). If a server named `warmr` already exists, don't overwrite it; verify the existing setup or tell me what's configured.
 2. Otherwise, add Warmr at user scope with:
    claude mcp add --scope user warmr -- npx -y @warmr/cli mcp
    (If I ever want the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
@@ -120,7 +120,7 @@ This uses the public, MIT-licensed `@warmr/cli` npm package, with source at http
 
 Please follow these steps:
 
-1. Check existing MCP servers first (for example, `codex mcp list`). If a server named `warmr` already exists, don't overwrite it—verify the existing setup or tell me what's configured.
+1. Check existing MCP servers first (for example, `codex mcp list`). If a server named `warmr` already exists, don't overwrite it; verify the existing setup or tell me what's configured.
 2. Otherwise, add Warmr with:
    codex mcp add warmr -- npx -y @warmr/cli mcp
    (If I prefer the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
@@ -142,7 +142,7 @@ This uses the public, MIT-licensed `@warmr/cli` npm package, with source at http
 
 Please follow these steps:
 
-1. Check my current MCP configuration first. If a server named `warmr` already exists, don't overwrite it—verify the existing one or tell me what's there.
+1. Check my current MCP configuration first. If a server named `warmr` already exists, don't overwrite it; verify the existing one or tell me what's there.
 2. Otherwise, configure a server named `warmr`. Use local stdio by default if this client supports command servers; use hosted HTTP only if this client supports URL servers exclusively:
    - Local stdio:
      - Command: `npx`
@@ -209,30 +209,30 @@ Add an option after `mcp` in the command.
 
 ### On the Mac that runs Warmr
 
-Your agent checks setup, finds problems, fixes taps and starts or stops runs. It can borrow an idle iPhone to check a post. See [Run](/agents/run), [Debug](/agents/debug) and [Fix](/agents/fix).
+Your agent checks setup, finds problems, fixes failed runs and starts or stops runs. It can borrow an idle iPhone to check a post. See [Run](/agents/run), [Debug](/agents/debug) and [Fix](/agents/fix).
 
 ### On the hosted connector
 
-| Ask | Tool |
-|---|---|
-| "Which accounts and phones do I have?" | `warmr.handles.list` |
-| "Add my TikTok handle on this phone." | `warmr.handles.register` |
-| "Upload this clip." | `warmr.clips.prepare`, then `warmr.clips.confirm` |
-| "When will it go out?" | `warmr.clips.plan`, then `warmr.clips.schedule` |
-| "Did the draft save?" | `warmr.clips.status` |
+Ask things like:
+
+- "Which accounts and phones do I have?"
+- "Add my TikTok handle on this phone."
+- "Upload this clip."
+- "When will it go out?"
+- "Did the draft save?"
 
 ### Coming next
 
-| Ask | Tool | Availability |
-|---|---|---|
-| "List my accounts." | `warmr.accounts.list` on your Mac | Coming in v4.0.1 |
-| "Add these handles to my list." | `warmr.accounts.add` on your Mac | Coming in v4.0.1 |
-| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` | Coming in v4.0.1 |
-| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}` | Coming in v4.0.1 |
-| "Incubate @handle." | `warmr.accounts.incubate` | Coming in v4.0.1 |
-| "Schedule these clips from my CSV." | `warmr.schedule.template`, then `warmr.schedule.import` | Coming in v4.0.1 |
-| "Share this clip to all my accounts." | `warmr.clips.share` | Coming in v4.0.1 |
-| "Show me what you changed." | Your agent opens the matching Warmr screen. | Coming soon |
+| Ask | Availability |
+|---|---|
+| "List my accounts." (on your Mac) | Coming in v4.0.1 |
+| "Add these handles to my list." (on your Mac) | Coming in v4.0.1 |
+| "Add @handle on TikTok, Instagram and Facebook." | Coming in v4.0.1 |
+| "Remove @handle everywhere." | Coming in v4.0.1 |
+| "Incubate @handle." | Coming in v4.0.1 |
+| "Schedule these clips from my CSV." | Coming in v4.0.1 |
+| "Share this clip to all my accounts." | Coming in v4.0.1 |
+| "Show me what you changed." Your agent opens the matching Warmr screen. | Coming soon |
 
 ## Safety
 
@@ -246,7 +246,7 @@ Your agent checks setup, finds problems, fixes taps and starts or stops runs. It
 
 - **The Warmr app was not found and `WARMR_TOKEN` is not set.** Install and open Warmr on this Mac, or set a token as shown in [Connect from another computer](#connect-from-another-computer).
 - **Your agent can't find the tools.** Restart your agent after you add the server.
-- **`warmr.accounts.list` or `accounts list` says the tool is unknown.** Your Warmr version doesn't have it yet. The connection still works. Ask your agent to call `warmr.setup.status` instead.
+- **`warmr.accounts.list` or `accounts list` says the tool is unknown.** Your Warmr version doesn't have it yet. The connection still works. Ask your agent "Is Warmr set up?" instead.
 - **A `warmr` entry already exists.** Remove it with `claude mcp remove -s user warmr` or `codex mcp remove warmr`, then run the command again.
 - **Unauthorized.** Your token was revoked or mistyped. Create a new one at [Connect agent](https://app.warmr.so/connect-agent).
 - **Warmr says Not connected.** See [Connect your agent to check accounts](/stuck/connect-your-agent).

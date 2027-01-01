@@ -2,15 +2,15 @@
 
 ## Setting up Warmr (for coding agents)
 
-The step-by-step setup prompt at https://warmr.so/setup/claude-setup.md is the single source for how to run each check and its fix. This section lists the order and the check names only. The page at https://warmr.so/setup-with-claude shows that prompt and copies it. The full docs index is at https://docs.warmr.so/llms.txt.
+The public setup prompts are on https://docs.warmr.so/agents/connect (Claude Code, Codex, Grok Bot and any MCP client). The guided setup is https://docs.warmr.so/set-up-with-claude. This section lists the order and the check names only. The full docs index is at https://docs.warmr.so/llms.txt.
 
 ### Setup order
 
 1. Mac prerequisites
 2. iPhone prep
 3. Install the Warmr Mac app and sign in
-4. Install the Warmr runner on each phone and run its checks
-5. Account ramp
+4. Set up control on each iPhone (Bluetooth by default; the runner is for XCTest only)
+5. Warm-up
 6. First test post
 7. Troubleshooting reference
 
@@ -36,7 +36,7 @@ Each row names one check and who acts.
 | Plugged in, with **Trust This Computer** tapped | User taps on the phone |
 | Developer Mode on | User, on the phone |
 | Developer Disk Image mounted | Agent |
-| Signing with the user's own Apple team, free or paid account. The limits of each are in Step 2.0 of the prompt. | User sets the team in Xcode. Agent checks. |
+| For XCTest only: signing with the user's own Apple team, free or paid account | User sets the team in Xcode. Agent checks. |
 
 #### Install (step 3)
 
@@ -45,7 +45,7 @@ Each row names one check and who acts.
 | Sign in at https://app.warmr.so | User |
 | Download and install the Warmr Mac app | User |
 | Sign in with Whop | User clicks **Sign in with Whop** in the app, never pastes a key into chat |
-| Wire up `warmrctl`, the skill and the Warmr MCP with `bootstrap`, restart so the `warmr` tools load, then call `warmr.setup.status` (or run `warmrctl setup status`). The full steps are in Steps 3.4 and 3.5 of the prompt. | Agent |
+| Wire up `warmrctl`, the skill and the Warmr MCP with `bootstrap`, restart so the `warmr` tools load, then call `warmr.setup.status` (or run `warmrctl setup status`). | Agent |
 
 #### Per phone (step 4)
 

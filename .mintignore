@@ -8,3 +8,7 @@ drafts/
 
 # Scraped source files (not documentation pages)
 sources/
+
+# Editor and coding-agent notes (not documentation pages)
+/AGENTS.md
+/CLAUDE.md
