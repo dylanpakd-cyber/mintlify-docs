@@ -79,8 +79,13 @@ Please set this up using either option below:
    - First check if a connector or server named `warmr` already exists. If it does, don't overwrite it—verify it or tell me.
    - Otherwise, add a remote MCP connector at `https://app.warmr.so/api/mcp`. If an `Authorization: Bearer` header is needed, pause and ask me for a connector token from https://app.warmr.so/connect-agent.
 
+Then:
+- Approvals: before I approve a command for the first time, tell me in one line what it does. It is fine for me to always allow `warmr` and `npx -y @warmr/cli` commands, and the `warmr` connector tools.
+- Mac permissions (with the local CLI): run `warmr permissions status`. For each permission that needs approval, run `warmr permissions allow --permission <name>` to open the right page of System Settings, then tell me exactly what to turn on there (for example: Privacy & Security, Bluetooth, turn on Warmr). Wait for me, then check again until every permission shows allowed. If it says this needs Warmr 4.0.1 or later, tell me to update the Warmr app and carry on.
+- Learn what you can do with `warmr help`: accounts, warm-ups and warm-up times, clips and Cloud Drop, the posting schedule, phones, permissions, proxies, Autopilot, settings, templates, runs and the Warmr app. Default to drafts and only post live when I ask for a specific clip.
+
 To verify when done:
-- Call `warmr.accounts.list` (over the hosted connector, `warmr.handles.list`) if using MCP, or run `warmr accounts list` if using the CLI, and tell me what you see.
+- Run `warmr accounts list` if using the CLI, or call `warmr.accounts.list` (over the hosted connector, `warmr.handles.list`) if using MCP, and tell me what you see, each account with its platform and phone.
 - If you added a remote MCP connector and this chat can't see newly added MCP tools until reload, verify with:
   npx -y @warmr/cli accounts list
   and let me know to reload so the MCP tools become available.
@@ -102,8 +107,11 @@ Please follow these steps:
 2. Otherwise, add Warmr at user scope with:
    claude mcp add --scope user warmr -- npx -y @warmr/cli mcp
    (If I ever want the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
-3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
-4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
+3. Approvals: before I approve a command or tool for the first time, tell me in one line what it does. In Claude Code it is fine for me to choose the option that doesn't ask again for `npx -y @warmr/cli` commands and for the `warmr` MCP tools.
+4. Mac permissions: run `npx -y @warmr/cli permissions status`. For each permission that needs approval, run `npx -y @warmr/cli permissions allow --permission <name>` to open the right page of System Settings, then tell me exactly what to turn on there (for example: Privacy & Security, Bluetooth, turn on Warmr). Wait for me, then check again until every permission shows allowed. If it says this needs Warmr 4.0.1 or later, tell me to update the Warmr app and carry on.
+5. Learn what you can do with `npx -y @warmr/cli help`: accounts, warm-ups and warm-up times, clips and Cloud Drop, the posting schedule, phones, permissions, proxies, Autopilot, settings, templates, runs and the Warmr app. Use the `warmr` MCP tools when they are loaded, and the `npx -y @warmr/cli <noun> <verb>` commands otherwise; both do the same things. Default to drafts and only post live when I ask for a specific clip.
+6. Finish by verifying: call `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see, each account with its platform and phone.
+7. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y @warmr/cli accounts list
    and tell me to reload Claude Code so the MCP tools appear.
 ````
@@ -124,8 +132,11 @@ Please follow these steps:
 2. Otherwise, add Warmr with:
    codex mcp add warmr -- npx -y @warmr/cli mcp
    (If I prefer the hosted HTTP MCP instead, the endpoint is `https://app.warmr.so/api/mcp` with an optional `Authorization: Bearer` token created at https://app.warmr.so/connect-agent.)
-3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
-4. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
+3. Approvals: before I approve a command or tool for the first time, tell me in one line what it does. In Codex it is fine for me to approve `npx -y @warmr/cli` commands and the `warmr` MCP tools for the rest of the session so you don't have to ask again.
+4. Mac permissions: run `npx -y @warmr/cli permissions status`. For each permission that needs approval, run `npx -y @warmr/cli permissions allow --permission <name>` to open the right page of System Settings, then tell me exactly what to turn on there (for example: Privacy & Security, Bluetooth, turn on Warmr). Wait for me, then check again until every permission shows allowed. If it says this needs Warmr 4.0.1 or later, tell me to update the Warmr app and carry on.
+5. Learn what you can do with `npx -y @warmr/cli help`: accounts, warm-ups and warm-up times, clips and Cloud Drop, the posting schedule, phones, permissions, proxies, Autopilot, settings, templates, runs and the Warmr app. Use the `warmr` MCP tools when they are loaded, and the `npx -y @warmr/cli <noun> <verb>` commands otherwise; both do the same things. Default to drafts and only post live when I ask for a specific clip.
+6. Finish by verifying: call `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see, each account with its platform and phone.
+7. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y @warmr/cli accounts list
    and tell me to reload Codex so the MCP tools appear.
 ````
@@ -152,10 +163,13 @@ Please follow these steps:
    - Or hosted HTTP MCP:
      - URL: `https://app.warmr.so/api/mcp`
      - Optional header: `Authorization: Bearer <token>` (if needed, ask me for a connector token from https://app.warmr.so/connect-agent).
-3. Verify the connection by calling `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see.
-4. If this chat can't see newly added MCP tools until a reload, verify with the CLI check:
+3. Approvals: before I approve a command or tool for the first time, tell me in one line what it does. If this client offers to always allow them, it is fine for me to always allow `npx -y @warmr/cli` commands and the `warmr` MCP tools.
+4. Mac permissions: run `npx -y @warmr/cli permissions status`. For each permission that needs approval, run `npx -y @warmr/cli permissions allow --permission <name>` to open the right page of System Settings, then tell me exactly what to turn on there (for example: Privacy & Security, Bluetooth, turn on Warmr). Wait for me, then check again until every permission shows allowed. If it says this needs Warmr 4.0.1 or later, tell me to update the Warmr app and carry on.
+5. Learn what you can do with `npx -y @warmr/cli help`: accounts, warm-ups and warm-up times, clips and Cloud Drop, the posting schedule, phones, permissions, proxies, Autopilot, settings, templates, runs and the Warmr app. Use the `warmr` MCP tools when they are loaded, and the `npx -y @warmr/cli <noun> <verb>` commands otherwise; both do the same things. Default to drafts and only post live when I ask for a specific clip.
+6. Finish by verifying: call `warmr.accounts.list` (over hosted HTTP, `warmr.handles.list`) and tell me what you see, each account with its platform and phone.
+7. If this session can't see newly added MCP tools until a reload, verify with the CLI check:
    npx -y @warmr/cli accounts list
-   and let me know to reload the client so the MCP tools load.
+   and tell me to reload the client so the MCP tools appear.
 ````
 
   </Tab>
@@ -221,16 +235,16 @@ Your agent checks setup, finds problems, fixes taps and starts or stops runs. It
 | "When will it go out?" | `warmr.clips.plan`, then `warmr.clips.schedule` |
 | "Did the draft save?" | `warmr.clips.status` |
 
-### Coming next
+### More tools
 
 | Ask | Tool | Availability |
 |---|---|---|
-| "List my accounts." | `warmr.accounts.list` on your Mac | Coming in v4.0.1 |
-| "Add these handles to my list." | `warmr.accounts.add` on your Mac | Coming in v4.0.1 |
-| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` | Coming in v4.0.1 |
-| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}` | Coming in v4.0.1 |
-| "Incubate @handle." | `warmr.accounts.incubate` | Coming in v4.0.1 |
-| "Schedule these clips from my CSV." | `warmr.schedule.template`, then `warmr.schedule.import` | Coming in v4.0.1 |
+| "List my accounts." | `warmr.accounts.list` on your Mac | Available now |
+| "Add these handles to my list." | `warmr.accounts.add` on your Mac | Available now |
+| "Add @handle on TikTok, Instagram and Facebook." | `warmr.accounts.add_handle_everywhere` | Available now |
+| "Remove @handle everywhere." | `warmr.accounts.remove` with `{handle}` | Available now |
+| "Incubate @handle." | `warmr.accounts.incubate` | Available now |
+| "Schedule these clips from my CSV." | `warmr.schedule.template`, then `warmr.schedule.import` | Available now |
 | "Share this clip to all my accounts." | `warmr.clips.share` | Coming in v4.0.1 |
 | "Show me what you changed." | Your agent opens the matching Warmr screen. | Coming soon |
 
